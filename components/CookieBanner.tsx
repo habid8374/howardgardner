@@ -63,15 +63,15 @@ export default function CookieBanner({ lang, t }: Props) {
       role="dialog"
       aria-modal="false"
       aria-labelledby="cookies-titulo"
-      className="cookie-banner fixed inset-x-3 bottom-[88px] z-[60] rounded-3xl bg-paper p-5 text-ink shadow-[0_24px_60px_-20px_rgba(12,22,49,0.55)] ring-1 ring-black/5 sm:p-6 md:inset-x-auto md:bottom-6 md:left-6 md:max-w-[440px]"
+      className="cookie-banner fixed inset-x-3 bottom-[88px] z-[60] rounded-2xl bg-paper p-4 text-ink sm:rounded-3xl shadow-[0_24px_60px_-20px_rgba(12,22,49,0.55)] ring-1 ring-black/5 sm:p-6 md:inset-x-auto md:bottom-6 md:left-6 md:max-w-[440px]"
     >
       <div className="flex items-start gap-3">
-        <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-ink text-gold">
+        <span className="hidden h-10 w-10 flex-none items-center justify-center rounded-full bg-ink text-gold sm:flex">
           <Cookie size={20} aria-hidden />
         </span>
         <div>
-          <h2 id="cookies-titulo" className="h-display text-[1.35rem]">{t.title}</h2>
-          <p className="mt-1.5 text-[0.92rem] leading-relaxed text-muted">
+          <h2 id="cookies-titulo" className="h-display text-[1.1rem] sm:text-[1.35rem]">{t.title}</h2>
+          <p className="mt-1 text-[0.84rem] leading-snug text-muted sm:mt-1.5 sm:text-[0.92rem] sm:leading-relaxed">
             {t.body}{" "}
             <Link href={href(lang, "cookies")} className="font-semibold text-navy underline underline-offset-2">{t.policy}</Link>
           </p>
@@ -101,7 +101,7 @@ export default function CookieBanner({ lang, t }: Props) {
         </ul>
       )}
 
-      <div className="mt-4 grid grid-cols-2 gap-2">
+      <div className="mt-3 grid grid-cols-2 gap-2 sm:mt-4">
         {settings ? (
           <button type="button" onClick={() => choose({ maps, stats })} className="btn btn-primary col-span-2 !min-h-11 !text-sm">
             {t.save}
@@ -114,7 +114,7 @@ export default function CookieBanner({ lang, t }: Props) {
             <button type="button" onClick={() => choose({ maps: false, stats: false })} className="btn btn-ghost on-light !min-h-11 !px-3 !text-sm text-ink">
               {t.necessaryOnly}
             </button>
-            <button type="button" onClick={() => setSettings(true)} className="link col-span-2 inline-flex min-h-11 items-center justify-center text-sm font-semibold text-navy">
+            <button type="button" onClick={() => setSettings(true)} className="link col-span-2 inline-flex min-h-9 items-center justify-center text-sm font-semibold text-navy sm:min-h-11">
               {t.configure}
             </button>
           </>

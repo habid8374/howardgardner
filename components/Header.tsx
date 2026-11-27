@@ -280,7 +280,7 @@ export default function Header({ lang, t }: Props) {
           <Image src="/howard_gardner_logo_sin_fondo.png" alt="" width={44} height={42} className="h-11 w-auto" />
           <span className="flex flex-col whitespace-nowrap leading-none">
             <span className="text-[0.95rem] font-extrabold tracking-[0.08em]">HOWARD GARDNER</span>
-            <span className="mt-1.5 text-[0.6rem] font-semibold uppercase tracking-[0.24em] text-gold">Bilingual School</span>
+            <span className="mt-1.5 text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-gold">Bilingual School</span>
           </span>
         </Link>
 
