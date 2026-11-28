@@ -1,7 +1,7 @@
 /* Encabezado de páginas internas: fondo azul bajo el menú, título y bajada. */
 export default function PageHeader({ eyebrow, title, lead }: { eyebrow: string; title: string; lead: string }) {
   return (
-    <section className="relative overflow-hidden bg-ink pb-16 pt-[148px] text-white lg:pb-24 lg:pt-[176px]">
+    <section className="relative overflow-hidden bg-navy pb-16 pt-[148px] text-white lg:pb-24 lg:pt-[176px]">
       <div aria-hidden className="doodles" />
       <div
         aria-hidden

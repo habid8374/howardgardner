@@ -194,7 +194,7 @@ export default function Admissions({ lang, t, campuses }: { lang: Lang; t: Pick<
   const totalSteps = f.steps.length;
 
   return (
-    <section id="proceso" className="doodle-bg section bg-ink text-white">
+    <section id="proceso" className="doodle-bg section bg-navy text-white">
       <div className="wrap grid grid-cols-1 gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div>
           <p className="eyebrow text-gold">{a.eyebrow}</p>
