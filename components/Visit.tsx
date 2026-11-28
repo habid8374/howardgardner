@@ -105,7 +105,7 @@ export default function Visit({ t, lang, campuses }: { t: Dict; lang: Lang; camp
 
         <div className="flex flex-col gap-4 lg:sticky lg:top-28 lg:self-start">
           <div className="relative min-h-[320px] overflow-hidden rounded-[28px] border border-ink/10 bg-paper lg:h-[480px]">
-            {mainMaps.embed && <MapEmbed src={mainMaps.embed} title={v.mapTitle} blocked={t.cookies.mapBlocked} loadLabel={t.cookies.loadMap} />}
+            {mainMaps.embed && <MapEmbed src={mainMaps.embed} title={v.mapTitle} blocked={t.cookies.mapBlocked} loadLabel={t.cookies.loadMap} place={main ? campusName(main, lang) : undefined} address={main?.address ?? undefined} />}
           </div>
           {mainMaps.url && (
             <a href={mainMaps.url} target="_blank" rel="noopener noreferrer" className="btn btn-primary w-full sm:w-fit">

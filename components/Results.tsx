@@ -2,6 +2,7 @@
    Fuentes: piezas oficiales del colegio (noviembre 2026), Índice de
    Clasificación del ICFES 2026 y Ranking Milton Ochoa. */
 import type { Dict } from "@/lib/dictionaries";
+import CifraSube from "./CifraSube";
 
 export default function Results({ t }: { t: Dict }) {
   const r = t.results;
@@ -28,7 +29,7 @@ export default function Results({ t }: { t: Dict }) {
             <ul className="grid grid-cols-1 gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2">
               {r.facts.map((f) => (
                 <li key={f.t} className="bg-paper p-7">
-                  <p className="h-display text-[2.6rem] text-navy">{f.n}</p>
+                  <p className="h-display text-[2.6rem] text-navy"><CifraSube valor={f.n} desde={f.n.endsWith("°") ? Number(f.d.match(/\d{3}/)?.[0] ?? 0) : 0} /></p>
                   <h3 className="mt-3 text-base font-bold text-ink">{f.t}</h3>
                   <p className="mt-1.5 text-[0.95rem] leading-relaxed text-muted">{f.d}</p>
                 </li>
