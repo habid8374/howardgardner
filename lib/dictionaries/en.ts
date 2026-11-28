@@ -58,7 +58,7 @@ export const en: Dict = {
       page: "learning",
       items: [
         { label: "Grade levels", page: "learning", hash: "niveles" },
-        { label: "Nursery, Pre-K and Kindergarten", page: "learning", hash: "parvulos" },
+        { label: "Preschool", page: "learning", hash: "preescolar" },
         { label: "Elementary School", page: "learning", hash: "primaria" },
         { label: "Middle School", page: "learning", hash: "secundaria" },
         { label: "High School", page: "learning", hash: "media" },
@@ -216,14 +216,13 @@ export const en: Dict = {
 
   levels: {
     eyebrow: "Our program",
-    title: "Five stages, one bilingual path.",
+    title: "Four stages, one bilingual path.",
     lead: "A continuous journey from age one to 11th grade, with the same team and the same philosophy.",
     items: [
-      { id: "parvulos", name: "Nursery", grades: "Párvulos, before Pre-K", ages: "Ages 1 to 2", desc: "A warm, safe first setting where the youngest children grow in confidence through play, music and care." },
-      { id: "preescolar", name: "Pre-K and Kindergarten", grades: "Prejardín, Jardín and Transición", ages: "Ages 3 to 5", desc: "First steps in a bilingual setting where play and exploration spark every child's curiosity." },
-      { id: "primaria", name: "Elementary School", grades: "1st to 5th grade", ages: "Ages 6 to 10", desc: "Strong foundations in reading, writing, math and English, with critical thinking and values from an early age." },
-      { id: "secundaria", name: "Middle School", grades: "6th to 9th grade", ages: "Ages 11 to 14", desc: "Deeper learning across every subject with a bilingual, hands-on approach that prepares students for high school." },
-      { id: "media", name: "High School", grades: "10th and 11th grade", ages: "Ages 15 to 17", desc: "Preparation for the Saber 11° national exam and guidance for university and working life." },
+      { id: "preescolar", name: "Preschool", grades: "Nursery, Pre-K 3, Pre-K 4 and Kindergarten (grade 0)", ages: "Ages 1 to 5", duration: "Length: 1 to 3 years", desc: "First steps in a warm, safe bilingual setting where play, music and exploration spark every child's curiosity." },
+      { id: "primaria", name: "Elementary School", grades: "1st to 5th grade", ages: "Ages 6 to 10", duration: "Length: 5 years", desc: "Strong foundations in reading, writing, math and English, with critical thinking and values from an early age." },
+      { id: "secundaria", name: "Middle School", grades: "6th to 9th grade", ages: "Ages 11 to 14", duration: "Length: 4 years", desc: "Deeper learning across every subject with a bilingual, hands-on approach that prepares students for high school." },
+      { id: "media", name: "High School", grades: "10th and 11th grade", ages: "Ages 15 to 17", duration: "Length: 2 years", desc: "Preparation for the Saber 11° national exam and guidance for university and working life." },
     ],
   },
 
@@ -401,7 +400,7 @@ export const en: Dict = {
         file: "The file must be PDF, JPG, PNG or WEBP and 5 MB max.",
         server: "Check the highlighted fields and try again.",
       },
-      grades: ["Nursery (Párvulos)", "Pre-K 3 (Prejardín)", "Pre-K 4 (Jardín)", "Kindergarten (Transición)", "1st grade", "2nd grade", "3rd grade", "4th grade", "5th grade", "6th grade", "7th grade", "8th grade", "9th grade", "10th grade", "11th grade"],
+      grades: ["Nursery", "Pre-K 3", "Pre-K 4", "Kindergarten (grade 0)", "1st grade", "2nd grade", "3rd grade", "4th grade", "5th grade", "6th grade", "7th grade", "8th grade", "9th grade", "10th grade", "11th grade"],
       waIntro: "Hello, I sent the 2027 pre-registration on the school website.",
       waName: "Parent",
       waStudent: "Applicant",
@@ -415,7 +414,7 @@ export const en: Dict = {
     title: "What families ask us most.",
     items: [
       { q: "Where is the school?", a: `At ${ADDRESS_LINE}, Colombia. You can see the map and get directions on the Contact page.` },
-      { q: "Which grades do you offer?", a: "From Nursery (Párvulos, from age 1) and Pre-K (Prejardín, Jardín and Transición) to 11th grade: Elementary, Middle School and High School." },
+      { q: "Which grades do you offer?", a: "From Preschool (Nursery from age 1, Pre-K 3, Pre-K 4 and Kindergarten) to 11th grade: Elementary, Middle School and High School." },
       { q: "Is the school bilingual?", a: "Yes. We are the only bilingual school in Sabanalarga, and English is part of every student's education from Pre-K." },
       { q: "What does an A+ rating mean?", a: "An A+ rating from ICFES means the school (not an individual student) is at the highest performance level in Colombia on the Saber 11° national exam. We are the only school in Sabanalarga with this rating on the 2026 ICFES school index." },
       { q: "How have your students done on Saber 11°?", a: "On the 2026 ICFES school index we ranked first in Sabanalarga and 88th out of 553 schools in Atlántico. In 2026 we also ranked 71st out of 540 schools assessed in the department. In 2025 we were first in town with an overall score of 297." },

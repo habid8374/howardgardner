@@ -57,7 +57,7 @@ export const es = {
       page: "learning",
       items: [
         { label: "Niveles de formación", page: "learning", hash: "niveles" },
-        { label: "Párvulos y Preescolar", page: "learning", hash: "parvulos" },
+        { label: "Preescolar", page: "learning", hash: "preescolar" },
         { label: "Básica Primaria", page: "learning", hash: "primaria" },
         { label: "Básica Secundaria", page: "learning", hash: "secundaria" },
         { label: "Media Académica", page: "learning", hash: "media" },
@@ -215,14 +215,13 @@ export const es = {
 
   levels: {
     eyebrow: "Propuesta educativa",
-    title: "Cinco niveles, un mismo camino bilingüe.",
+    title: "Cuatro niveles, un mismo camino bilingüe.",
     lead: "Un proceso continuo desde el primer año de vida hasta el grado 11°, con el mismo equipo y la misma filosofía.",
     items: [
-      { id: "parvulos", name: "Párvulos", grades: "Antes de Prejardín", ages: "1 a 2 años", desc: "Un primer entorno cálido y seguro, donde los más pequeños crecen en confianza a través del juego, la música y el afecto." },
-      { id: "preescolar", name: "Preescolar", grades: "Prejardín, Jardín y Transición", ages: "3 a 5 años", desc: "Primeros pasos en un ambiente bilingüe donde el juego y la exploración despiertan la curiosidad de cada niño." },
-      { id: "primaria", name: "Básica Primaria", grades: "1° a 5°", ages: "6 a 10 años", desc: "Bases sólidas en lectura, escritura, matemáticas e inglés, con pensamiento crítico y valores desde temprano." },
-      { id: "secundaria", name: "Básica Secundaria", grades: "6° a 9°", ages: "11 a 14 años", desc: "Profundización en todas las áreas con enfoque bilingüe y experimental, preparando el paso a la media." },
-      { id: "media", name: "Media Académica", grades: "10° y 11°", ages: "15 a 17 años", desc: "Preparación para las Pruebas Saber 11° y orientación para la universidad y la vida profesional." },
+      { id: "preescolar", name: "Educación Preescolar", grades: "Párvulos, Prejardín, Jardín y Transición (grado 0)", ages: "1 a 5 años", duration: "Duración: 1 a 3 años", desc: "Primeros pasos en un ambiente bilingüe, cálido y seguro, donde el juego, la música y la exploración despiertan la curiosidad de cada niño." },
+      { id: "primaria", name: "Básica Primaria", grades: "1° a 5° (Primero a Quinto)", ages: "6 a 10 años", duration: "Duración: 5 años", desc: "Bases sólidas en lectura, escritura, matemáticas e inglés, con pensamiento crítico y valores desde temprano." },
+      { id: "secundaria", name: "Básica Secundaria", grades: "6° a 9° (Sexto a Noveno)", ages: "11 a 14 años", duration: "Duración: 4 años", desc: "Profundización en todas las áreas con enfoque bilingüe y experimental, preparando el paso a la media." },
+      { id: "media", name: "Media Académica", grades: "10° y 11° (Décimo y Undécimo)", ages: "15 a 17 años", duration: "Duración: 2 años", desc: "Preparación para las Pruebas Saber 11° y orientación para la universidad y la vida profesional." },
     ],
   },
 
@@ -414,7 +413,7 @@ export const es = {
     title: "Lo que más nos preguntan las familias.",
     items: [
       { q: "¿Dónde queda el colegio?", a: `En la ${ADDRESS_LINE}. Puedes ver el mapa y pedir indicaciones en la página de Contacto.` },
-      { q: "¿Qué grados ofrecen?", a: "Desde Párvulos (desde 1 año) y preescolar (Prejardín, Jardín y Transición) hasta grado 11°: Básica Primaria, Básica Secundaria y Media Académica." },
+      { q: "¿Qué grados ofrecen?", a: "Desde preescolar (Párvulos desde 1 año, Prejardín, Jardín y Transición) hasta grado 11°: Básica Primaria, Básica Secundaria y Media Académica." },
       { q: "¿El colegio es bilingüe?", a: "Sí. Somos la única institución bilingüe de Sabanalarga y el inglés hace parte de la formación desde preescolar." },
       { q: "¿Qué significa que el colegio sea A+?", a: "Estar en la categoría A+ según el ICFES significa que la institución (no un estudiante de forma individual) se encuentra en el nivel de desempeño más alto de todo el país en las Pruebas Saber 11°. Somos el único colegio de Sabanalarga en esta categoría según el Índice de Clasificación del ICFES 2026." },
       { q: "¿Cómo les ha ido en las Pruebas Saber 11°?", a: "En el Índice de Clasificación del ICFES 2026 ocupamos el primer puesto de Sabanalarga y el puesto 88 entre 553 instituciones del Atlántico. En 2026 también ocupamos el puesto 71 entre 540 colegios evaluados del departamento. En 2025 fuimos primeros del municipio con 297 puntos de puntaje global." },

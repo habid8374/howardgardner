@@ -1,6 +1,6 @@
 "use client";
 
-// "Un mismo camino": una línea dorada se dibuja al bajar y une los cinco niveles; cada
+// "Un mismo camino": una línea dorada se dibuja al bajar y une los cuatro niveles; cada
 // punto se enciende cuando la línea llega a él (GSAP + ScrollTrigger). Con «reducir
 // movimiento» la línea aparece completa y los puntos encendidos.
 import { useRef } from "react";
@@ -64,9 +64,12 @@ export default function CaminoNiveles({ items }: { items: Dict["levels"]["items"
             <p className="mt-1 text-sm font-semibold text-navy">{item.grades}</p>
           </div>
           <p className="col-start-2 text-[1.02rem] leading-relaxed text-muted md:col-start-auto">{item.desc}</p>
-          <span className="col-start-2 inline-flex w-fit rounded-full border border-ink/20 px-3 py-1 text-sm font-semibold text-ink md:col-start-auto">
-            {item.ages}
-          </span>
+          <div className="col-start-2 flex flex-wrap gap-2 md:col-start-auto md:flex-col md:items-start">
+            <span className="inline-flex w-fit rounded-full border border-ink/20 px-3 py-1 text-sm font-semibold text-ink">{item.ages}</span>
+            {item.duration && (
+              <span className="inline-flex w-fit rounded-full bg-ink/5 px-3 py-1 text-sm font-medium text-muted">{item.duration}</span>
+            )}
+          </div>
         </li>
       ))}
     </ol>
