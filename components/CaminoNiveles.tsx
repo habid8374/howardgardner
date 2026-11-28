@@ -1,6 +1,6 @@
 "use client";
 
-// "Un mismo camino": una línea dorada se dibuja al bajar y une los cuatro niveles; cada
+// "Un mismo camino": una línea dorada se dibuja al bajar y une los cinco niveles; cada
 // punto se enciende cuando la línea llega a él (GSAP + ScrollTrigger). Con «reducir
 // movimiento» la línea aparece completa y los puntos encendidos.
 import { useRef } from "react";

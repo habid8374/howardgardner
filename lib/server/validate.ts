@@ -15,7 +15,7 @@ const docNumber = z.string().trim().toUpperCase().regex(/^[A-Z0-9-]{4,20}$/);
 const phone = (min: number) => text(LIMITS.phone, min).refine((v) => v === "" || /^[0-9+()\s-]{7,}$/.test(v));
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine((v) => {
   const age = ageAt(v);
-  return age !== null && age >= 2 && age <= 21; // de Prejardín a 11°, con margen
+  return age !== null && age >= 1 && age <= 21; // de Párvulos (desde 1 año) a 11°, con margen
 });
 
 /* Preinscripción formal: aspirante, procedencia, acudiente(s). Todo se valida aquí, en el servidor. */

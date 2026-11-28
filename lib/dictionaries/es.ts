@@ -8,13 +8,13 @@ export const es = {
   meta: {
     siteName: "Howard Gardner Bilingual School",
     description:
-      "Colegio bilingüe en Sabanalarga, Atlántico, de preescolar a grado 11°. Único colegio A+ de Sabanalarga y primero del municipio en el Índice de Clasificación del ICFES 2026. Colegio Oxford Quality. Inscripciones y matrículas 2027 abiertas.",
+      "Colegio bilingüe en Sabanalarga, Atlántico, de Párvulos a grado 11°. Único colegio A+ de Sabanalarga y primero del municipio en el Índice de Clasificación del ICFES 2026. Colegio Oxford Quality. Inscripciones y matrículas 2027 abiertas.",
     pages: {
       home: { title: "Colegio bilingüe en Sabanalarga | Howard Gardner Bilingual School", description: "" },
       about: { title: "Quiénes somos", description: "16 años formando niños y jóvenes en Sabanalarga, en español e inglés. Conoce al colegio y el mensaje de nuestro rector." },
-      learning: { title: "Aprendizaje: niveles, bilingüismo y pedagogía", description: "Preescolar, Básica Primaria, Básica Secundaria y Media Académica con formación bilingüe, Oxford Quality y la teoría de las inteligencias múltiples." },
+      learning: { title: "Aprendizaje: niveles, bilingüismo y pedagogía", description: "Párvulos, Preescolar, Básica Primaria, Básica Secundaria y Media Académica con formación bilingüe, Oxford Quality y la teoría de las inteligencias múltiples." },
       achievements: { title: "Reconocimientos y resultados ICFES", description: "Único colegio A+ de Sabanalarga y primer puesto municipal en el Índice de Clasificación del ICFES 2026. Resultados y noticias del colegio." },
-      admissions: { title: "Admisiones 2027", description: "Inscripciones y matrículas abiertas para 2027, de Prejardín a grado 11°. Conoce el proceso y envía tu preinscripción." },
+      admissions: { title: "Admisiones 2027", description: "Inscripciones y matrículas abiertas para 2027, de Párvulos a grado 11°. Conoce el proceso y envía tu preinscripción." },
       contact: { title: "Contacto y ubicación", description: `Visítanos en la ${ADDRESS_LINE}. Teléfono y WhatsApp ${PHONE_DISPLAY}.` },
       pqrsf: { title: "PQRSF: peticiones, quejas, reclamos, sugerencias y felicitaciones", description: "Radica tu petición, queja, reclamo, sugerencia o felicitación y consulta su estado con tu número de radicado." },
       cookies: { title: "Política de cookies", description: "Qué cookies usa el sitio del colegio, para qué sirven y cómo cambiar tu elección." },
@@ -57,7 +57,7 @@ export const es = {
       page: "learning",
       items: [
         { label: "Niveles de formación", page: "learning", hash: "niveles" },
-        { label: "Preescolar", page: "learning", hash: "preescolar" },
+        { label: "Párvulos y Preescolar", page: "learning", hash: "parvulos" },
         { label: "Básica Primaria", page: "learning", hash: "primaria" },
         { label: "Básica Secundaria", page: "learning", hash: "secundaria" },
         { label: "Media Académica", page: "learning", hash: "media" },
@@ -99,20 +99,20 @@ export const es = {
     alt: "Ilustración del colegio Howard Gardner en miniatura: edificio en forma de L que dobla en la esquina, con columnas azules, la entrada con el escudo y una fila de palmas a lo largo de la vía; adentro otro bloque, la cancha techada, la cancha de arena, el parque infantil y un mini zoológico, sobre una isla entre las nubes",
     place: "Sabanalarga, Atlántico",
     coords: "10°38′N · 74°55′O",
-    grades: "Preescolar a grado 11°",
+    grades: "Párvulos a grado 11°",
     localTime: "Hora local",
     icfes: "ICFES 2026 · Categoría A+",
     open: "Inscripciones 2027 abiertas",
     badge: ["Único colegio A+", "de Sabanalarga"],
     leadStrong: "El colegio bilingüe número uno de Sabanalarga.",
-    lead: "Hace 16 años formamos niños y jóvenes en español e inglés, desde Prejardín hasta grado 11°.",
+    lead: "Hace 16 años formamos niños y jóvenes en español e inglés, desde Párvulos hasta grado 11°.",
     cta: "Preinscribir a mi hijo",
     scroll: "Desliza",
   },
   hero: {
-    eyebrow: "Sabanalarga · Preescolar a 11°",
+    eyebrow: "Sabanalarga · Párvulos a 11°",
     title: ["El colegio bilingüe ", "número uno", " de Sabanalarga."],
-    lead: "Único colegio de Sabanalarga en categoría A+ según el Índice de Clasificación del ICFES 2026. Hace 16 años formamos niños y jóvenes en español e inglés, desde preescolar hasta grado 11°.",
+    lead: "Único colegio de Sabanalarga en categoría A+ según el Índice de Clasificación del ICFES 2026. Hace 16 años formamos niños y jóvenes en español e inglés, desde Párvulos hasta grado 11°.",
     stats: [
       ["A+", "categoría ICFES 2026"],
       ["#1", "en Sabanalarga"],
@@ -138,7 +138,7 @@ export const es = {
         id: "inscripciones",
         eyebrow: "¡Llegó el momento!",
         title: ["Inscripciones y matrículas ", "abiertas 2027", "."],
-        lead: "16 años educando con calidad y excelencia. Separa el cupo de tu hijo desde Prejardín hasta grado 11° en el único colegio A+ de Sabanalarga.",
+        lead: "16 años educando con calidad y excelencia. Separa el cupo de tu hijo desde Párvulos hasta grado 11° en el único colegio A+ de Sabanalarga.",
         cta: "Inscribir a mi hijo",
         image: "/inscripciones-2027.jpg",
         alt: "Pieza oficial: inscripciones y matrículas abiertas 2027, 16 años educando con calidad y excelencia",
@@ -177,7 +177,7 @@ export const es = {
     eyebrow: "Quiénes somos",
     title: "16 años formando en Sabanalarga.",
     paragraphs: [
-      "Howard Gardner Bilingual School es un colegio privado y bilingüe de Sabanalarga, Atlántico. Acompañamos a nuestros estudiantes desde Prejardín hasta grado 11°, con clases en español e inglés y un mismo equipo en todo el camino.",
+      "Howard Gardner Bilingual School es un colegio privado y bilingüe de Sabanalarga, Atlántico. Acompañamos a nuestros estudiantes desde Párvulos hasta grado 11°, con clases en español e inglés y un mismo equipo en todo el camino.",
       "Llevamos el nombre del psicólogo Howard Gardner porque creemos, como él, que cada niño es inteligente a su manera. Ese principio, junto con la exigencia académica, nos ha llevado a ser el único colegio A+ de Sabanalarga según el ICFES y a formar parte de Oxford Quality.",
     ],
     motto: "Your Vision Is Our Inspiration",
@@ -198,7 +198,7 @@ export const es = {
       { n: "#1", t: "En Sabanalarga", d: "Primer puesto municipal por el Índice de Clasificación del ICFES 2026, con índice 0,7783." },
       { n: "71°", t: "En el Atlántico", d: "Entre 540 colegios evaluados en el departamento en 2026." },
       { n: "88°", t: "Índice ICFES departamental", d: "Entre 553 instituciones del Atlántico, según el Índice de Clasificación 2026." },
-      { n: "16", t: "Años educando", d: "Formando niños y jóvenes en Sabanalarga desde preescolar hasta grado 11°." },
+      { n: "16", t: "Años educando", d: "Formando niños y jóvenes en Sabanalarga desde Párvulos hasta grado 11°." },
     ],
     areasTitle: "Saber 11° 2025 · puesto municipal por área",
     areasLead: "Primer lugar del municipio con 297 puntos de puntaje global, 13 más que en 2024.",
@@ -215,9 +215,10 @@ export const es = {
 
   levels: {
     eyebrow: "Propuesta educativa",
-    title: "Cuatro niveles, un mismo camino bilingüe.",
-    lead: "Un proceso continuo desde los tres años hasta el grado 11°, con el mismo equipo y la misma filosofía.",
+    title: "Cinco niveles, un mismo camino bilingüe.",
+    lead: "Un proceso continuo desde el primer año de vida hasta el grado 11°, con el mismo equipo y la misma filosofía.",
     items: [
+      { id: "parvulos", name: "Párvulos", grades: "Antes de Prejardín", ages: "1 a 2 años", desc: "Un primer entorno cálido y seguro, donde los más pequeños crecen en confianza a través del juego, la música y el afecto." },
       { id: "preescolar", name: "Preescolar", grades: "Prejardín, Jardín y Transición", ages: "3 a 5 años", desc: "Primeros pasos en un ambiente bilingüe donde el juego y la exploración despiertan la curiosidad de cada niño." },
       { id: "primaria", name: "Básica Primaria", grades: "1° a 5°", ages: "6 a 10 años", desc: "Bases sólidas en lectura, escritura, matemáticas e inglés, con pensamiento crítico y valores desde temprano." },
       { id: "secundaria", name: "Básica Secundaria", grades: "6° a 9°", ages: "11 a 14 años", desc: "Profundización en todas las áreas con enfoque bilingüe y experimental, preparando el paso a la media." },
@@ -296,14 +297,14 @@ export const es = {
   admissionsBand: {
     eyebrow: "Admisiones 2027",
     title: "Inscripciones y matrículas abiertas para 2027.",
-    lead: "De Prejardín a grado 11°. Conoce el proceso, envía tu preinscripción o escríbenos por WhatsApp.",
+    lead: "De Párvulos a grado 11°. Conoce el proceso, envía tu preinscripción o escríbenos por WhatsApp.",
     button: "Ver proceso de admisión",
   },
 
   admissions: {
     eyebrow: "Inscripciones y matrículas 2027",
     title: "Así es el proceso de admisión.",
-    lead: "De Prejardín a grado 11°. Te respondemos por WhatsApp en horario de atención.",
+    lead: "De Párvulos a grado 11°. Te respondemos por WhatsApp en horario de atención.",
     steps: [
       { t: "Escríbenos", d: "Cuéntanos el grado al que aspira tu hijo o hija por WhatsApp o con el formulario de preinscripción." },
       { t: "Visita el colegio", d: "Agendamos un recorrido para que conozcas las instalaciones y al equipo." },
@@ -399,7 +400,7 @@ export const es = {
         file: "El archivo debe ser PDF, JPG, PNG o WEBP y pesar máximo 5 MB.",
         server: "Revisa los datos marcados e inténtalo de nuevo.",
       },
-      grades: ["Prejardín", "Jardín", "Transición", "1°", "2°", "3°", "4°", "5°", "6°", "7°", "8°", "9°", "10°", "11°"],
+      grades: ["Párvulos", "Prejardín", "Jardín", "Transición", "1°", "2°", "3°", "4°", "5°", "6°", "7°", "8°", "9°", "10°", "11°"],
       waIntro: "Hola, envié la preinscripción 2027 en la página del colegio.",
       waName: "Acudiente",
       waStudent: "Aspirante",
@@ -413,7 +414,7 @@ export const es = {
     title: "Lo que más nos preguntan las familias.",
     items: [
       { q: "¿Dónde queda el colegio?", a: `En la ${ADDRESS_LINE}. Puedes ver el mapa y pedir indicaciones en la página de Contacto.` },
-      { q: "¿Qué grados ofrecen?", a: "Desde preescolar (Prejardín, Jardín y Transición) hasta grado 11°: Básica Primaria, Básica Secundaria y Media Académica." },
+      { q: "¿Qué grados ofrecen?", a: "Desde Párvulos (desde 1 año) y preescolar (Prejardín, Jardín y Transición) hasta grado 11°: Básica Primaria, Básica Secundaria y Media Académica." },
       { q: "¿El colegio es bilingüe?", a: "Sí. Somos la única institución bilingüe de Sabanalarga y el inglés hace parte de la formación desde preescolar." },
       { q: "¿Qué significa que el colegio sea A+?", a: "Estar en la categoría A+ según el ICFES significa que la institución (no un estudiante de forma individual) se encuentra en el nivel de desempeño más alto de todo el país en las Pruebas Saber 11°. Somos el único colegio de Sabanalarga en esta categoría según el Índice de Clasificación del ICFES 2026." },
       { q: "¿Cómo les ha ido en las Pruebas Saber 11°?", a: "En el Índice de Clasificación del ICFES 2026 ocupamos el primer puesto de Sabanalarga y el puesto 88 entre 553 instituciones del Atlántico. En 2026 también ocupamos el puesto 71 entre 540 colegios evaluados del departamento. En 2025 fuimos primeros del municipio con 297 puntos de puntaje global." },
@@ -454,7 +455,7 @@ export const es = {
 
   pageHeaders: {
     about: { eyebrow: "Nosotros", title: "Un colegio que cree en el talento de cada estudiante.", lead: "Conoce nuestra historia, lo que nos mueve y el mensaje de nuestro rector." },
-    learning: { eyebrow: "Aprendizaje", title: "De Prejardín a grado 11°, en dos idiomas.", lead: "Nuestros niveles de formación, el programa bilingüe con Oxford Quality y la pedagogía de las inteligencias múltiples." },
+    learning: { eyebrow: "Aprendizaje", title: "De Párvulos a grado 11°, en dos idiomas.", lead: "Nuestros niveles de formación, el programa bilingüe con Oxford Quality y la pedagogía de las inteligencias múltiples." },
     achievements: { eyebrow: "Reconocimientos", title: "Resultados que hablan por nuestros estudiantes.", lead: "Los resultados del ICFES y las buenas noticias que compartimos con nuestra comunidad." },
     admissions: { eyebrow: "Admisiones 2027", title: "Inscripciones y matrículas abiertas.", lead: "Conoce el proceso, envía tu preinscripción y resuelve tus dudas." },
     contact: { eyebrow: "Contacto", title: "Hablemos.", lead: "Escríbenos, llámanos o visítanos en Sabanalarga. Con gusto te atendemos." },
@@ -462,7 +463,7 @@ export const es = {
   },
 
   og: {
-    badges: ["Único A+ de Sabanalarga · ICFES 2026", "Oxford Quality", "Preescolar a 11°"],
+    badges: ["Único A+ de Sabanalarga · ICFES 2026", "Oxford Quality", "Párvulos a 11°"],
     legal: { privacy: ["Protección de datos", "Política de Tratamiento de Datos Personales."], cookies: ["Privacidad", "Política de cookies."] },
   },
 

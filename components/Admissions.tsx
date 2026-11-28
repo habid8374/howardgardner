@@ -79,7 +79,7 @@ export default function Admissions({ lang, t, campuses }: { lang: Lang; t: Pick<
       req("lastNames", v.lastNames.trim().length >= 2);
       req("docType", !!v.docType);
       req("docNumber", DOC_RE.test(v.docNumber.trim()), f.errors.doc);
-      req("birthDate", age !== null && age >= 2 && age <= 21, f.errors.birth);
+      req("birthDate", age !== null && age >= 1 && age <= 21, f.errors.birth);
       req("sex", !!v.sex);
       req("nationality", v.nationality.trim().length >= 2);
     }

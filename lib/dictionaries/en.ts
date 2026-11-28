@@ -9,13 +9,13 @@ export const en: Dict = {
   meta: {
     siteName: "Howard Gardner Bilingual School",
     description:
-      "Bilingual school in Sabanalarga, Atlántico, Colombia, from Pre-K to 11th grade. The only A+ school in Sabanalarga and ranked first in town on the 2026 ICFES school index. An Oxford Quality school. Enrollment for 2027 is open.",
+      "Bilingual school in Sabanalarga, Atlántico, Colombia, from Nursery to 11th grade. The only A+ school in Sabanalarga and ranked first in town on the 2026 ICFES school index. An Oxford Quality school. Enrollment for 2027 is open.",
     pages: {
       home: { title: "Bilingual school in Sabanalarga, Colombia | Howard Gardner Bilingual School", description: "" },
       about: { title: "About us", description: "16 years educating children and teenagers in Sabanalarga, in Spanish and English. Meet the school and read our principal's message." },
-      learning: { title: "Learning: grade levels, bilingual program and teaching approach", description: "Pre-K, Elementary, Middle School and High School with a bilingual program, Oxford Quality and the theory of multiple intelligences." },
+      learning: { title: "Learning: grade levels, bilingual program and teaching approach", description: "Nursery, Pre-K, Elementary, Middle School and High School with a bilingual program, Oxford Quality and the theory of multiple intelligences." },
       achievements: { title: "Achievements and ICFES results", description: "The only A+ school in Sabanalarga and first in town on the 2026 ICFES school index. Results and school news." },
-      admissions: { title: "Admissions 2027", description: "Enrollment for 2027 is open, from Pre-K to 11th grade. Learn about the process and send your pre-registration." },
+      admissions: { title: "Admissions 2027", description: "Enrollment for 2027 is open, from Nursery to 11th grade. Learn about the process and send your pre-registration." },
       contact: { title: "Contact and location", description: `Visit us at ${ADDRESS_LINE}, Colombia. Phone and WhatsApp +57 ${PHONE_DISPLAY}.` },
       pqrsf: { title: "Requests, complaints and suggestions (PQRSF)", description: "Submit a request, complaint, claim, suggestion or compliment and check its status with your reference number." },
       cookies: { title: "Cookie policy", description: "Which cookies the school website uses, what they are for and how to change your choice." },
@@ -58,7 +58,7 @@ export const en: Dict = {
       page: "learning",
       items: [
         { label: "Grade levels", page: "learning", hash: "niveles" },
-        { label: "Pre-K and Kindergarten", page: "learning", hash: "preescolar" },
+        { label: "Nursery, Pre-K and Kindergarten", page: "learning", hash: "parvulos" },
         { label: "Elementary School", page: "learning", hash: "primaria" },
         { label: "Middle School", page: "learning", hash: "secundaria" },
         { label: "High School", page: "learning", hash: "media" },
@@ -100,20 +100,20 @@ export const en: Dict = {
     alt: "Miniature illustration of Howard Gardner school: an L-shaped building turning at the street corner, with blue pillars, the entrance with the school crest and a row of palm trees along the road; inside, a second building, the covered court, the sand soccer field, the playground and a mini zoo, on an island among the clouds",
     place: "Sabanalarga, Atlántico",
     coords: "10°38′N · 74°55′W",
-    grades: "Pre-K to 11th grade",
+    grades: "Nursery to 11th grade",
     localTime: "Local time",
     icfes: "ICFES 2026 · A+ rating",
     open: "2027 enrollment open",
     badge: ["The only A+ school", "in Sabanalarga"],
     leadStrong: "The number one bilingual school in Sabanalarga.",
-    lead: "For 16 years we have taught children and teenagers in Spanish and English, from Pre-K through 11th grade.",
+    lead: "For 16 years we have taught children and teenagers in Spanish and English, from Nursery through 11th grade.",
     cta: "Pre-enroll my child",
     scroll: "Scroll",
   },
   hero: {
-    eyebrow: "Sabanalarga, Colombia · Pre-K to 11th grade",
+    eyebrow: "Sabanalarga, Colombia · Nursery to 11th grade",
     title: ["The ", "number one", " bilingual school in Sabanalarga."],
-    lead: "The only school in Sabanalarga rated A+ on the 2026 ICFES school index, Colombia's national ranking. For 16 years we have taught children and teenagers in Spanish and English, from Pre-K through 11th grade.",
+    lead: "The only school in Sabanalarga rated A+ on the 2026 ICFES school index, Colombia's national ranking. For 16 years we have taught children and teenagers in Spanish and English, from Nursery through 11th grade.",
     stats: [
       ["A+", "ICFES rating 2026"],
       ["#1", "in Sabanalarga"],
@@ -139,7 +139,7 @@ export const en: Dict = {
         id: "inscripciones",
         eyebrow: "The time has come!",
         title: ["Enrollment for 2027 ", "is now open", "."],
-        lead: "16 years of teaching with quality and excellence. Save your child's place, from Pre-K to 11th grade, at the only A+ school in Sabanalarga.",
+        lead: "16 years of teaching with quality and excellence. Save your child's place, from Nursery to 11th grade, at the only A+ school in Sabanalarga.",
         cta: "Enroll my child",
         image: "/inscripciones-2027.jpg",
         alt: "Official post (in Spanish): enrollment for 2027 is open, 16 years of teaching with quality and excellence",
@@ -178,7 +178,7 @@ export const en: Dict = {
     eyebrow: "Who we are",
     title: "16 years of teaching in Sabanalarga.",
     paragraphs: [
-      "Howard Gardner Bilingual School is a private bilingual school in Sabanalarga, Atlántico, Colombia. We walk with our students from Pre-K to 11th grade, with classes in Spanish and English and the same team all the way through.",
+      "Howard Gardner Bilingual School is a private bilingual school in Sabanalarga, Atlántico, Colombia. We walk with our students from Nursery to 11th grade, with classes in Spanish and English and the same team all the way through.",
       "We are named after psychologist Howard Gardner because, like him, we believe every child is intelligent in their own way. That belief, together with high academic standards, has made us the only A+ school in Sabanalarga according to ICFES and a member of Oxford Quality.",
     ],
     motto: "Your Vision Is Our Inspiration",
@@ -199,7 +199,7 @@ export const en: Dict = {
       { n: "#1", t: "In Sabanalarga", d: "First in town on the 2026 ICFES school index, with an index of 0.7783." },
       { n: "71st", t: "In Atlántico", d: "Out of 540 schools assessed in the department in 2026." },
       { n: "88th", t: "Department ICFES index", d: "Out of 553 schools in Atlántico, according to the 2026 ICFES school index." },
-      { n: "16", t: "Years of teaching", d: "Educating children and teenagers in Sabanalarga from Pre-K to 11th grade." },
+      { n: "16", t: "Years of teaching", d: "Educating children and teenagers in Sabanalarga from Nursery to 11th grade." },
     ],
     areasTitle: "Saber 11° 2025 · town ranking by subject",
     areasLead: "First in town with an overall score of 297, up 13 points from 2024.",
@@ -216,9 +216,10 @@ export const en: Dict = {
 
   levels: {
     eyebrow: "Our program",
-    title: "Four stages, one bilingual path.",
-    lead: "A continuous journey from age three to 11th grade, with the same team and the same philosophy.",
+    title: "Five stages, one bilingual path.",
+    lead: "A continuous journey from age one to 11th grade, with the same team and the same philosophy.",
     items: [
+      { id: "parvulos", name: "Nursery", grades: "Párvulos, before Pre-K", ages: "Ages 1 to 2", desc: "A warm, safe first setting where the youngest children grow in confidence through play, music and care." },
       { id: "preescolar", name: "Pre-K and Kindergarten", grades: "Prejardín, Jardín and Transición", ages: "Ages 3 to 5", desc: "First steps in a bilingual setting where play and exploration spark every child's curiosity." },
       { id: "primaria", name: "Elementary School", grades: "1st to 5th grade", ages: "Ages 6 to 10", desc: "Strong foundations in reading, writing, math and English, with critical thinking and values from an early age." },
       { id: "secundaria", name: "Middle School", grades: "6th to 9th grade", ages: "Ages 11 to 14", desc: "Deeper learning across every subject with a bilingual, hands-on approach that prepares students for high school." },
@@ -297,14 +298,14 @@ export const en: Dict = {
   admissionsBand: {
     eyebrow: "Admissions 2027",
     title: "Enrollment for 2027 is open.",
-    lead: "From Pre-K to 11th grade. Learn about the process, send your pre-registration or message us on WhatsApp.",
+    lead: "From Nursery to 11th grade. Learn about the process, send your pre-registration or message us on WhatsApp.",
     button: "See the admissions process",
   },
 
   admissions: {
     eyebrow: "Admissions and enrollment 2027",
     title: "How admissions work.",
-    lead: "From Pre-K to 11th grade. We reply on WhatsApp during office hours.",
+    lead: "From Nursery to 11th grade. We reply on WhatsApp during office hours.",
     steps: [
       { t: "Get in touch", d: "Tell us which grade your child is applying for, on WhatsApp or through the pre-registration form." },
       { t: "Visit the school", d: "We schedule a tour so you can see the campus and meet the team." },
@@ -400,7 +401,7 @@ export const en: Dict = {
         file: "The file must be PDF, JPG, PNG or WEBP and 5 MB max.",
         server: "Check the highlighted fields and try again.",
       },
-      grades: ["Pre-K 3 (Prejardín)", "Pre-K 4 (Jardín)", "Kindergarten (Transición)", "1st grade", "2nd grade", "3rd grade", "4th grade", "5th grade", "6th grade", "7th grade", "8th grade", "9th grade", "10th grade", "11th grade"],
+      grades: ["Nursery (Párvulos)", "Pre-K 3 (Prejardín)", "Pre-K 4 (Jardín)", "Kindergarten (Transición)", "1st grade", "2nd grade", "3rd grade", "4th grade", "5th grade", "6th grade", "7th grade", "8th grade", "9th grade", "10th grade", "11th grade"],
       waIntro: "Hello, I sent the 2027 pre-registration on the school website.",
       waName: "Parent",
       waStudent: "Applicant",
@@ -414,7 +415,7 @@ export const en: Dict = {
     title: "What families ask us most.",
     items: [
       { q: "Where is the school?", a: `At ${ADDRESS_LINE}, Colombia. You can see the map and get directions on the Contact page.` },
-      { q: "Which grades do you offer?", a: "From Pre-K (Prejardín, Jardín and Transición) to 11th grade: Elementary, Middle School and High School." },
+      { q: "Which grades do you offer?", a: "From Nursery (Párvulos, from age 1) and Pre-K (Prejardín, Jardín and Transición) to 11th grade: Elementary, Middle School and High School." },
       { q: "Is the school bilingual?", a: "Yes. We are the only bilingual school in Sabanalarga, and English is part of every student's education from Pre-K." },
       { q: "What does an A+ rating mean?", a: "An A+ rating from ICFES means the school (not an individual student) is at the highest performance level in Colombia on the Saber 11° national exam. We are the only school in Sabanalarga with this rating on the 2026 ICFES school index." },
       { q: "How have your students done on Saber 11°?", a: "On the 2026 ICFES school index we ranked first in Sabanalarga and 88th out of 553 schools in Atlántico. In 2026 we also ranked 71st out of 540 schools assessed in the department. In 2025 we were first in town with an overall score of 297." },
@@ -455,7 +456,7 @@ export const en: Dict = {
 
   pageHeaders: {
     about: { eyebrow: "About us", title: "A school that believes in every student's talent.", lead: "Our story, what drives us and a message from our principal." },
-    learning: { eyebrow: "Learning", title: "From Pre-K to 11th grade, in two languages.", lead: "Our grade levels, the bilingual program with Oxford Quality and our multiple-intelligences approach." },
+    learning: { eyebrow: "Learning", title: "From Nursery to 11th grade, in two languages.", lead: "Our grade levels, the bilingual program with Oxford Quality and our multiple-intelligences approach." },
     achievements: { eyebrow: "Achievements", title: "Results that speak for our students.", lead: "Our ICFES results and the good news we share with our community." },
     admissions: { eyebrow: "Admissions 2027", title: "Enrollment is open.", lead: "Learn about the process, send your pre-registration and get answers to your questions." },
     contact: { eyebrow: "Contact", title: "Let's talk.", lead: "Message us, call us or visit us in Sabanalarga. We are happy to help." },
@@ -463,7 +464,7 @@ export const en: Dict = {
   },
 
   og: {
-    badges: ["Only A+ in Sabanalarga · ICFES 2026", "Oxford Quality", "Pre-K to 11th grade"],
+    badges: ["Only A+ in Sabanalarga · ICFES 2026", "Oxford Quality", "Nursery to 11th grade"],
     legal: { privacy: ["Data protection", "Personal Data Policy."], cookies: ["Privacy", "Cookie Policy."] },
   },
 
