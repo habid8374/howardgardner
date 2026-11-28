@@ -185,7 +185,7 @@ export default function HeroIsla() {
                     src="/isla/isla.webp"
                     srcSet="/isla/isla-m.webp 1000w, /isla/isla.webp 1800w"
                     sizes="(max-width: 760px) 128vw, 66vw"
-                    alt="Ilustración del colegio Howard Gardner en miniatura: edificio blanco con franja y entrada azul, cancha techada, parque infantil y árboles, sobre una isla de tierra entre las nubes"
+                    alt="Ilustración del colegio Howard Gardner en miniatura: edificio blanco con franja y entrada azul, detrás la cancha techada del patio, parque infantil y árboles, sobre una isla de tierra entre las nubes"
                     fetchPriority="high"
                     draggable={false}
                   />
