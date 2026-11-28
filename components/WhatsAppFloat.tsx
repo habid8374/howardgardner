@@ -10,13 +10,13 @@ export default function WhatsAppFloat({ t }: { t: Dict }) {
   return (
     <>
       <div
-        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-[1fr_auto] gap-2 border-t border-ink/10 bg-paper/95 px-4 pt-3 backdrop-blur md:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-[minmax(0,1fr)_auto] gap-2 border-t border-ink/10 bg-paper/95 px-4 pt-3 backdrop-blur md:hidden"
         style={{ paddingBottom: "max(12px, env(safe-area-inset-bottom))" }}
       >
-        <a href={wa} target="_blank" rel="noopener noreferrer" className="btn !min-h-12 bg-[#108043] text-white">
+        <a href={wa} target="_blank" rel="noopener noreferrer" className="btn !min-h-12 min-w-0 !gap-2 !px-3 bg-[#108043] text-white max-[380px]:text-[0.92rem]">
           <WhatsAppIcon size={20} /> {t.common.whatsapp}
         </a>
-        <a href={TEL_HREF} className="btn btn-ghost on-light !min-h-12 !px-4 text-ink">
+        <a href={TEL_HREF} className="btn btn-ghost on-light !min-h-12 !gap-2 !px-4 text-ink">
           <Phone size={20} aria-hidden /> {t.common.call}
         </a>
       </div>

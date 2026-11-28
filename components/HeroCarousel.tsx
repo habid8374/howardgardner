@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ChevronLeft, ChevronRight, MessageCircle, Pause, Play } from "lucide-react";
 
 export type HeroSlide = {
@@ -32,7 +32,10 @@ const subscribeReduced = (cb: () => void) => {
 const getReduced = () => window.matchMedia(reducedQuery).matches;
 
 function Cta({ c, primary }: { c: HeroSlide["primary"]; primary?: boolean }) {
-  const cls = `btn ${primary ? "btn-primary" : "btn-ghost"}`;
+  // En celular el botón secundario es un enlace discreto: deja espacio a la imagen y no compite con el principal
+  const cls = primary
+    ? "btn btn-primary"
+    : "btn btn-ghost max-sm:min-h-11 max-sm:border-0 max-sm:py-0 max-sm:underline max-sm:decoration-white/40 max-sm:underline-offset-4";
   if (c.external)
     return (
       <a href={c.href} target="_blank" rel="noopener noreferrer" className={cls}>
@@ -40,6 +43,34 @@ function Cta({ c, primary }: { c: HeroSlide["primary"]; primary?: boolean }) {
       </a>
     );
   return <Link href={c.href} className={cls}>{c.label}</Link>;
+}
+
+function Cifra({ valor }: { valor: string }) {
+  const m = valor.match(/^(\D*)(\d+)(\D*)$/);
+  const [n, setN] = useState<number | null>(null);
+  const ref = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    if (!m || getReduced()) return;
+    const fin = Number(m[2]);
+    let raf = 0;
+    const t0 = performance.now();
+    const paso = (t: number) => {
+      const p = Math.min(1, (t - t0) / 1400);
+      setN(Math.round(fin * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) raf = requestAnimationFrame(paso);
+    };
+    setN(0);
+    raf = requestAnimationFrame(paso);
+    return () => cancelAnimationFrame(raf);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  if (!m || n === null) return <span ref={ref}>{valor}</span>;
+  return (
+    <span ref={ref} className="tabular-nums">
+      <span aria-hidden>{m[1]}{n}{m[3]}</span>
+      <span className="sr-only">{valor}</span>
+    </span>
+  );
 }
 
 export default function HeroCarousel({
@@ -84,23 +115,21 @@ export default function HeroCarousel({
         style={{ background: "radial-gradient(closest-side, var(--gold), transparent)" }}
       />
 
-      {/* Celular y tableta: la imagen arriba, a todo el ancho, y se funde con el azul hacia el texto */}
-      {slides.map((s, i) => (
-        <div key={`bg-${s.id}`} aria-hidden data-active={i === index || undefined} className={`hero-bg absolute inset-x-0 lg:hidden ${s.kind === "piece" ? "top-[64px]" : "top-0"}`}>
-          <div className={`relative w-full ${s.kind === "photo" ? "h-[62svh]" : "aspect-[4/5] max-h-[58svh]"}`}>
+      {/* Celular y tableta: las fotos van arriba, a todo el ancho, y se funden con el azul hacia el texto.
+          Las piezas de redes traen texto propio: van como tarjeta dentro de la diapositiva, sin montarse con el título. */}
+      {slides.map((s, i) => s.kind === "photo" && (
+        <div key={`bg-${s.id}`} aria-hidden data-active={i === index || undefined} className="hero-bg absolute inset-x-0 top-0 lg:hidden">
+          <div className="relative h-[62svh] w-full">
             <Image
               src={s.image} alt="" fill sizes="100vw"
               fetchPriority={i === 0 ? "high" : "low"} loading={i === 0 ? undefined : "eager"}
               className="object-cover"
-              style={{ objectPosition: s.position ?? (s.kind === "photo" ? "35% 50%" : "50% 0%") }}
+              style={{ objectPosition: s.position ?? "35% 50%" }}
             />
+            {/* arriba más oscuro para que el nombre del colegio en el encabezado se lea sobre fotos claras */}
             <div
               className="absolute inset-0"
-              style={{
-                background: s.kind === "piece"
-                  ? "linear-gradient(180deg, rgba(12,22,49,0) 0%, rgba(12,22,49,0.1) 38%, rgba(12,22,49,0.92) 62%, var(--ink) 78%)"
-                  : "linear-gradient(180deg, rgba(12,22,49,0.35) 0%, rgba(12,22,49,0) 18%, rgba(12,22,49,0.1) 45%, rgba(12,22,49,0.8) 72%, var(--ink) 96%)",
-              }}
+              style={{ background: "linear-gradient(180deg, rgba(12,22,49,0.8) 0%, rgba(12,22,49,0.45) 11%, rgba(12,22,49,0.05) 22%, rgba(12,22,49,0.4) 42%, rgba(12,22,49,0.85) 66%, var(--ink) 96%)" }}
             />
           </div>
         </div>
@@ -120,15 +149,24 @@ export default function HeroCarousel({
                 aria-hidden={!active}
                 inert={!active}
                 data-active={active || undefined}
-                className="hero-slide grid grid-cols-1 items-end gap-8 lg:items-center [grid-area:1/1] lg:grid-cols-[1.05fr_1fr] lg:gap-16"
+                className="hero-slide flex flex-col justify-end gap-5 self-stretch [grid-area:1/1] lg:grid lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-16 lg:self-center"
               >
+                {s.kind === "piece" && (
+                  <div className="hs-media relative min-h-[clamp(0px,calc(100svh-580px),24svh)] flex-1 lg:hidden">
+                    <Image
+                      src={s.image} alt={s.alt} fill sizes="80vw"
+                      fetchPriority={i === 0 ? "high" : "low"} loading={i === 0 ? undefined : "eager"}
+                      className="object-contain object-bottom drop-shadow-[0_18px_30px_rgba(0,0,0,0.45)]"
+                    />
+                  </div>
+                )}
                 <div>
                   <p className="hs-rise eyebrow text-gold" style={{ "--d": "0ms" } as React.CSSProperties}>{s.eyebrow}</p>
                   <h2 className="hs-rise h-display mt-5 text-[clamp(2.4rem,5.6vw,4.8rem)] text-balance" style={{ "--d": "70ms" } as React.CSSProperties}>
                     {s.title[0]}<em className="not-italic text-gold">{s.title[1]}</em>{s.title[2]}
                   </h2>
                   <p className="hs-rise lead mt-4 max-w-[34rem] text-white/80 max-sm:text-[0.98rem] max-sm:leading-relaxed" style={{ "--d": "140ms" } as React.CSSProperties}>{s.lead}</p>
-                  <div className="hs-rise mt-6 flex flex-col gap-3 sm:flex-row lg:mt-8" style={{ "--d": "200ms" } as React.CSSProperties}>
+                  <div className="hs-rise mt-6 flex flex-col gap-1 sm:flex-row sm:gap-3 lg:mt-8" style={{ "--d": "200ms" } as React.CSSProperties}>
                     <Cta c={s.primary} primary />
                     <Cta c={s.secondary} />
                   </div>
@@ -158,7 +196,7 @@ export default function HeroCarousel({
         </div>
 
         {/* Controles + cifras */}
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-6 border-t border-white/15 pt-4 lg:mt-10 lg:pt-6">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-white/15 pt-3 md:gap-6 md:pt-4 lg:mt-10 lg:pt-6">
           <div className="flex items-center gap-2">
             <button type="button" onClick={() => go(index - 1)} aria-label={labels.prev} className="hero-ctl">
               <ChevronLeft size={20} aria-hidden />
@@ -204,12 +242,12 @@ export default function HeroCarousel({
             </p>
           </div>
 
-          <dl className="hidden grid-cols-3 gap-8 md:grid">
+          <dl className="order-first grid w-full grid-cols-3 gap-3 md:order-none md:w-auto md:gap-10">
             {stats.map(([num, l]) => (
-              <div key={l} className="flex items-baseline gap-2">
+              <div key={l} className="flex flex-col gap-0.5 md:flex-row md:items-baseline md:gap-2.5">
                 <dt className="sr-only">{l}</dt>
-                <dd className="h-display text-[1.7rem] text-gold">{num}</dd>
-                <dd className="max-w-[7.5rem] text-[0.78rem] leading-snug text-white/70">{l}</dd>
+                <dd className="h-display text-[1.5rem] leading-none text-gold md:text-[2.3rem]"><Cifra valor={num} /></dd>
+                <dd className="text-[0.72rem] leading-snug text-white/75 md:max-w-[8rem] md:text-[0.85rem]">{l}</dd>
               </div>
             ))}
           </dl>
