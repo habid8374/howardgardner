@@ -1,6 +1,6 @@
 "use client";
 
-// Prototipo (página de prueba /hero-prueba): hero a pantalla completa con fotos de lado
+// Hero del inicio: pantalla completa con fotos de lado
 // a lado. Cada foto se acerca muy despacio mientras se muestra y pasa a la siguiente con
 // un fundido. El texto va abajo a la izquierda sobre un degradado azul. Con «reducir
 // movimiento» las fotos quedan quietas y no hay avance automático.

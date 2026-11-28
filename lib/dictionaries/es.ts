@@ -103,6 +103,9 @@ export const es = {
       ["16", "años educando"],
     ],
     photoAlt: "Patio arborizado y zonas de juego del colegio Howard Gardner en Sabanalarga",
+    // Hero a pantalla completa: nombre corto de cada diapositiva y texto alternativo de las fotos del Family Day
+    tabs: ["Inscripciones 2027", "Único A+", "Oxford Quality", "Family Day", "Nuestro colegio"],
+    photoAltFamilyDay: "Familias y estudiantes del colegio Howard Gardner en el Family Day 2026",
     h1: "Howard Gardner Bilingual School: colegio bilingüe en Sabanalarga, Atlántico",
     carousel: {
       label: "Noticias destacadas",

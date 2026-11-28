@@ -104,6 +104,9 @@ export const en: Dict = {
       ["16", "years of teaching"],
     ],
     photoAlt: "Tree-lined playground and play areas at Howard Gardner school in Sabanalarga",
+    // Hero a pantalla completa: nombre corto de cada diapositiva y texto alternativo de las fotos del Family Day
+    tabs: ["Admissions 2027", "Only A+", "Oxford Quality", "Family Day", "Our school"],
+    photoAltFamilyDay: "Families and students of Howard Gardner school at Family Day 2026",
     h1: "Howard Gardner Bilingual School: a bilingual school in Sabanalarga, Colombia",
     carousel: {
       label: "Featured news",
