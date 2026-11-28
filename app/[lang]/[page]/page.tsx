@@ -57,8 +57,11 @@ export default async function SubPage({ params }: PageProps<"/[lang]/[page]">) {
         <>
           <PageHeader {...t.pageHeaders.learning} />
           <Levels t={t} />
-          <Bilingual t={t} />
-          <InteligenciasScroll lang={lang} t={{ pedagogy: t.pedagogy }} />
+          {/* Bilingüismo y Pedagogía comparten un mismo fondo azul con figuras, sin costura entre ellos */}
+          <div className="doodle-bg doodle-full bg-navy">
+            <Bilingual t={t} />
+            <InteligenciasScroll lang={lang} t={{ pedagogy: t.pedagogy }} />
+          </div>
         </>
       );
     case "achievements":

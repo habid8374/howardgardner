@@ -25,8 +25,11 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <Hero lang={lang} t={t} />
       <Results t={t} />
       <Levels t={t} />
-      <Bilingual t={t} />
-      <InteligenciasScroll lang={lang} t={{ pedagogy: t.pedagogy }} />
+      {/* Bilingüismo y Pedagogía comparten un mismo fondo azul con figuras, sin costura entre ellos */}
+      <div className="doodle-bg doodle-full bg-navy">
+        <Bilingual t={t} />
+        <InteligenciasScroll lang={lang} t={{ pedagogy: t.pedagogy }} />
+      </div>
       <Gallery lang={lang} t={{ gallery: t.gallery, viewer: t.viewer }} limit={4} />
       <AdmissionsBand lang={lang} t={t} />
       <Visit t={t} lang={lang} campuses={campuses} />
