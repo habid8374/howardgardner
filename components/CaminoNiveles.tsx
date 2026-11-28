@@ -26,9 +26,14 @@ export default function CaminoNiveles({ items }: { items: Dict["levels"]["items"
           { scaleY: 1, ease: "none", scrollTrigger: { trigger: el, start: "top 70%", end: "bottom 70%", scrub: 0.5 } }
         );
         gsap.utils.toArray<HTMLElement>(".cn-item", el).forEach((li) => {
-          ScrollTrigger.create({ trigger: li, start: "top 70%", toggleClass: { targets: li, className: "cn-on" } });
+          // se enciende al llegar y se queda encendido; solo se apaga si se vuelve a subir por encima
+          ScrollTrigger.create({
+            trigger: li, start: "top 70%",
+            onEnter: () => li.classList.add("cn-on"),
+            onLeaveBack: () => li.classList.remove("cn-on"),
+          });
         });
-        return () => { delete el.dataset.anim; };
+        return () => { delete el.dataset.anim; el.querySelectorAll(".cn-on").forEach((n) => n.classList.remove("cn-on")); };
       });
       return () => mm.revert();
     },

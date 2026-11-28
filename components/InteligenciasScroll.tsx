@@ -85,7 +85,7 @@ export default function InteligenciasScroll({ lang, t }: Props) {
   );
 
   return (
-    <section ref={root} id="pedagogia" className="doodle-bg doodle-full group/ih relative border-t border-white/10 bg-navy text-paper">
+    <section ref={root} id="pedagogia" className="doodle-bg doodle-full group/ih relative bg-navy text-paper">
       {/* celular con la sección fija: la introducción va antes, para que la tarjeta tenga toda la pantalla */}
       <div className="wrap hidden pb-2 pt-20 max-lg:group-data-[fijo=si]/ih:block">
         <p className="eyebrow text-gold">{eyebrow}</p>

@@ -23,10 +23,11 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   return (
     <>
       <Hero lang={lang} t={t} />
+      {/* Orden que alterna fondo claro y azul: Resultados (claro) · Pedagogía (azul) · Niveles (claro) · Bilingüismo (azul) · Noticias (claro)… */}
       <Results t={t} />
+      <InteligenciasScroll lang={lang} t={{ pedagogy: t.pedagogy }} />
       <Levels t={t} />
       <Bilingual t={t} />
-      <InteligenciasScroll lang={lang} t={{ pedagogy: t.pedagogy }} />
       <Gallery lang={lang} t={{ gallery: t.gallery, viewer: t.viewer }} limit={4} />
       <AdmissionsBand lang={lang} t={t} />
       <Visit t={t} lang={lang} campuses={campuses} />
