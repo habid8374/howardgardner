@@ -2,7 +2,7 @@ import Hero from "@/components/Hero";
 import Results from "@/components/Results";
 import Levels from "@/components/Levels";
 import Bilingual from "@/components/Bilingual";
-import Pedagogy from "@/components/Pedagogy";
+import InteligenciasScroll from "@/components/InteligenciasScroll";
 import Gallery from "@/components/Gallery";
 import AdmissionsBand from "@/components/AdmissionsBand";
 import Visit from "@/components/Visit";
@@ -26,7 +26,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <Results t={t} />
       <Levels t={t} />
       <Bilingual t={t} />
-      <Pedagogy t={{ pedagogy: t.pedagogy, viewer: t.viewer }} />
+      <InteligenciasScroll lang={lang} t={{ pedagogy: t.pedagogy }} />
       <Gallery lang={lang} t={{ gallery: t.gallery, viewer: t.viewer }} limit={4} />
       <AdmissionsBand lang={lang} t={t} />
       <Visit t={t} lang={lang} campuses={campuses} />

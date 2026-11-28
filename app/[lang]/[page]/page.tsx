@@ -4,7 +4,7 @@ import About from "@/components/About";
 import Rector from "@/components/Rector";
 import Levels from "@/components/Levels";
 import Bilingual from "@/components/Bilingual";
-import Pedagogy from "@/components/Pedagogy";
+import InteligenciasScroll from "@/components/InteligenciasScroll";
 import Results from "@/components/Results";
 import Gallery from "@/components/Gallery";
 import Admissions from "@/components/Admissions";
@@ -58,7 +58,7 @@ export default async function SubPage({ params }: PageProps<"/[lang]/[page]">) {
           <PageHeader {...t.pageHeaders.learning} />
           <Levels t={t} />
           <Bilingual t={t} />
-          <Pedagogy t={{ pedagogy: t.pedagogy, viewer }} />
+          <InteligenciasScroll lang={lang} t={{ pedagogy: t.pedagogy }} />
         </>
       );
     case "achievements":

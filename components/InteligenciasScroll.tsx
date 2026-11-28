@@ -1,7 +1,7 @@
 "use client";
 
-// Propuesta (página de prueba /laboratorio): "Ocho maneras de ser inteligente" como
-// historia que avanza con el scroll. En computador la sección se queda fija y las ocho
+// Sección de Pedagogía: "Ocho maneras de ser inteligente" como historia que avanza
+// con el scroll. En computador la sección se queda fija y las ocho
 // inteligencias pasan una a una (GSAP + ScrollTrigger). En celular y con «reducir
 // movimiento» se muestran como lista, sin fijar la sección.
 
@@ -12,6 +12,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { BookOpen, Sigma, Shapes, PersonStanding, Music, Users, HeartHandshake, Leaf, type LucideIcon } from "lucide-react";
 import type { Lang } from "@/lib/i18n";
+import type { Dict } from "@/lib/dictionaries";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -32,15 +33,10 @@ const ITEMS: Item[] = [
   { icono: Leaf, color: "#5cae5a", d: { es: "Observar la naturaleza: clasificar plantas y animales y cuidar el entorno.", en: "Observing nature: classifying plants and animals and caring for the environment." } },
 ];
 
-type Props = {
-  lang: Lang;
-  eyebrow: string;
-  title: string;
-  lead: string;
-  names: string[];
-};
+type Props = { lang: Lang; t: Pick<Dict, "pedagogy"> };
 
-export default function InteligenciasScroll({ lang, eyebrow, title, lead, names }: Props) {
+export default function InteligenciasScroll({ lang, t }: Props) {
+  const { eyebrow, title, lead, intelligences: names } = t.pedagogy;
   const root = useRef<HTMLElement>(null);
   const [activa, setActiva] = useState(0);
 
@@ -100,7 +96,7 @@ export default function InteligenciasScroll({ lang, eyebrow, title, lead, names 
   );
 
   return (
-    <section ref={root} id="inteligencias" className="group/ih relative bg-ink text-paper">
+    <section ref={root} id="pedagogia" className="group/ih relative bg-navy text-paper">
       <div className="ih-pin relative overflow-hidden group-data-[fijo=si]/ih:flex group-data-[fijo=si]/ih:h-screen group-data-[fijo=si]/ih:items-center group-data-[fijo=si]/ih:pt-[76px]">
         {/* brillo de color de la inteligencia activa */}
         <div aria-hidden className="ih-glow pointer-events-none absolute right-[8%] top-1/2 hidden h-[520px] w-[520px] -translate-y-1/2 rounded-full opacity-25 blur-[120px] lg:block" />
