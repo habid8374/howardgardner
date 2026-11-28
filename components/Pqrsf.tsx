@@ -254,7 +254,7 @@ export default function Pqrsf({ lang, t, campuses }: Props) {
         </div>
       </section>
 
-      <section id="consultar" className="doodle-bg section bg-navy text-white">
+      <section id="consultar" className="doodle-bg doodle-full section bg-navy text-white">
         <div className="wrap grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.35fr] lg:gap-20">
           <div>
             <p className="eyebrow text-gold">{p.lookupEyebrow}</p>

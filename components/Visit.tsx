@@ -75,7 +75,7 @@ export default function Visit({ t, lang, campuses }: { t: Dict; lang: Lang; camp
             const note = (lang === "en" && s.noteEn) || s.noteEs;
             const where = [s.address, s.city].filter(Boolean).join(", ") || c.noAddress;
             return (
-              <div key={s.id} className="doodle-bg relative mt-10 overflow-hidden rounded-[24px] bg-navy p-6 text-white sm:p-8">
+              <div key={s.id} className="doodle-bg doodle-full relative mt-10 overflow-hidden rounded-[24px] bg-navy p-6 text-white sm:p-8">
                 <span className="inline-flex items-center gap-2 rounded-full bg-gold px-3 py-1 text-xs font-bold uppercase tracking-[0.12em] text-ink">
                   <Sparkles size={14} aria-hidden /> {c.soonTag}
                 </span>
