@@ -72,12 +72,12 @@ export async function audit(actor: string, action: string, target = "", ip = "")
 /* ── Sedes ── */
 type CampusRow = {
   id: string; name_es: string; name_en: string; status: Campus["status"]; address: string; city: string; phone: string;
-  whatsapp: string; email: string; hours_es: string; hours_en: string; grades: string; maps_url: string; notify_email: string;
+  whatsapp: string; email: string; hours_es: string; hours_en: string; grades: string; grades_en: string; maps_url: string; notify_email: string;
   note_es: string; note_en: string; sort: number;
 };
 export const toCampus = (r: CampusRow): Campus => ({
   id: r.id, nameEs: r.name_es, nameEn: r.name_en, status: r.status, address: r.address, city: r.city, phone: r.phone,
-  whatsapp: r.whatsapp, email: r.email, hoursEs: r.hours_es, hoursEn: r.hours_en, grades: r.grades, mapsUrl: r.maps_url,
+  whatsapp: r.whatsapp, email: r.email, hoursEs: r.hours_es, hoursEn: r.hours_en, grades: r.grades, gradesEn: r.grades_en ?? "", mapsUrl: r.maps_url,
   notifyEmail: r.notify_email, noteEs: r.note_es, noteEn: r.note_en, sort: r.sort,
 });
 
@@ -85,7 +85,7 @@ export const toCampus = (r: CampusRow): Campus => ({
 const FALLBACK: Campus = {
   id: "principal", nameEs: "Sede principal", nameEn: "Main campus", status: "open",
   address: ADDRESS.street, city: `${ADDRESS.city}, ${ADDRESS.region}`, phone: PHONE_DISPLAY, whatsapp: PHONE_DISPLAY, email: "",
-  hoursEs: "", hoursEn: "", grades: "", mapsUrl: "", notifyEmail: "", noteEs: "", noteEn: "", sort: 0,
+  hoursEs: "", hoursEn: "", grades: "", gradesEn: "", mapsUrl: "", notifyEmail: "", noteEs: "", noteEn: "", sort: 0,
 };
 
 export async function listCampuses(): Promise<Campus[]> {

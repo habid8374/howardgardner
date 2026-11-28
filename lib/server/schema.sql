@@ -89,6 +89,7 @@ CREATE TABLE IF NOT EXISTS campuses (
   hours_es      text NOT NULL DEFAULT '',
   hours_en      text NOT NULL DEFAULT '',
   grades        text NOT NULL DEFAULT '',
+  grades_en     text NOT NULL DEFAULT '',
   maps_url      text NOT NULL DEFAULT '',
   notify_email  text NOT NULL DEFAULT '',
   note_es       text NOT NULL DEFAULT '',
@@ -99,6 +100,8 @@ CREATE TABLE IF NOT EXISTS campuses (
 );
 
 -- Permisos por usuario (reemplazan el rol fijo)
+-- Grados de la sede también en inglés (el sitio en inglés no muestra textos en español)
+ALTER TABLE campuses ADD COLUMN IF NOT EXISTS grades_en text NOT NULL DEFAULT '';
 ALTER TABLE staff ADD COLUMN IF NOT EXISTS perms jsonb NOT NULL DEFAULT '{}';
 ALTER TABLE staff ADD COLUMN IF NOT EXISTS active boolean NOT NULL DEFAULT true;
 ALTER TABLE staff ADD COLUMN IF NOT EXISTS updated_at timestamptz NOT NULL DEFAULT now();

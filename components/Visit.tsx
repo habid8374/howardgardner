@@ -27,12 +27,13 @@ export default function Visit({ t, lang, campuses }: { t: Dict; lang: Lang; camp
           {open.map((s) => {
             const maps = campusMaps(s);
             const hours = (lang === "en" && s.hoursEn) || s.hoursEs || v.hours;
+            const grades = (lang === "en" && s.gradesEn) || s.grades;
             const rows = [
               { Icon: MapPin, label: v.address, value: [s.address, s.city].filter(Boolean).join(", ") || c.noAddress, href: maps.url, external: true },
               s.phone && { Icon: Phone, label: v.phone, value: s.phone, href: telHref(s.phone) },
               s.whatsapp && { Icon: WhatsAppIcon, label: v.whatsapp, value: s.whatsapp, href: waLinkTo(s.whatsapp, t.wa.visit), external: true },
               { Icon: Clock, label: v.hoursLabel, value: hours },
-              s.grades && { Icon: GraduationCap, label: c.grades, value: s.grades },
+              grades && { Icon: GraduationCap, label: c.grades, value: grades },
             ].filter(Boolean) as { Icon: typeof MapPin; label: string; value: string; href?: string | null; external?: boolean }[];
             return (
               <div key={s.id}>
@@ -82,7 +83,7 @@ export default function Visit({ t, lang, campuses }: { t: Dict; lang: Lang; camp
                 <h3 className="h-display mt-4 text-[1.8rem] leading-tight">{c.soonTitle(name)}</h3>
                 {note && <p className="mt-3 text-white/75">{note}</p>}
                 <p className="mt-4 flex items-center gap-2 text-sm text-white/60"><MapPin size={16} aria-hidden /> {where}</p>
-                {s.grades && <p className="mt-1 flex items-center gap-2 text-sm text-white/60"><GraduationCap size={16} aria-hidden /> {s.grades}</p>}
+                {((lang === "en" && s.gradesEn) || s.grades) && <p className="mt-1 flex items-center gap-2 text-sm text-white/60"><GraduationCap size={16} aria-hidden /> {(lang === "en" && s.gradesEn) || s.grades}</p>}
                 <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                   <Link href={`${href(lang, "admissions")}?sede=${encodeURIComponent(s.id)}#preinscripcion`} className="btn btn-primary !min-h-12 !text-sm">{c.soonCta}</Link>
                   <a href={s.whatsapp ? waLinkTo(s.whatsapp, c.soonWa(name)) : waLink(c.soonWa(name))} target="_blank" rel="noopener noreferrer" className="btn btn-ghost !min-h-12 !text-sm">

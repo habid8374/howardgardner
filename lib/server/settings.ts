@@ -7,14 +7,14 @@ import { NO_PERMS } from "@/lib/records";
 /* ── Sedes ── */
 export async function upsertCampus(c: Campus, isNew: boolean) {
   if (isNew) {
-    await sql`INSERT INTO campuses (id, name_es, name_en, status, address, city, phone, whatsapp, email, hours_es, hours_en, grades,
+    await sql`INSERT INTO campuses (id, name_es, name_en, status, address, city, phone, whatsapp, email, hours_es, hours_en, grades, grades_en,
         maps_url, notify_email, note_es, note_en, sort)
       VALUES (${c.id}, ${c.nameEs}, ${c.nameEn}, ${c.status}, ${c.address}, ${c.city}, ${c.phone}, ${c.whatsapp}, ${c.email},
-        ${c.hoursEs}, ${c.hoursEn}, ${c.grades}, ${c.mapsUrl}, ${c.notifyEmail}, ${c.noteEs}, ${c.noteEn}, ${c.sort})`;
+        ${c.hoursEs}, ${c.hoursEn}, ${c.grades}, ${c.gradesEn}, ${c.mapsUrl}, ${c.notifyEmail}, ${c.noteEs}, ${c.noteEn}, ${c.sort})`;
   } else {
     await sql`UPDATE campuses SET name_es = ${c.nameEs}, name_en = ${c.nameEn}, status = ${c.status}, address = ${c.address},
         city = ${c.city}, phone = ${c.phone}, whatsapp = ${c.whatsapp}, email = ${c.email}, hours_es = ${c.hoursEs},
-        hours_en = ${c.hoursEn}, grades = ${c.grades}, maps_url = ${c.mapsUrl}, notify_email = ${c.notifyEmail},
+        hours_en = ${c.hoursEn}, grades = ${c.grades}, grades_en = ${c.gradesEn}, maps_url = ${c.mapsUrl}, notify_email = ${c.notifyEmail},
         note_es = ${c.noteEs}, note_en = ${c.noteEn}, sort = ${c.sort}, updated_at = now()
       WHERE id = ${c.id}`;
   }

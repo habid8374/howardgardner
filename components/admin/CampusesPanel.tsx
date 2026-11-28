@@ -10,7 +10,7 @@ type Lang = "es" | "en";
 
 const EMPTY: Campus = {
   id: "", nameEs: "", nameEn: "", status: "soon", address: "", city: "", phone: "", whatsapp: "", email: "",
-  hoursEs: "", hoursEn: "", grades: "", mapsUrl: "", notifyEmail: "", noteEs: "", noteEn: "", sort: 0,
+  hoursEs: "", hoursEn: "", grades: "", gradesEn: "", mapsUrl: "", notifyEmail: "", noteEs: "", noteEn: "", sort: 0,
 };
 
 const STATUS_TONE: Record<CampusStatus, string> = {
@@ -124,6 +124,7 @@ export default function CampusesPanel({ campuses, admissions, pqrsf, a: d, lang 
               {field("hoursEs", s.f.hoursEs, { max: 120 })}
               {field("hoursEn", s.f.hoursEn, { max: 120 })}
               {field("grades", s.f.grades, { max: 120 })}
+              {field("gradesEn", s.f.gradesEn, { max: 120 })}
               {field("email", s.f.email, { type: "email", max: 254 })}
               {field("mapsUrl", s.f.mapsUrl, { wide: true, type: "url", max: 500 })}
               {field("notifyEmail", s.f.notifyEmail, { wide: true, type: "email", help: s.f.notifyHelp, max: 254 })}

@@ -40,7 +40,7 @@ export type Campus = {
   address: string; city: string;
   phone: string; whatsapp: string; email: string;
   hoursEs: string; hoursEn: string;
-  grades: string;
+  grades: string; gradesEn: string;
   mapsUrl: string;
   notifyEmail: string;          // solo en el panel; nunca se publica
   noteEs: string; noteEn: string;

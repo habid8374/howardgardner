@@ -110,7 +110,7 @@ export const campusInput = z.object({
   whatsapp: opt(20).refine((v) => v === "" || /^[0-9+()\s-]+$/.test(v)),
   email: opt(254).refine((v) => v === "" || z.email().safeParse(v).success),
   hoursEs: opt(120), hoursEn: opt(120),
-  grades: opt(120),
+  grades: opt(120), gradesEn: opt(120),
   mapsUrl: opt(500).refine((v) => v === "" || /^https:\/\/(www\.)?(google\.[a-z.]+\/maps|maps\.google\.[a-z.]+|maps\.app\.goo\.gl|goo\.gl\/maps)/.test(v)),
   notifyEmail: opt(254).refine((v) => v === "" || z.email().safeParse(v).success),
   noteEs: opt(400), noteEn: opt(400),

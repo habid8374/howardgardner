@@ -32,9 +32,9 @@ console.log("✓ Tablas listas");
 // Sedes iniciales (solo si la tabla está vacía). Después se administran desde el panel.
 const [{ n: campusCount }] = await sql`SELECT count(*)::int AS n FROM campuses`;
 if (!campusCount) {
-  await sql`INSERT INTO campuses (id, name_es, name_en, status, address, city, phone, whatsapp, hours_es, hours_en, grades, sort)
+  await sql`INSERT INTO campuses (id, name_es, name_en, status, address, city, phone, whatsapp, hours_es, hours_en, grades, grades_en, sort)
     VALUES ('principal', 'Sede principal', 'Main campus', 'open', 'Calle 12 #34 B-2', 'Sabanalarga, Atlántico', '301 202 8756', '301 202 8756',
-      'Lunes a viernes, 7:00 a. m. – 5:00 p. m.', 'Monday to Friday, 7:00 a.m. – 5:00 p.m.', 'Prejardín a grado 11°', 0)`;
+      'Lunes a viernes, 7:00 a. m. – 5:00 p. m.', 'Monday to Friday, 7:00 a.m. – 5:00 p.m.', 'Párvulos a grado 11°', 'Nursery to 11th grade', 0)`;
   await sql`INSERT INTO campuses (id, name_es, name_en, status, note_es, note_en, sort)
     VALUES ('sede2', 'Nueva sede', 'New campus', 'soon',
       'Estamos preparando la apertura de una nueva sede de Howard Gardner. Preinscríbete desde ya y te avisamos primero cuando abramos inscripciones.',
