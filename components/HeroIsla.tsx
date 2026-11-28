@@ -62,12 +62,13 @@ function Clouds({ list, cls }: { list: Cloud[]; cls: string }) {
   ));
 }
 
-function Star() {
+/* Escudo del colegio entre "Howard" y "Gardner": flota suave con un halo dorado detrás. */
+function Crest() {
   return (
-    <svg viewBox="0 0 100 100" aria-hidden>
-      <path fill="currentColor" d="M50 0 L57 35 L85 15 L65 43 L100 50 L65 57 L85 85 L57 65 L50 100 L43 65 L15 85 L35 57 L0 50 L35 43 L15 15 L43 35 Z" />
-      <circle cx="50" cy="50" r="9" fill="#fff6dc" />
-    </svg>
+    <span className={s.crestFloat}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/isla/escudo.webp" alt="" width={400} height={384} draggable={false} />
+    </span>
   );
 }
 
@@ -108,7 +109,7 @@ export default function HeroIsla() {
           .from(q("[data-far] [data-cloud]"), { opacity: 0, xPercent: (i) => (i % 2 ? 30 : -30), duration: 2, stagger: 0.1 }, 0.1)
           .from(q("[data-horizon] [data-cloud]"), { opacity: 0, yPercent: 30, duration: 1.8, stagger: 0.08 }, 0.3)
           .from(q("[data-char]"), { yPercent: 110, duration: 1.1, stagger: 0.035, ease: "expo.out" }, 0.5)
-          .from(q("[data-star]"), { scale: 0, rotate: -180, duration: 1.4, ease: "back.out(1.6)" }, 0.8)
+          .from(q("[data-crest]"), { scale: 0.4, opacity: 0, y: 30, duration: 1.4, ease: "back.out(1.7)" }, 0.8)
           .from(q("[data-island]"), { yPercent: 40, opacity: 0, scale: 0.9, filter: "blur(12px)", duration: 1.8, ease: "expo.out" }, 0.6)
           .from(q("[data-front] [data-cloud]"), { yPercent: 60, opacity: 0, duration: 1.6, stagger: 0.1 }, 0.9)
           .from(q("[data-ui]"), { opacity: 0, y: 16, duration: 0.9, stagger: 0.08 }, 1.4);
@@ -166,7 +167,7 @@ export default function HeroIsla() {
             <h1 id="isla-titulo" className={s.name} data-name data-exit-name>
               <span className="sr-only">Howard Gardner Bilingual School, colegio bilingüe en Sabanalarga, Atlántico</span>
               <Word text="Howard" />
-              <span className={s.star} data-star aria-hidden><Star /></span>
+              <span className={s.crest} data-crest aria-hidden><Crest /></span>
               <Word text="Gardner" />
             </h1>
           </div>
