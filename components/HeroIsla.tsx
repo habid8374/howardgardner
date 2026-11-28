@@ -37,6 +37,11 @@ const WALL = [
   { left: "10%", top: "14%", w: "60%" }, { left: "58%", top: "16%", w: "54%" }, { left: "-10%", top: "22%", w: "52%" },
 ];
 
+const FRINGE = [
+  { left: "-10%", top: "6%" }, { left: "6%", top: "22%" }, { left: "20%", top: "2%" }, { left: "36%", top: "20%" },
+  { left: "50%", top: "4%" }, { left: "64%", top: "24%" }, { left: "78%", top: "6%" }, { left: "90%", top: "22%" },
+];
+
 const DATA = [
   ["A+", "Categoría ICFES 2026"],
   ["#1", "Colegio de Sabanalarga"],
@@ -151,16 +156,19 @@ export default function HeroIsla({ t, enrollHref, homeHref, enrollLabel, siteLab
           .to(q("[data-exit-island]"), { scale: 1.35, yPercent: -18, duration: 0.7 }, 0)
           .to(q("[data-exit-far]"), { yPercent: -25, duration: 0.7 }, 0)
           .to(q("[data-exit-front]"), { yPercent: -30, scale: 1.2, duration: 0.7 }, 0)
-          // El muro parte de translateY(115%) en el CSS (así no aparece antes de que cargue el JS)
-          .to(q("[data-wall]"), { y: 0, duration: 0.4 }, 0.25)
-          .to(q("[data-wall-cloud]"), { yPercent: -20, duration: 0.4 }, 0.25)
-          .to({}, { duration: 0.35 }); // pausa con la pantalla cubierta antes del cierre
+        // Página suelta: el muro de nubes (parte de translateY(115%) en el CSS) cubre la pantalla y hay una pausa antes del cierre.
+        // En el sitio no hay muro: el borde de nubes de la sección siguiente sube con el scroll.
+        if (!embedded) {
+          exit.to(q("[data-wall]"), { y: 0, duration: 0.4 }, 0.25)
+            .to(q("[data-wall-cloud]"), { yPercent: -20, duration: 0.4 }, 0.25)
+            .to({}, { duration: 0.35 });
+        }
 
         return () => off();
       });
       return () => mm.revert();
     },
-    { scope: root },
+    { scope: root, dependencies: [embedded] },
   );
 
   return (
@@ -256,8 +264,8 @@ export default function HeroIsla({ t, enrollHref, homeHref, enrollLabel, siteLab
             </div>
           </div>
 
-          {/* Muro de nubes que cubre la pantalla al salir */}
-          <div className={s.wall} data-wall aria-hidden>
+          {/* Muro de nubes que cubre la pantalla al salir (página suelta) */}
+          {!embedded && <div className={s.wall} data-wall aria-hidden>
             {WALL.map((c, i) => (
               <div key={i} data-wall-cloud className={s.cloud} style={{ left: c.left, top: c.top, width: c.w }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -265,11 +273,24 @@ export default function HeroIsla({ t, enrollHref, homeHref, enrollLabel, siteLab
               </div>
             ))}
             <div className={s.fill} />
-          </div>
+          </div>}
 
           <div className={s.grain} aria-hidden />
         </section>
       </div>
+
+      {/* En el sitio: borde de nubes que sube sobre el hero y trae detrás la sección siguiente, sin pantalla vacía */}
+      {embedded && (
+        <div className={s.fringe} aria-hidden>
+          {FRINGE.map((c, i) => (
+            <div key={i} className={s.fringeCloud} style={{ left: c.left, top: c.top }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/isla/nube.webp" srcSet="/isla/nube-m.webp 600w, /isla/nube.webp 1200w" sizes="480px" alt="" draggable={false} />
+            </div>
+          ))}
+          <div className={s.fringeFill} />
+        </div>
+      )}
 
       {/* Cierre: lo que hay detrás de las nubes (solo en la página suelta, en español) */}
       {!embedded && (

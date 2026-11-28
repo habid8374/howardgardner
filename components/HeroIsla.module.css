@@ -3,7 +3,7 @@
 
 .scene { position: relative; height: 260svh; background: #f7f4ec; }
 /* Dentro del sitio el recorrido es más corto: tras las nubes sigue la sección de resultados */
-.scene.embedded { height: 200svh; }
+.scene.embedded { height: 130svh; margin-bottom: -30svh; }
 .sticky {
   position: sticky; top: 0; height: 100svh; overflow: hidden; isolation: isolate;
   background:
@@ -125,6 +125,12 @@
 .wall .fill { position: absolute; left: 0; right: 0; bottom: 0; top: 30%; background: linear-gradient(180deg, rgba(247, 244, 236, 0) 0%, #f7f4ec 22%); }
 .wall .cloud { position: absolute; }
 .wall .cloud img { animation: none; }
+
+/* Borde de nubes (solo dentro del sitio): va justo debajo del hero y encima de la sección siguiente */
+.fringe { position: relative; z-index: 2; overflow-x: clip; height: clamp(150px, 24svh, 260px); margin-bottom: -56px; pointer-events: none; }
+.fringeCloud { position: absolute; width: clamp(260px, 30vw, 470px); translate: 0 -30%; }
+.fringeCloud img { display: block; width: 100%; height: auto; }
+.fringeFill { position: absolute; left: 0; right: 0; bottom: 0; height: 62%; background: linear-gradient(180deg, rgba(247, 244, 236, 0) 0%, #f7f4ec 55%); }
 
 /* Grano de película */
 .grain {

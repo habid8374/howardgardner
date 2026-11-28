@@ -7,7 +7,7 @@ import CifraSube from "./CifraSube";
 export default function Results({ t }: { t: Dict }) {
   const r = t.results;
   return (
-    <section id="resultados" className="section bg-paper">
+    <section id="resultados" className="section relative z-[1] bg-paper">
       <div className="wrap">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
           <div>
