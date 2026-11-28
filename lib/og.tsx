@@ -62,6 +62,80 @@ export async function ogImage(lang: Lang, page: PageKey) {
   });
 }
 
+/* ── Tarjeta del inicio: el hero de la isla flotante (cielo, nubes, «Howard [escudo] Gardner» y el colegio en miniatura) ── */
+export async function ogHome(lang: Lang) {
+  const t = getDictionary(lang);
+  const [fraunces, manrope700, logo, isla, nube, escudo] = await Promise.all([
+    file("fraunces-500.woff"), file("manrope-700.woff"),
+    dataUrl("logo.png", "image/png"), dataUrl("isla.png", "image/png"), dataUrl("nube.png", "image/png"), dataUrl("escudo.png", "image/png"),
+  ]);
+  const cloud = (left: number, top: number, w: number, opacity = 1, flip = false) => (
+    <img src={nube} width={w} height={Math.round((w * 302) / 620)} alt=""
+      style={{ position: "absolute", left, top, opacity, ...(flip ? { transform: "scaleX(-1)" } : {}) }} />
+  );
+
+  const png = new ImageResponse(
+    (
+      <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", fontFamily: "Manrope",
+        background: "linear-gradient(180deg, #1f4c96 0%, #3f78c2 30%, #8fbde6 60%, #dfeaf2 80%, #f6e6c8 100%)" }}>
+        {/* Nubes de fondo */}
+        {cloud(-90, 150, 380, 0.8)}
+        {cloud(900, 120, 380, 0.85, true)}
+        {cloud(-60, 340, 420)}
+        {cloud(860, 330, 440, 1, true)}
+
+        {/* Barra superior: marca e inscripciones */}
+        <div style={{ position: "absolute", left: 40, top: 30, display: "flex", alignItems: "center", gap: 12 }}>
+          <img src={logo} width={48} height={46} alt="" />
+          <div style={{ display: "flex", flexDirection: "column", color: "white" }}>
+            <span style={{ fontSize: 17, fontWeight: 700, letterSpacing: 1.5 }}>HOWARD GARDNER</span>
+            <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: 3.5, color: "#f3dfa6" }}>BILINGUAL SCHOOL</span>
+          </div>
+        </div>
+        <div style={{ position: "absolute", right: 40, top: 34, display: "flex", alignItems: "center", height: 40, padding: "0 20px", borderRadius: 999,
+          background: GOLD, color: INK, fontSize: 17, fontWeight: 700 }}>
+          {t.common.enroll}
+        </div>
+
+        {/* Nombre con el escudo en el centro */}
+        <div style={{ position: "absolute", left: 0, right: 0, top: 78, display: "flex", justifyContent: "center", alignItems: "center", gap: 18,
+          fontFamily: "Fraunces", fontSize: 118, color: "white", letterSpacing: -3 }}>
+          <span>Howard</span>
+          <img src={escudo} width={104} height={100} alt="" style={{ marginTop: -18 }} />
+          <span>Gardner</span>
+        </div>
+
+        {/* La isla */}
+        <img src={isla} width={720} height={403} alt="" style={{ position: "absolute", left: 240, top: 214 }} />
+
+        {/* Nubes del frente */}
+        {cloud(-120, 470, 520)}
+        {cloud(790, 480, 520, 1, true)}
+
+        {/* Datos clave */}
+        <div style={{ position: "absolute", left: 40, bottom: 30, display: "flex", gap: 8 }}>
+          {t.og.badges.map((b, i) => (
+            <div key={b} style={{ display: "flex", alignItems: "center", height: 36, padding: "0 14px", borderRadius: 999, fontSize: 15, fontWeight: 700,
+              ...(i === 0 ? { background: GOLD, color: INK } : { background: "rgba(12,22,49,0.82)", color: "white" }) }}>
+              {b}
+            </div>
+          ))}
+        </div>
+      </div>
+    ),
+    {
+      ...OG_SIZE,
+      fonts: [
+        { name: "Fraunces", data: fraunces, weight: 500, style: "normal" },
+        { name: "Manrope", data: manrope700, weight: 700, style: "normal" },
+      ],
+    },
+  );
+  const { default: sharp } = await import("sharp");
+  const jpg = await sharp(Buffer.from(await png.arrayBuffer())).jpeg({ quality: 84, mozjpeg: true }).toBuffer();
+  return new Response(new Uint8Array(jpg), { headers: { "Content-Type": "image/jpeg" } });
+}
+
 type Card = { eyebrow: string; title: [string, string, string]; badges: readonly string[]; side: React.ReactNode };
 
 /** Tarjeta base: fondo de dibujos, escudo, título y etiquetas a la izquierda; a la derecha, lo que se pase en `side`. */
