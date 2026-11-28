@@ -69,13 +69,17 @@
 .ui a { pointer-events: auto; }
 
 /* HUD en letra monoespaciada */
+/* Pastilla azul noche translúcida: se lee igual sobre cielo azul o sobre nubes blancas */
 .hud {
   position: absolute; z-index: 6; font-family: var(--font-mono-hud), ui-monospace, monospace;
-  font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; line-height: 1.7; color: rgba(255, 255, 255, 0.92);
-  text-shadow: 0 1px 10px rgba(12, 22, 49, 0.45);
+  font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; line-height: 1.75; color: #fff;
+  padding: 10px 14px; border-radius: 14px;
+  background: rgba(12, 22, 49, 0.62); border: 1px solid rgba(227, 178, 60, 0.35);
+  -webkit-backdrop-filter: blur(10px) saturate(140%); backdrop-filter: blur(10px) saturate(140%);
+  box-shadow: 0 10px 30px -12px rgba(12, 22, 49, 0.55);
 }
-.hud b { font-weight: 500; color: #fff; }
-.hud .dim { color: rgba(255, 255, 255, 0.78); }
+.hud b { font-weight: 600; color: #fff; }
+.hud .dim { color: var(--gold-soft); }
 .hudTL { left: clamp(16px, 3vw, 40px); top: 92px; }
 .hudTR { right: clamp(16px, 3vw, 40px); top: 92px; text-align: right; }
 .live { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #5be38a; margin-right: 8px; vertical-align: 1px; box-shadow: 0 0 0 0 rgba(91, 227, 138, 0.6); animation: pulse 2s infinite; }
@@ -162,7 +166,7 @@
   .name { top: 140px; flex-direction: column; gap: 0; font-size: clamp(3.4rem, 19vw, 6rem); line-height: 0.92; }
   .crest { order: -1; width: 0.72em; margin: 0 0 0.06em; }
   .islandWrap { left: 50%; width: 124vw; top: 56%; }
-  .hudTL { top: 74px; font-size: 0.58rem; }
+  .hudTL { top: 74px; font-size: 0.56rem; padding: 6px 10px; border-radius: 10px; line-height: 1.6; }
   .hudTL > div:last-child { display: none; }
   .wall .cloud { min-width: 115%; }
   .hudTR { display: none; }
@@ -180,9 +184,9 @@
 
 /* Dentro del sitio en el celular: debajo del menú del sitio y por encima de la barra de WhatsApp/Llamar */
 @media (max-width: 760px) {
-  .embedded .hudTL { top: 88px; }
-  .embedded .name { top: 150px; }
-  .embedded .islandWrap { top: 55%; }
+  .embedded .hudTL { top: 86px; }
+  .embedded .name { top: 160px; }
+  .embedded .islandWrap { top: 56%; }
   .embedded .copy { bottom: calc(84px + env(safe-area-inset-bottom)); }
 }
 

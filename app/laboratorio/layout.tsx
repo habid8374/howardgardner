@@ -7,7 +7,7 @@ import { SITE_URL } from "@/lib/site";
    No aparece en el menú, no se indexa y no está en el mapa del sitio. */
 const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"], axes: ["opsz", "SOFT"], display: "swap" });
 const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"], display: "swap" });
-const mono = JetBrains_Mono({ variable: "--font-mono-hud", subsets: ["latin"], weight: ["400", "500"], display: "swap" });
+const mono = JetBrains_Mono({ variable: "--font-mono-hud", subsets: ["latin"], weight: ["400", "500", "600"], display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

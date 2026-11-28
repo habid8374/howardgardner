@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { Fraunces, Manrope } from "next/font/google";
+import { Fraunces, Manrope, JetBrains_Mono } from "next/font/google";
 import ConsentAnalytics from "@/components/ConsentAnalytics";
 import CookieBanner from "@/components/CookieBanner";
 import Header from "@/components/Header";
@@ -13,6 +13,8 @@ import "../globals.css";
 
 const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"], axes: ["opsz", "SOFT"], display: "swap" });
 const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"], display: "swap" });
+// Letra monoespaciada de los datos del hero (ubicación y hora local)
+const mono = JetBrains_Mono({ variable: "--font-mono-hud", subsets: ["latin"], weight: ["400", "500", "600"], display: "swap" });
 
 export const dynamicParams = false;
 
@@ -96,7 +98,7 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
   };
 
   return (
-    <html lang={HTML_LANG[lang]} className={`${fraunces.variable} ${manrope.variable}`} data-scroll-behavior="smooth">
+    <html lang={HTML_LANG[lang]} className={`${fraunces.variable} ${manrope.variable} ${mono.variable}`} data-scroll-behavior="smooth">
       <body>
         <a
           href="#contenido"
