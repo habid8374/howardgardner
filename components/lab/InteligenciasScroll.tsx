@@ -6,6 +6,7 @@
 // movimiento» se muestran como lista, sin fijar la sección.
 
 import { useRef, useState } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -15,6 +16,9 @@ import type { Lang } from "@/lib/i18n";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 type Item = { icono: LucideIcon; color: string; d: { es: string; en: string } };
+
+// Ilustraciones hechas con IA (ElevenLabs), una por inteligencia: /inteligencias/01.webp … 08.webp
+const img = (i: number) => `/inteligencias/0${i + 1}.webp`;
 
 // Descripciones generales de la teoría de Howard Gardner (no son datos del colegio).
 const ITEMS: Item[] = [
@@ -97,7 +101,7 @@ export default function InteligenciasScroll({ lang, eyebrow, title, lead, names 
 
   return (
     <section ref={root} id="inteligencias" className="group/ih relative bg-ink text-paper">
-      <div className="ih-pin relative overflow-hidden group-data-[fijo=si]/ih:flex group-data-[fijo=si]/ih:h-screen group-data-[fijo=si]/ih:items-center">
+      <div className="ih-pin relative overflow-hidden group-data-[fijo=si]/ih:flex group-data-[fijo=si]/ih:h-screen group-data-[fijo=si]/ih:items-center group-data-[fijo=si]/ih:pt-[76px]">
         {/* brillo de color de la inteligencia activa */}
         <div aria-hidden className="ih-glow pointer-events-none absolute right-[8%] top-1/2 hidden h-[520px] w-[520px] -translate-y-1/2 rounded-full opacity-25 blur-[120px] lg:block" />
 
@@ -122,20 +126,23 @@ export default function InteligenciasScroll({ lang, eyebrow, title, lead, names 
           </div>
 
           {/* tarjetas: lista en celular; apiladas en el mismo lugar en computador */}
-          <ol className="relative grid gap-4 group-data-[fijo=si]/ih:block group-data-[fijo=si]/ih:h-[440px]">
+          <ol className="relative grid gap-4 group-data-[fijo=si]/ih:block group-data-[fijo=si]/ih:h-[min(560px,calc(100svh-150px))]">
             {ITEMS.map(({ icono: Icono, color, d }, i) => (
               <li
                 key={i}
-                className="ih-card rounded-[28px] border border-paper/10 bg-paper/[0.06] p-6 backdrop-blur-sm group-data-[fijo=si]/ih:absolute group-data-[fijo=si]/ih:inset-0 group-data-[fijo=si]/ih:flex group-data-[fijo=si]/ih:flex-col group-data-[fijo=si]/ih:justify-center group-data-[fijo=si]/ih:p-10 sm:p-8"
+                className="ih-card overflow-hidden rounded-[28px] border border-paper/10 bg-paper/[0.06] p-6 backdrop-blur-sm group-data-[fijo=si]/ih:absolute group-data-[fijo=si]/ih:inset-0 group-data-[fijo=si]/ih:flex group-data-[fijo=si]/ih:flex-col group-data-[fijo=si]/ih:p-8 sm:p-8"
               >
+                <div className="relative -mx-6 -mt-6 mb-6 aspect-[16/9] overflow-hidden rounded-t-[27px] sm:-mx-8 sm:-mt-8 group-data-[fijo=si]/ih:-mx-8 group-data-[fijo=si]/ih:-mt-8 group-data-[fijo=si]/ih:mb-6 group-data-[fijo=si]/ih:aspect-auto group-data-[fijo=si]/ih:min-h-0 group-data-[fijo=si]/ih:flex-1">
+                  <Image src={img(i)} alt="" fill sizes="(min-width: 1024px) 560px, 100vw" className="object-cover" />
+                </div>
                 <div className="flex items-center gap-4">
-                  <span className="flex h-14 w-14 flex-none items-center justify-center rounded-2xl group-data-[fijo=si]/ih:h-20 group-data-[fijo=si]/ih:w-20" style={{ backgroundColor: color + "26", color }}>
-                    <Icono className="h-7 w-7 group-data-[fijo=si]/ih:h-10 group-data-[fijo=si]/ih:w-10" aria-hidden />
+                  <span className="flex h-12 w-12 flex-none items-center justify-center rounded-2xl" style={{ backgroundColor: color + "26", color }}>
+                    <Icono className="h-6 w-6" aria-hidden />
                   </span>
                   <span className="text-sm font-bold tracking-[0.2em] text-paper/50">0{i + 1}</span>
                 </div>
-                <h3 className="mt-5 font-[family-name:var(--font-display)] text-3xl leading-tight text-paper group-data-[fijo=si]/ih:text-5xl">{names[i]}</h3>
-                <p className="mt-3 text-base leading-relaxed text-paper/75 group-data-[fijo=si]/ih:max-w-md group-data-[fijo=si]/ih:text-lg">{d[lang]}</p>
+                <h3 className="mt-4 font-[family-name:var(--font-display)] text-3xl leading-tight text-paper group-data-[fijo=si]/ih:text-4xl">{names[i]}</h3>
+                <p className="mt-3 text-base leading-relaxed text-paper/75 group-data-[fijo=si]/ih:text-lg">{d[lang]}</p>
               </li>
             ))}
           </ol>
