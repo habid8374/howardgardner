@@ -21,6 +21,7 @@ export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   if (LOCALES.some((l) => pathname === `/${l}` || pathname.startsWith(`/${l}/`))) return;
   if (pathname === "/admin" || pathname.startsWith("/admin/")) return; // panel del colegio, solo en español
+  if (pathname.startsWith("/laboratorio/")) return; // prototipos de diseño, sin idioma y sin indexar
 
   const url = request.nextUrl.clone();
   url.pathname = LEGACY[pathname] ?? `/${preferredLang(request)}${pathname === "/" ? "" : pathname}`;
