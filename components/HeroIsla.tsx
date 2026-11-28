@@ -6,14 +6,13 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import s from "./HeroIsla.module.css";
+import type { Dict } from "@/lib/dictionaries";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 /* Hero "isla flotante": el colegio en miniatura sobre una isla de tierra, entre nubes.
    Capas: cielo → nubes lejanas → nombre → nubes del horizonte → isla → nubes del frente → HUD y textos.
    Solo datos reales del colegio (ICFES 2026, ranking, años, Oxford Quality) y la hora real de Sabanalarga. */
-
-const ENROLL = "/es/admisiones#preinscripcion";
 
 type Cloud = { top: string; left: string; w: string; dur: number; delay: number; amp?: string; op?: number; flip?: boolean };
 
@@ -93,8 +92,19 @@ function Word({ text }: { text: string }) {
   );
 }
 
-export default function HeroIsla() {
+type Props = {
+  t: Dict["isla"];
+  enrollHref: string;
+  homeHref: string;
+  enrollLabel: string;
+  siteLabel: string;
+  /** Dentro del sitio: sin barra propia (usa el menú del sitio) ni bloque de cierre (sigue la sección de resultados). */
+  embedded?: boolean;
+};
+
+export default function HeroIsla({ t, enrollHref, homeHref, enrollLabel, siteLabel, embedded = false }: Props) {
   const root = useRef<HTMLDivElement>(null);
+  const Wrapper = embedded ? "div" : "main";
   const time = useBogotaTime();
 
   useGSAP(
@@ -154,8 +164,8 @@ export default function HeroIsla() {
   );
 
   return (
-    <main>
-      <div ref={root} className={s.scene}>
+    <Wrapper>
+      <div ref={root} className={`${s.scene} ${embedded ? s.embedded : ""}`}>
         <section className={s.sticky} aria-labelledby="isla-titulo">
           <div data-sky className="absolute inset-0" aria-hidden />
 
@@ -165,7 +175,7 @@ export default function HeroIsla() {
 
           <div className={s.layer} data-depth="0.5" style={{ zIndex: 2 }}>
             <h1 id="isla-titulo" className={s.name} data-name data-exit-name>
-              <span className="sr-only">Howard Gardner Bilingual School, colegio bilingüe en Sabanalarga, Atlántico</span>
+              <span className="sr-only">{t.srTitle}</span>
               <Word text="Howard" />
               <span className={s.crest} data-crest aria-hidden><Crest /></span>
               <Word text="Gardner" />
@@ -185,7 +195,7 @@ export default function HeroIsla() {
                     src="/isla/isla.webp"
                     srcSet="/isla/isla-m.webp 1000w, /isla/isla.webp 1800w"
                     sizes="(max-width: 760px) 128vw, 66vw"
-                    alt="Ilustración del colegio Howard Gardner en miniatura: edificio en forma de L que dobla en la esquina, con columnas azules, la entrada con el escudo y una fila de palmas a lo largo de la vía; adentro otro bloque, la cancha techada, la cancha de arena, el parque infantil y un mini zoológico, sobre una isla entre las nubes"
+                    alt={t.alt}
                     fetchPriority="high"
                     draggable={false}
                   />
@@ -199,50 +209,49 @@ export default function HeroIsla() {
             <div data-front data-exit-front className="absolute inset-0"><Clouds list={FRONT} cls={s.front} /></div>
           </div>
 
-          {/* Barra superior */}
-          <header className={s.top} data-ui>
-            <Link href="/es" className={s.brand}>
+          {/* Barra superior (solo en la página suelta; en el sitio se usa el menú principal) */}
+          {!embedded && <header className={s.top} data-ui>
+            <Link href={homeHref} className={s.brand}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/howard_gardner_logo_sin_fondo.png" alt="" />
               <span>Howard Gardner<br /><small style={{ fontWeight: 500, opacity: 0.8 }}>Bilingual School</small></span>
             </Link>
             <div className="flex items-center gap-3">
-              <Link href="/es" className={s.ghost}>Ver el sitio</Link>
-              <Link href={ENROLL} className={s.pill}>Inscripciones 2027</Link>
+              <Link href={homeHref} className={s.ghost}>{siteLabel}</Link>
+              <Link href={enrollHref} className={s.pill}>{enrollLabel}</Link>
             </div>
-          </header>
+          </header>}
 
           {/* HUD con datos reales */}
           <div data-ui-exit className={s.ui}>
             <div className={`${s.hud} ${s.hudTL}`} data-ui>
-              <div><b>Sabanalarga, Atlántico</b></div>
-              <div className={s.dim}>10°38′N · 74°55′O</div>
-              <div className={s.dim}>Preescolar a grado 11°</div>
+              <div><b>{t.place}</b></div>
+              <div className={s.dim}>{t.coords}</div>
+              <div className={s.dim}>{t.grades}</div>
             </div>
             <div className={`${s.hud} ${s.hudTR}`} data-ui>
-              <div><span className={s.live} aria-hidden />Hora local <b suppressHydrationWarning>{time ?? "--:--:--"}</b></div>
-              <div className={s.dim}>ICFES 2026 · Categoría A+</div>
-              <div className={s.dim}>Inscripciones 2027 abiertas</div>
+              <div><span className={s.live} aria-hidden />{t.localTime} <b suppressHydrationWarning>{time ?? "--:--:--"}</b></div>
+              <div className={s.dim}>{t.icfes}</div>
+              <div className={s.dim}>{t.open}</div>
             </div>
 
             <div className={s.badge} data-ui>
               <strong>A+</strong>
-              Único colegio A+<br />de Sabanalarga
+              {t.badge[0]}<br />{t.badge[1]}
             </div>
 
             <div className={s.copy} data-ui>
               <p>
-                <strong>El colegio bilingüe número uno de Sabanalarga.</strong> Hace 16 años formamos niños y jóvenes en
-                español e inglés, desde Prejardín hasta grado 11°.
+                <strong>{t.leadStrong}</strong> {t.lead}
               </p>
-              <Link href={ENROLL} className={s.pill}>
-                Preinscribir a mi hijo
+              <Link href={enrollHref} className={s.pill}>
+                {t.cta}
                 <span className={s.arrow} aria-hidden>→</span>
               </Link>
             </div>
 
             <div className={s.hint} data-ui aria-hidden>
-              Desliza
+              {t.scroll}
               <i />
             </div>
           </div>
@@ -262,28 +271,30 @@ export default function HeroIsla() {
         </section>
       </div>
 
-      {/* Cierre: lo que hay detrás de las nubes */}
-      <section className={s.closing} aria-labelledby="isla-cierre">
-        <div className={s.inner}>
-          <p className={s.kicker}>Howard Gardner Bilingual School · Sabanalarga, Atlántico</p>
-          <h2 id="isla-cierre">Dieciséis años formando <em>en dos idiomas</em>, con resultados que se ven.</h2>
-          <div className={s.dataLine}>
-            {DATA.map(([n, t]) => (
-              <div key={t}>
-                <strong>{n}</strong>
-                <span>{t}</span>
-              </div>
-            ))}
+      {/* Cierre: lo que hay detrás de las nubes (solo en la página suelta, en español) */}
+      {!embedded && (
+        <section className={s.closing} aria-labelledby="isla-cierre">
+          <div className={s.inner}>
+            <p className={s.kicker}>Howard Gardner Bilingual School · Sabanalarga, Atlántico</p>
+            <h2 id="isla-cierre">Dieciséis años formando <em>en dos idiomas</em>, con resultados que se ven.</h2>
+            <div className={s.dataLine}>
+              {DATA.map(([n, label]) => (
+                <div key={label}>
+                  <strong>{n}</strong>
+                  <span>{label}</span>
+                </div>
+              ))}
+            </div>
+            <div className={s.actions}>
+              <Link href={enrollHref} className={s.pill}>
+                {enrollLabel}
+                <span className={s.arrow} aria-hidden>→</span>
+              </Link>
+              <Link href={homeHref} className={s.ghost}>Conocer el colegio</Link>
+            </div>
           </div>
-          <div className={s.actions}>
-            <Link href={ENROLL} className={s.pill}>
-              Inscripciones 2027
-              <span className={s.arrow} aria-hidden>→</span>
-            </Link>
-            <Link href="/es" className={s.ghost}>Conocer el colegio</Link>
-          </div>
-        </div>
-      </section>
-    </main>
+        </section>
+      )}
+    </Wrapper>
   );
 }

@@ -93,6 +93,22 @@ export const es = {
     },
   ],
 
+  // Hero "isla flotante" del inicio: el colegio en miniatura entre las nubes
+  isla: {
+    srTitle: "Howard Gardner Bilingual School, colegio bilingüe en Sabanalarga, Atlántico",
+    alt: "Ilustración del colegio Howard Gardner en miniatura: edificio en forma de L que dobla en la esquina, con columnas azules, la entrada con el escudo y una fila de palmas a lo largo de la vía; adentro otro bloque, la cancha techada, la cancha de arena, el parque infantil y un mini zoológico, sobre una isla entre las nubes",
+    place: "Sabanalarga, Atlántico",
+    coords: "10°38′N · 74°55′O",
+    grades: "Preescolar a grado 11°",
+    localTime: "Hora local",
+    icfes: "ICFES 2026 · Categoría A+",
+    open: "Inscripciones 2027 abiertas",
+    badge: ["Único colegio A+", "de Sabanalarga"],
+    leadStrong: "El colegio bilingüe número uno de Sabanalarga.",
+    lead: "Hace 16 años formamos niños y jóvenes en español e inglés, desde Prejardín hasta grado 11°.",
+    cta: "Preinscribir a mi hijo",
+    scroll: "Desliza",
+  },
   hero: {
     eyebrow: "Sabanalarga · Preescolar a 11°",
     title: ["El colegio bilingüe ", "número uno", " de Sabanalarga."],

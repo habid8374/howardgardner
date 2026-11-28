@@ -94,6 +94,22 @@ export const en: Dict = {
     },
   ],
 
+  // "Floating island" home hero: the school in miniature among the clouds
+  isla: {
+    srTitle: "Howard Gardner Bilingual School, bilingual school in Sabanalarga, Atlántico, Colombia",
+    alt: "Miniature illustration of Howard Gardner school: an L-shaped building turning at the street corner, with blue pillars, the entrance with the school crest and a row of palm trees along the road; inside, a second building, the covered court, the sand soccer field, the playground and a mini zoo, on an island among the clouds",
+    place: "Sabanalarga, Atlántico",
+    coords: "10°38′N · 74°55′W",
+    grades: "Pre-K to 11th grade",
+    localTime: "Local time",
+    icfes: "ICFES 2026 · A+ rating",
+    open: "2027 enrollment open",
+    badge: ["The only A+ school", "in Sabanalarga"],
+    leadStrong: "The number one bilingual school in Sabanalarga.",
+    lead: "For 16 years we have taught children and teenagers in Spanish and English, from Pre-K through 11th grade.",
+    cta: "Pre-enroll my child",
+    scroll: "Scroll",
+  },
   hero: {
     eyebrow: "Sabanalarga, Colombia · Pre-K to 11th grade",
     title: ["The ", "number one", " bilingual school in Sabanalarga."],

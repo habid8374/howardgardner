@@ -2,6 +2,8 @@
    y con GSAP (entrada, paralaje con el cursor y salida con el scroll hacia las nubes). */
 
 .scene { position: relative; height: 260svh; background: #f7f4ec; }
+/* Dentro del sitio el recorrido es más corto: tras las nubes sigue la sección de resultados */
+.scene.embedded { height: 200svh; }
 .sticky {
   position: sticky; top: 0; height: 100svh; overflow: hidden; isolation: isolate;
   background:
@@ -168,6 +170,14 @@
   .hint { display: none; }
   .dataLine { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dataLine > div { border-right: 0; margin-right: 0; border-bottom: 1px solid rgba(12, 22, 49, 0.12); padding-bottom: 20px; }
+}
+
+/* Dentro del sitio en el celular: debajo del menú del sitio y por encima de la barra de WhatsApp/Llamar */
+@media (max-width: 760px) {
+  .embedded .hudTL { top: 88px; }
+  .embedded .name { top: 150px; }
+  .embedded .islandWrap { top: 55%; }
+  .embedded .copy { bottom: calc(84px + env(safe-area-inset-bottom)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
