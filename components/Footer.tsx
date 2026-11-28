@@ -17,7 +17,7 @@ export default function Footer({ lang, t }: { lang: Lang; t: Dict }) {
               <Image src="/howard_gardner_logo_sin_fondo.png" alt="" width={52} height={50} className="h-12 w-auto" />
               <span className="flex flex-col leading-none">
                 <span className="font-extrabold tracking-[0.08em]">HOWARD GARDNER</span>
-                <span className="mt-1 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-gold">Bilingual School</span>
+                <span className="mt-1 text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-gold">Bilingual School</span>
               </span>
             </Link>
             <p className="h-display mt-8 max-w-sm text-[1.7rem] leading-tight text-white/90">Your Vision Is Our Inspiration.</p>
