@@ -12,7 +12,7 @@ export default function MapEmbed({
   const current = parseConsent(raw);
 
   if (current?.maps) {
-    return <iframe src={src} title={title} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="absolute inset-0 h-full w-full border-0" />;
+    return <iframe src={src} title={title} loading="lazy" referrerPolicy="strict-origin-when-cross-origin" className="absolute inset-0 h-full w-full border-0" />;
   }
 
   // Sin permiso: un mapa ilustrado (decorativo, no es la ubicación exacta) con la dirección real

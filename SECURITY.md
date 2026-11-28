@@ -2,7 +2,7 @@
 
 Referencias: **OWASP Top 10:2025** y **OWASP ASVS 5.0** (mayo de 2025). Meta para producción: **ASVS nivel 2**, el recomendado para sitios que manejan datos personales (aquí, datos de menores).
 
-Estado a 18 de noviembre de 2026. La demo ya funciona con **servidor real**: base de datos Neon, adjuntos en Vercel Blob privado y API en `app/api/`. La columna **Producción** lista lo que falta antes de recibir datos reales.
+Estado a 28 de noviembre de 2026 (revisión tras los cambios de diseño: hero, inteligencias con GSAP, cifras, camino de niveles, mapa ilustrado y aviso de cookies). La demo ya funciona con **servidor real**: base de datos Neon, adjuntos en Vercel Blob privado y API en `app/api/`. La columna **Producción** lista lo que falta antes de recibir datos reales.
 
 ## Matriz OWASP Top 10:2025
 
@@ -29,6 +29,12 @@ Estado a 18 de noviembre de 2026. La demo ya funciona con **servidor real**: bas
 - **Superusuario `axentia`** (soporte de Axentia): todos los permisos; solo otro superusuario puede modificarlo o desactivarlo. No se puede crear un superusuario desde el panel ni por la API: solo con `scripts/db-setup.mjs --superusuario`.
 - Los formularios de configuración rechazan campos no previstos (`.strict()`): sin asignación masiva de permisos.
 - Cambiar el nombre de usuario queda registrado en `audit_log` y cierra las sesiones abiertas con el nombre anterior.
+
+## Revisión del 28 de noviembre de 2026
+- Dependencias nuevas: `gsap` 3.15.1 y `@gsap/react` 2.1.2 (licencia estándar gratuita, uso comercial permitido). `npm audit --omit=dev`: 0 vulnerabilidades.
+- Sin código peligroso nuevo (sin `dangerouslySetInnerHTML`, `eval` ni enlaces externos sin `noopener`).
+- En vivo, computador y celular: 0 errores y 0 bloqueos de CSP; ningún tercero carga antes de aceptar cookies; el mapa de Google solo carga con permiso y ahora con `referrerPolicy="strict-origin-when-cross-origin"`.
+- Pruebas del servidor repetidas en vivo: acceso sin sesión (401), CSRF (403), superusuario protegido, contraseñas débiles rechazadas, sesiones cerradas al cambiar clave o usuario, asignación masiva rechazada, validación de preinscripción y PQRSF, adjuntos falsos rechazados y descarga solo con permiso.
 
 ## Privacidad y cookies (Ley 1581 de 2012)
 - Aviso de cookies con consentimiento: **nada de terceros se carga antes de elegir**. El mapa de Google y las estadísticas solo se activan con permiso (`lib/consent.ts`).
