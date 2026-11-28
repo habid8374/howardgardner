@@ -1,9 +1,9 @@
 "use client";
 
 // Sección de Pedagogía: "Ocho maneras de ser inteligente" como historia que avanza
-// con el scroll. En computador la sección se queda fija y las ocho
-// inteligencias pasan una a una (GSAP + ScrollTrigger). En celular y con «reducir
-// movimiento» se muestran como lista, sin fijar la sección.
+// con el scroll. La sección se queda fija y las ocho inteligencias pasan una a una
+// (GSAP + ScrollTrigger), en computador y en celular. Con «reducir movimiento» se
+// muestran como lista, sin fijar la sección.
 
 import { useRef, useState } from "react";
 import Image from "next/image";
@@ -44,8 +44,8 @@ export default function InteligenciasScroll({ lang, t }: Props) {
     () => {
       const mm = gsap.matchMedia();
 
-      // Computador: sección fija y tarjetas que se reemplazan con el scroll
-      mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
+      // Computador y celular: sección fija y tarjetas que se reemplazan con el scroll
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
         const el = root.current!;
         el.dataset.fijo = "si";
         const cards = gsap.utils.toArray<HTMLElement>(".ih-card", el);
@@ -79,17 +79,6 @@ export default function InteligenciasScroll({ lang, t }: Props) {
         };
       });
 
-      // Celular: cada tarjeta sube suave al entrar en pantalla
-      mm.add("(max-width: 1023px) and (prefers-reduced-motion: no-preference)", () => {
-        const cards = gsap.utils.toArray<HTMLElement>(".ih-card", root.current);
-        gsap.set(cards, { autoAlpha: 0, y: 28 });
-        ScrollTrigger.batch(cards, {
-          start: "top 88%",
-          once: true,
-          onEnter: (b) => gsap.to(b, { autoAlpha: 1, y: 0, stagger: 0.08, duration: 0.6, ease: "power2.out" }),
-        });
-      });
-
       return () => mm.revert();
     },
     { scope: root }
@@ -97,12 +86,18 @@ export default function InteligenciasScroll({ lang, t }: Props) {
 
   return (
     <section ref={root} id="pedagogia" className="group/ih relative bg-navy text-paper">
-      <div className="ih-pin relative overflow-hidden group-data-[fijo=si]/ih:flex group-data-[fijo=si]/ih:h-screen group-data-[fijo=si]/ih:items-center group-data-[fijo=si]/ih:pt-[76px]">
+      {/* celular con la sección fija: la introducción va antes, para que la tarjeta tenga toda la pantalla */}
+      <div className="wrap hidden pb-2 pt-20 max-lg:group-data-[fijo=si]/ih:block">
+        <p className="eyebrow text-gold">{eyebrow}</p>
+        <h2 className="h-section mt-5 text-paper">{title}</h2>
+        <p className="lead mt-6 text-paper/75">{lead}</p>
+      </div>
+      <div className="ih-pin relative overflow-hidden group-data-[fijo=si]/ih:flex group-data-[fijo=si]/ih:h-[100svh] group-data-[fijo=si]/ih:items-center group-data-[fijo=si]/ih:pt-[72px] max-md:group-data-[fijo=si]/ih:pb-[84px] lg:group-data-[fijo=si]/ih:pt-[76px] lg:group-data-[fijo=si]/ih:pb-0">
         {/* brillo de color de la inteligencia activa */}
-        <div aria-hidden className="ih-glow pointer-events-none absolute right-[8%] top-1/2 hidden h-[520px] w-[520px] -translate-y-1/2 rounded-full opacity-25 blur-[120px] lg:block" />
+        <div aria-hidden className="ih-glow pointer-events-none absolute right-[8%] top-1/2 hidden h-[320px] w-[320px] -translate-y-1/2 rounded-full opacity-25 blur-[90px] group-data-[fijo=si]/ih:block lg:h-[520px] lg:w-[520px] lg:blur-[120px]" />
 
-        <div className="wrap relative grid grid-cols-1 gap-10 py-20 lg:grid-cols-[0.95fr_1.05fr] lg:items-start lg:gap-16 lg:py-28 group-data-[fijo=si]/ih:items-center group-data-[fijo=si]/ih:py-0">
-          <div className="lg:sticky lg:top-28 group-data-[fijo=si]/ih:static">
+        <div className="wrap relative grid grid-cols-1 gap-10 py-20 lg:grid-cols-[0.95fr_1.05fr] lg:items-start lg:gap-16 lg:py-28 group-data-[fijo=si]/ih:w-full group-data-[fijo=si]/ih:items-center group-data-[fijo=si]/ih:py-0">
+          <div className="lg:sticky lg:top-28 group-data-[fijo=si]/ih:static max-lg:group-data-[fijo=si]/ih:hidden">
             <p className="eyebrow text-gold">{eyebrow}</p>
             <h2 className="h-section mt-5 text-paper">{title}</h2>
             <p className="lead mt-6 max-w-xl text-paper/75">{lead}</p>
@@ -121,14 +116,28 @@ export default function InteligenciasScroll({ lang, t }: Props) {
             </div>
           </div>
 
-          {/* tarjetas: lista en celular; apiladas en el mismo lugar en computador */}
-          <ol className="relative grid gap-4 group-data-[fijo=si]/ih:block group-data-[fijo=si]/ih:h-[min(560px,calc(100svh-150px))]">
+          <div>
+          {/* contador en celular, encima de la tarjeta */}
+          <div className="mb-4 hidden items-center justify-between max-lg:group-data-[fijo=si]/ih:flex">
+            <p className="font-[family-name:var(--font-display)] text-4xl leading-none text-gold tabular-nums">
+              0{activa + 1}
+              <span className="text-lg text-paper/40"> / 08</span>
+            </p>
+            <ol className="flex gap-1" aria-hidden>
+              {ITEMS.map((_, i) => (
+                <li key={i} className={`h-1.5 w-5 rounded-full transition-colors duration-300 ${i <= activa ? "bg-gold" : "bg-paper/20"}`} />
+              ))}
+            </ol>
+          </div>
+
+          {/* tarjetas: lista sin animación; apiladas en el mismo lugar cuando la sección está fija */}
+          <ol className="relative grid gap-4 group-data-[fijo=si]/ih:block group-data-[fijo=si]/ih:h-[min(520px,calc(100svh-240px))] lg:group-data-[fijo=si]/ih:h-[min(560px,calc(100svh-150px))]">
             {ITEMS.map(({ icono: Icono, color, d }, i) => (
               <li
                 key={i}
-                className="ih-card overflow-hidden rounded-[28px] border border-paper/10 bg-paper/[0.06] p-6 backdrop-blur-sm group-data-[fijo=si]/ih:absolute group-data-[fijo=si]/ih:inset-0 group-data-[fijo=si]/ih:flex group-data-[fijo=si]/ih:flex-col group-data-[fijo=si]/ih:p-8 sm:p-8"
+                className="ih-card overflow-hidden rounded-[28px] border border-paper/10 bg-paper/[0.06] p-6 backdrop-blur-sm group-data-[fijo=si]/ih:absolute group-data-[fijo=si]/ih:inset-0 group-data-[fijo=si]/ih:flex group-data-[fijo=si]/ih:flex-col sm:p-8"
               >
-                <div className="relative -mx-6 -mt-6 mb-6 aspect-[16/9] overflow-hidden rounded-t-[27px] sm:-mx-8 sm:-mt-8 group-data-[fijo=si]/ih:-mx-8 group-data-[fijo=si]/ih:-mt-8 group-data-[fijo=si]/ih:mb-6 group-data-[fijo=si]/ih:aspect-auto group-data-[fijo=si]/ih:min-h-0 group-data-[fijo=si]/ih:flex-1">
+                <div className="relative -mx-6 -mt-6 mb-6 aspect-[16/9] overflow-hidden rounded-t-[27px] sm:-mx-8 sm:-mt-8 group-data-[fijo=si]/ih:mb-5 lg:group-data-[fijo=si]/ih:mb-6 group-data-[fijo=si]/ih:aspect-auto group-data-[fijo=si]/ih:min-h-0 group-data-[fijo=si]/ih:flex-1">
                   <Image src={img(i)} alt="" fill sizes="(min-width: 1024px) 560px, 100vw" className="object-cover" />
                 </div>
                 <div className="flex items-center gap-4">
@@ -137,11 +146,12 @@ export default function InteligenciasScroll({ lang, t }: Props) {
                   </span>
                   <span className="text-sm font-bold tracking-[0.2em] text-paper/50">0{i + 1}</span>
                 </div>
-                <h3 className="mt-4 font-[family-name:var(--font-display)] text-3xl leading-tight text-paper group-data-[fijo=si]/ih:text-4xl">{names[i]}</h3>
-                <p className="mt-3 text-base leading-relaxed text-paper/75 group-data-[fijo=si]/ih:text-lg">{d[lang]}</p>
+                <h3 className="mt-4 font-[family-name:var(--font-display)] text-3xl leading-tight text-paper lg:group-data-[fijo=si]/ih:text-4xl">{names[i]}</h3>
+                <p className="mt-3 text-base leading-relaxed text-paper/75 lg:group-data-[fijo=si]/ih:text-lg">{d[lang]}</p>
               </li>
             ))}
           </ol>
+          </div>
         </div>
       </div>
     </section>
