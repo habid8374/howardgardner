@@ -25,7 +25,7 @@ export function sameOrigin(req: Request) {
 
 type Need =
   | { area: "admisiones" | "pqrsf"; level: "ver" | "gestionar" }
-  | { area: "sedes" | "usuarios" | "exportar" };
+  | { area: "sedes" | "usuarios" | "exportar" | "mural" };
 
 /** ¿El usuario tiene este permiso? */
 export function allowed(user: StaffUser, need: Need) {

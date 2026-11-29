@@ -13,11 +13,15 @@ import Visit from "@/components/Visit";
 import Privacy from "@/components/Privacy";
 import Pqrsf from "@/components/Pqrsf";
 import CookiePolicy from "@/components/CookiePolicy";
-import { LOCALES, PAGES, SUBPAGES, isLang, pageFromSlug, type Lang } from "@/lib/i18n";
+import MuralTablero from "@/components/mural/MuralTablero";
+import { listPublished, samplePosts } from "@/lib/server/mural";
+import { dbReady } from "@/lib/server/db";
+import { SITE_URL } from "@/lib/site";
+import { LOCALES, PAGES, SUBPAGES, href, isLang, pageFromSlug, type Lang } from "@/lib/i18n";
 import { campusFormText, getDictionary } from "@/lib/dictionaries";
 import { pageMetadata } from "@/lib/seo";
 import { publicCampuses } from "@/lib/server/db";
-import { campusName } from "@/lib/records";
+import { campusName, todayBogota } from "@/lib/records";
 
 export const dynamicParams = false;
 
@@ -40,7 +44,7 @@ export default async function SubPage({ params }: PageProps<"/[lang]/[page]">) {
   const t = getDictionary(lang);
   const viewer = t.viewer;
   // Sedes desde la base de datos (se editan en el panel; la página se regenera al guardar)
-  const campuses = ["admissions", "contact", "pqrsf"].includes(key) ? await publicCampuses() : [];
+  const campuses = ["admissions", "contact", "pqrsf", "mural"].includes(key) ? await publicCampuses() : [];
   const options = campuses.map((c) => ({ id: c.id, name: campusName(c, lang), soon: c.status === "soon" }));
 
   switch (key) {
@@ -91,6 +95,17 @@ export default async function SubPage({ params }: PageProps<"/[lang]/[page]">) {
           <Pqrsf lang={lang} t={{ pqrsf: t.pqrsf, demo: t.demo, grades: t.admissions.form.grades, campuses: campusFormText(t) }} campuses={options} />
         </>
       );
+    case "mural": {
+      // Publicaciones del panel; en una copia local sin base de datos se pueden ver ejemplos (MURAL_EJEMPLOS=1)
+      const posts = !dbReady && process.env.MURAL_EJEMPLOS === "1" ? samplePosts() : await listPublished();
+      const names = Object.fromEntries(campuses.map((c) => [c.id, campusName(c, lang)]));
+      return (
+        <>
+          <PageHeader {...t.pageHeaders.mural} />
+          <MuralTablero posts={posts} lang={lang} t={t.mural} todayServer={todayBogota()} campuses={campuses.length > 1 ? names : {}} shareBase={`${SITE_URL}${href(lang, "mural")}`} />
+        </>
+      );
+    }
     case "cookies":
       return <CookiePolicy lang={lang} t={t} />;
     case "privacy":

@@ -16,7 +16,7 @@ const dataUrl = async (name: string, mime: string) => `data:${mime};base64,${(aw
 
 const PHOTO: Record<PageKey, string> = {
   home: "home", about: "about", learning: "learning", achievements: "achievements",
-  admissions: "admissions", contact: "contact", pqrsf: "pqrsf", privacy: "legal", cookies: "legal",
+  admissions: "admissions", contact: "contact", pqrsf: "pqrsf", mural: "home", privacy: "legal", cookies: "legal",
 };
 
 const INK = "#0c1631";

@@ -126,3 +126,26 @@ ALTER TABLE admissions ADD COLUMN IF NOT EXISTS details jsonb NOT NULL DEFAULT '
 ALTER TABLE admissions ADD COLUMN IF NOT EXISTS files jsonb NOT NULL DEFAULT '[]'
 ;
 CREATE INDEX IF NOT EXISTS admissions_student_doc_idx ON admissions (student_doc)
+
+-- Mural de familias (nov 2026): comunicados, circulares, eventos, recordatorios y logros
+CREATE TABLE IF NOT EXISTS mural_posts (
+  id               text PRIMARY KEY,
+  created_at       timestamptz NOT NULL DEFAULT now(),
+  updated_at       timestamptz NOT NULL DEFAULT now(),
+  kind             text NOT NULL,
+  title_es         text NOT NULL,
+  title_en         text NOT NULL DEFAULT '',
+  body_es          text NOT NULL DEFAULT '',
+  body_en          text NOT NULL DEFAULT '',
+  event_date       date,
+  event_time       text NOT NULL DEFAULT '',
+  place            text NOT NULL DEFAULT '',
+  pinned           boolean NOT NULL DEFAULT false,
+  published        boolean NOT NULL DEFAULT true,
+  campus           text,                               -- NULL = todas las sedes
+  attachment       text NOT NULL DEFAULT '',            -- nombre original del archivo
+  attachment_path  text NOT NULL DEFAULT '',            -- ruta en Vercel Blob (privada; se sirve por /api/mural)
+  author           text NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS mural_posts_pub_idx ON mural_posts (published, pinned DESC, created_at DESC)
+;

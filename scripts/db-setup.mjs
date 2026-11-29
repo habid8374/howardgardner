@@ -12,9 +12,9 @@ const [username, password, name = "Administrador", role = "admin"] = process.arg
 const campus = process.argv.find((a) => a.startsWith("--sede="))?.split("=")[1] ?? null;
 // Opcional: --perfil=rectoria|coordinacion|consulta (por defecto: rectoría si ve todas las sedes, coordinación si tiene sede)
 const PRESETS = {
-  rectoria: { admisiones: "gestionar", pqrsf: "gestionar", exportar: true, sedes: true, usuarios: true },
-  coordinacion: { admisiones: "gestionar", pqrsf: "gestionar", exportar: true, sedes: false, usuarios: false },
-  consulta: { admisiones: "ver", pqrsf: "ver", exportar: false, sedes: false, usuarios: false },
+  rectoria: { admisiones: "gestionar", pqrsf: "gestionar", exportar: true, sedes: true, usuarios: true, mural: true },
+  coordinacion: { admisiones: "gestionar", pqrsf: "gestionar", exportar: true, sedes: false, usuarios: false, mural: true },
+  consulta: { admisiones: "ver", pqrsf: "ver", exportar: false, sedes: false, usuarios: false, mural: false },
 };
 const superuser = process.argv.includes("--superusuario"); // cuenta de soporte de Axentia
 const perfil = process.argv.find((a) => a.startsWith("--perfil="))?.split("=")[1] ?? (campus ? "coordinacion" : "rectoria");

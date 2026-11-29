@@ -17,6 +17,7 @@ export const PAGES = {
   admissions: { es: "admisiones", en: "admissions" },
   contact: { es: "contacto", en: "contact" },
   pqrsf: { es: "pqrsf", en: "requests" },
+  mural: { es: "mural", en: "board" },
   privacy: { es: "politica-de-datos", en: "privacy-policy" },
   cookies: { es: "politica-de-cookies", en: "cookie-policy" },
 } as const;

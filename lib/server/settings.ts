@@ -2,7 +2,7 @@ import "server-only";
 import { revalidatePath } from "next/cache";
 import { sql } from "./db";
 import type { Campus, Perms, StaffRow } from "@/lib/records";
-import { NO_PERMS } from "@/lib/records";
+import { withDefaults } from "@/lib/records";
 
 /* ── Sedes ── */
 export async function upsertCampus(c: Campus, isNew: boolean) {
@@ -28,7 +28,7 @@ type StaffDbRow = {
   last_login: string | Date | null; created_at: string | Date; superuser: boolean;
 };
 const toRow = (r: StaffDbRow): StaffRow => ({
-  username: r.username, name: r.name, campus: r.campus ?? null, perms: { ...NO_PERMS, ...(r.perms ?? {}) }, active: r.active, superuser: r.superuser,
+  username: r.username, name: r.name, campus: r.campus ?? null, perms: withDefaults(r.perms), active: r.active, superuser: r.superuser,
   lastLogin: r.last_login ? new Date(r.last_login).toISOString() : null, createdAt: new Date(r.created_at).toISOString(),
 });
 

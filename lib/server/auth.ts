@@ -3,7 +3,7 @@ import { createHmac, randomBytes, scrypt as _scrypt, timingSafeEqual } from "nod
 import { promisify } from "node:util";
 import { cookies } from "next/headers";
 import { sql } from "./db";
-import { NO_PERMS, type Perms, type StaffUser } from "@/lib/records";
+import { withDefaults, type Perms, type StaffUser } from "@/lib/records";
 
 /* Acceso al panel (OWASP A01, A04, A07):
    - Contraseñas con scrypt y sal por usuario; comparación en tiempo constante.
@@ -38,7 +38,7 @@ const DUMMY = "scrypt$AAAAAAAAAAAAAAAAAAAAAA==$" + Buffer.alloc(64).toString("ba
 
 type StaffDb = { username: string; name: string; campus: string | null; perms: Partial<Perms> | null; active: boolean; superuser: boolean; session_version: number; pass_hash: string };
 const toUser = (r: Omit<StaffDb, "pass_hash">): StaffUser => ({
-  username: r.username, name: r.name, campus: r.campus ?? null, perms: { ...NO_PERMS, ...(r.perms ?? {}) }, superuser: !!r.superuser,
+  username: r.username, name: r.name, campus: r.campus ?? null, perms: withDefaults(r.perms), superuser: !!r.superuser,
 });
 
 export async function checkLogin(username: string, password: string): Promise<StaffUser | null> {

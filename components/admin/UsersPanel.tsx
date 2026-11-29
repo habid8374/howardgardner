@@ -13,7 +13,7 @@ type Lang = "es" | "en";
 type Preset = keyof typeof PERM_PRESETS;
 const PRESETS = Object.keys(PERM_PRESETS) as Preset[];
 const AREAS = ["admisiones", "pqrsf"] as const;
-const FLAGS = ["exportar", "sedes", "usuarios"] as const;
+const FLAGS = ["exportar", "sedes", "usuarios", "mural"] as const;
 const ACCESS: Access[] = ["none", "ver", "gestionar"];
 
 const samePerms = (a: Perms, b: Perms) => (Object.keys(a) as (keyof Perms)[]).every((k) => a[k] === b[k]);

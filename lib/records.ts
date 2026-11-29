@@ -54,13 +54,20 @@ export const campusName = (c: Pick<Campus, "nameEs" | "nameEn">, lang: "es" | "e
 
 /* ── Permisos del panel ── */
 export type Access = "none" | "ver" | "gestionar";
-export type Perms = { admisiones: Access; pqrsf: Access; exportar: boolean; sedes: boolean; usuarios: boolean };
+export type Perms = { admisiones: Access; pqrsf: Access; exportar: boolean; sedes: boolean; usuarios: boolean; mural: boolean };
 export const PERM_PRESETS: Record<"rectoria" | "coordinacion" | "consulta", Perms> = {
-  rectoria: { admisiones: "gestionar", pqrsf: "gestionar", exportar: true, sedes: true, usuarios: true },
-  coordinacion: { admisiones: "gestionar", pqrsf: "gestionar", exportar: true, sedes: false, usuarios: false },
-  consulta: { admisiones: "ver", pqrsf: "ver", exportar: false, sedes: false, usuarios: false },
+  rectoria: { admisiones: "gestionar", pqrsf: "gestionar", exportar: true, sedes: true, usuarios: true, mural: true },
+  coordinacion: { admisiones: "gestionar", pqrsf: "gestionar", exportar: true, sedes: false, usuarios: false, mural: true },
+  consulta: { admisiones: "ver", pqrsf: "ver", exportar: false, sedes: false, usuarios: false, mural: false },
 };
-export const NO_PERMS: Perms = { admisiones: "none", pqrsf: "none", exportar: false, sedes: false, usuarios: false };
+export const NO_PERMS: Perms = { admisiones: "none", pqrsf: "none", exportar: false, sedes: false, usuarios: false, mural: false };
+
+/** Permisos guardados antes de existir el mural: quien administra sedes también publica en el mural. */
+export function withDefaults(p: Partial<Perms> | null | undefined): Perms {
+  const merged = { ...NO_PERMS, ...(p ?? {}) };
+  if (p?.mural === undefined) merged.mural = merged.sedes;
+  return merged;
+}
 
 /* ── Preinscripción formal ──
    Datos que pide un colegio en Colombia para iniciar el proceso de admisión (base para la matrícula
@@ -412,3 +419,32 @@ export function formatDate(iso: string, lang: "es" | "en" = "es", withTime = fal
     ...(withTime ? { hour: "numeric", minute: "2-digit" } : {}),
   });
 }
+
+/* ── Mural de familias: comunicados, circulares, eventos, recordatorios y logros ──
+   Lo publica el colegio desde el panel; los padres lo ven en /es/mural (y /en/mural). */
+export const MURAL_KINDS = ["comunicado", "circular", "evento", "recordatorio", "logro"] as const;
+export type MuralKind = (typeof MURAL_KINDS)[number];
+export type MuralPost = {
+  id: string; createdAt: string; updatedAt: string; kind: MuralKind;
+  titleEs: string; titleEn: string; bodyEs: string; bodyEn: string;
+  eventDate: string; eventTime: string; place: string; // fecha AAAA-MM-DD, hora libre ("7:00 a. m."), lugar
+  pinned: boolean; published: boolean; campus: CampusId | null; // null = todas las sedes
+  attachment: string; hasFile: boolean; author: string;
+};
+export type MuralInput = Omit<MuralPost, "id" | "createdAt" | "updatedAt" | "attachment" | "hasFile" | "author">;
+export const MURAL_LIMITS = { title: 120, body: 2000, place: 120, time: 40 };
+/** Fecha de hoy en Colombia (AAAA-MM-DD), para la cuenta regresiva de los eventos. */
+export const todayBogota = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Bogota" }).format(new Date());
+
+export const muralApi = {
+  list: () => api<{ posts: MuralPost[] }>("/api/admin/mural"),
+  save: (p: MuralInput, id?: string) =>
+    api<MuralPost>(id ? `/api/admin/mural/${encodeURIComponent(id)}` : "/api/admin/mural", { method: id ? "PATCH" : "POST", body: JSON.stringify(p) }),
+  remove: (id: string) => api<{ ok: true }>(`/api/admin/mural/${encodeURIComponent(id)}`, { method: "DELETE" }),
+  upload: (id: string, file: File) => {
+    const fd = new FormData();
+    fd.append("file", file);
+    return api<MuralPost>(`/api/admin/mural/${encodeURIComponent(id)}/adjunto`, { method: "POST", body: fd });
+  },
+  removeFile: (id: string) => api<MuralPost>(`/api/admin/mural/${encodeURIComponent(id)}/adjunto`, { method: "DELETE" }),
+};
