@@ -7,7 +7,8 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "reac
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { BellRing, CalendarDays, CalendarPlus, Check, Clock, FileText, Link2, MapPin, Megaphone, Pin, Trophy, type LucideIcon } from "lucide-react";
+import { CalendarPlus, Check, Clock, FileText, Link2, MapPin, Pin } from "lucide-react";
+import { KIND_STYLE } from "./estilos";
 import { WhatsAppIcon } from "@/components/BrandIcons";
 import type { Dict } from "@/lib/dictionaries";
 import { MURAL_KINDS, todayBogota, type MuralKind, type MuralPost } from "@/lib/records";
@@ -17,13 +18,6 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 type Lang = "es" | "en";
 type T = Dict["mural"];
 
-export const KIND_STYLE: Record<MuralKind, { icon: LucideIcon; color: string; soft: string }> = {
-  comunicado: { icon: Megaphone, color: "#1a3278", soft: "#e4e9f7" },
-  circular: { icon: FileText, color: "#14857a", soft: "#dff2ef" },
-  evento: { icon: CalendarDays, color: "#b9861a", soft: "#f8ecd0" },
-  recordatorio: { icon: BellRing, color: "#c4552f", soft: "#f9e3da" },
-  logro: { icon: Trophy, color: "#7650c9", soft: "#ece5fa" },
-};
 
 const TILT = [-1.4, 0.9, -0.6, 1.2, -1, 0.5];
 const sinCambios = () => () => {};

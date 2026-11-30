@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Globe, Menu, MessageSquareText, Phone, X } from "lucide-react";
+import { ChevronDown, Globe, Menu, MessageSquareText, Phone, Pin, X } from "lucide-react";
 import { href, pageFromPath, type Lang } from "@/lib/i18n";
 import type { Dict, NavGroup } from "@/lib/dictionaries";
 import { PHONE_DISPLAY, TEL_HREF } from "@/lib/site";
@@ -275,7 +275,7 @@ export default function Header({ lang, t }: Props) {
         transition: "background-color 250ms ease, box-shadow 250ms ease",
       }}
     >
-      <div className="wrap flex h-[76px] items-center gap-4 xl:max-w-[1360px] xl:px-8 2xl:gap-6">
+      <div className="wrap flex h-[76px] items-center gap-4 xl:max-w-[1360px] xl:px-8 xl:max-[1439px]:gap-3 xl:max-[1439px]:px-5 2xl:gap-6">
         <Link href={href(lang, "home")} className="flex min-h-11 flex-none items-center gap-3" aria-label={`${t.common.home}: Howard Gardner Bilingual School`}>
           <Image src="/howard_gardner_logo_sin_fondo.png" alt="" width={44} height={42} className="h-11 w-auto" />
           <span className="flex flex-col whitespace-nowrap leading-none">
@@ -301,7 +301,20 @@ export default function Header({ lang, t }: Props) {
           </ul>
         </nav>
 
-        <div className="ml-auto flex flex-none items-center gap-2.5 xl:ml-0">
+        <div className="ml-auto flex flex-none items-center gap-2.5 xl:ml-0 xl:max-[1439px]:gap-2">
+          {/* Mural de familias: acceso directo, a la vista de los padres */}
+          <Link
+            href={href(lang, "mural")}
+            aria-current={currentPage === "mural" ? "page" : undefined}
+            title={t.common.muralLong}
+            className={`hidden h-11 min-w-11 items-center justify-center gap-1.5 rounded-full border px-3.5 xl:max-[1439px]:px-0 text-xs font-bold uppercase tracking-wider transition-colors md:inline-flex ${
+              currentPage === "mural" ? "border-white bg-white text-ink" : "border-white/40 text-white hover:bg-white hover:text-ink"
+            }`}
+          >
+            <Pin size={15} aria-hidden />
+            {/* entre 1280 y 1439 px el menú completo ocupa casi todo el ancho: solo el ícono */}
+            <span className="xl:max-[1439px]:sr-only">{t.common.mural}</span>
+          </Link>
           <Link
             href={href(lang, "pqrsf")}
             aria-current={currentPage === "pqrsf" ? "page" : undefined}
@@ -351,6 +364,9 @@ export default function Header({ lang, t }: Props) {
           </nav>
 
           <div className="mt-auto flex flex-col gap-3 pt-4">
+            <Link href={href(lang, "mural")} onClick={closeAll} className="btn w-full border-[1.5px] border-white/50 text-white">
+              <Pin size={18} aria-hidden /> {t.common.muralLong}
+            </Link>
             <Link href={href(lang, "pqrsf")} onClick={closeAll} className="btn w-full !whitespace-normal border-[1.5px] border-gold py-2 text-center leading-snug text-gold">
               <MessageSquareText size={18} aria-hidden /> {t.common.pqrsfLong}
             </Link>

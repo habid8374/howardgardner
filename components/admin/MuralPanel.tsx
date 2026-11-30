@@ -4,7 +4,8 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Eye, EyeOff, FileText, Paperclip, Pencil, Pin, Plus, Trash2, X } from "lucide-react";
 import { ApiError, MAX_FILE_MB, MURAL_KINDS, MURAL_LIMITS, campusName, muralApi, todayBogota, type Campus, type MuralInput, type MuralKind, type MuralPost } from "@/lib/records";
 import { getDictionary } from "@/lib/dictionaries";
-import { KIND_STYLE, Nota } from "@/components/mural/MuralTablero";
+import { Nota } from "@/components/mural/MuralTablero";
+import { KIND_STYLE } from "@/components/mural/estilos";
 import { Drawer, input } from "./ui";
 
 type Lang = "es" | "en";

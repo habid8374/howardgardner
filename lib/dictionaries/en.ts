@@ -38,6 +38,8 @@ export const en: Dict = {
     backHome: "Back to home",
     pqrsf: "Feedback",
     pqrsfLong: "Requests, complaints & suggestions",
+    mural: "Board",
+    muralLong: "Family board",
   },
 
   wa: {
@@ -483,6 +485,9 @@ export const en: Dict = {
     emptyLead: "On this board the school will post announcements, circulars and important dates for families.",
     noneInFilter: "There are no posts in this category.",
     whatsappPrefix: "Family board · Howard Gardner",
+    homeTitle: "Latest from the family board.",
+    homeCta: "See the board",
+    nextEvent: "Next event",
   },
 
   pageHeaders: {

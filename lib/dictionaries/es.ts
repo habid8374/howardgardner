@@ -37,6 +37,8 @@ export const es = {
     backHome: "Volver al inicio",
     pqrsf: "PQRSF",
     pqrsfLong: "PQRSF: peticiones, quejas y sugerencias",
+    mural: "Mural",
+    muralLong: "Mural de familias",
   },
 
   wa: {
@@ -482,6 +484,9 @@ export const es = {
     emptyLead: "En este mural el colegio publicará comunicados, circulares y fechas importantes para las familias.",
     noneInFilter: "No hay publicaciones en esta categoría.",
     whatsappPrefix: "Mural de familias · Howard Gardner",
+    homeTitle: "Lo último del mural de familias.",
+    homeCta: "Ver el mural",
+    nextEvent: "Próximo evento",
   },
 
   pageHeaders: {

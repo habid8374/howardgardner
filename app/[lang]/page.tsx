@@ -4,12 +4,14 @@ import Levels from "@/components/Levels";
 import Bilingual from "@/components/Bilingual";
 import InteligenciasScroll from "@/components/InteligenciasScroll";
 import Gallery from "@/components/Gallery";
+import MuralInicio from "@/components/mural/MuralInicio";
+import { listPublished, samplePosts } from "@/lib/server/mural";
 import AdmissionsBand from "@/components/AdmissionsBand";
 import Visit from "@/components/Visit";
 import { isLang, type Lang } from "@/lib/i18n";
 import { getDictionary } from "@/lib/dictionaries";
 import { pageMetadata } from "@/lib/seo";
-import { publicCampuses } from "@/lib/server/db";
+import { dbReady, publicCampuses } from "@/lib/server/db";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -20,6 +22,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const lang = (await params).lang as Lang;
   const t = getDictionary(lang);
   const campuses = await publicCampuses();
+  // En una copia local sin base de datos se pueden ver ejemplos (MURAL_EJEMPLOS=1)
+  const mural = !dbReady && process.env.MURAL_EJEMPLOS === "1" ? samplePosts() : await listPublished();
   return (
     <>
       <Hero lang={lang} t={t} />
@@ -29,6 +33,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <Levels t={t} />
       <Bilingual t={t} />
       <Gallery lang={lang} t={{ gallery: t.gallery, viewer: t.viewer }} limit={4} />
+      {/* Adelanto del mural de familias, sobre el mismo fondo claro de Noticias */}
+      <MuralInicio posts={mural} lang={lang} t={t} />
       <AdmissionsBand lang={lang} t={t} />
       <Visit t={t} lang={lang} campuses={campuses} />
     </>
