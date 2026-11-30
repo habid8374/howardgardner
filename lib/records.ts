@@ -429,9 +429,9 @@ export type MuralPost = {
   titleEs: string; titleEn: string; bodyEs: string; bodyEn: string;
   eventDate: string; eventTime: string; place: string; // fecha AAAA-MM-DD, hora libre ("7:00 a. m."), lugar
   pinned: boolean; published: boolean; campus: CampusId | null; // null = todas las sedes
-  attachment: string; hasFile: boolean; author: string;
+  attachment: string; hasFile: boolean; isImage: boolean; author: string;
 };
-export type MuralInput = Omit<MuralPost, "id" | "createdAt" | "updatedAt" | "attachment" | "hasFile" | "author">;
+export type MuralInput = Omit<MuralPost, "id" | "createdAt" | "updatedAt" | "attachment" | "hasFile" | "isImage" | "author">;
 export const MURAL_LIMITS = { title: 120, body: 2000, place: 120, time: 40 };
 /** Fecha de hoy en Colombia (AAAA-MM-DD), para la cuenta regresiva de los eventos. */
 export const todayBogota = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Bogota" }).format(new Date());

@@ -118,7 +118,7 @@ export default function MuralPanel({ campuses, lang, userCampus }: { campuses: C
   // Vista previa en vivo con el mismo diseño del sitio
   const preview: MuralPost | null = useMemo(() => edit ? {
     ...edit.value, id: edit.id ?? "vista", createdAt: edit.post?.createdAt ?? new Date().toISOString(), updatedAt: new Date().toISOString(),
-    attachment: edit.post?.attachment ?? "", hasFile: !!edit.post?.hasFile, author: "",
+    attachment: edit.post?.attachment ?? "", hasFile: !!edit.post?.hasFile, isImage: !!edit.post?.isImage, author: "",
     titleEs: edit.value.titleEs || (lang === "es" ? "Título de la publicación" : "Post title"),
   } : null, [edit, lang]);
 

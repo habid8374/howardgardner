@@ -35,7 +35,8 @@ export const toPost = (r: Row): MuralPost => ({
   id: r.id, createdAt: iso(r.created_at), updatedAt: iso(r.updated_at), kind: r.kind,
   titleEs: r.title_es, titleEn: r.title_en, bodyEs: r.body_es, bodyEn: r.body_en,
   eventDate: day(r.event_date), eventTime: r.event_time, place: r.place, pinned: r.pinned, published: r.published,
-  campus: r.campus, attachment: r.attachment, hasFile: Boolean(r.attachment_path), author: r.author,
+  campus: r.campus, attachment: r.attachment, hasFile: Boolean(r.attachment_path),
+  isImage: /\.(jpe?g|png|webp)$/i.test(r.attachment_path), author: r.author,
 });
 
 /** Publicaciones visibles para los padres (las fijadas primero, luego las más recientes). */
@@ -104,7 +105,7 @@ function refresh() {
 /* Solo para ver el diseño en una copia local sin base de datos (MURAL_EJEMPLOS=1). Nunca se usa en producción. */
 export function samplePosts(): MuralPost[] {
   const d = (n: number) => { const x = new Date(); x.setDate(x.getDate() + n); return x.toISOString().slice(0, 10); };
-  const base = { titleEn: "", bodyEn: "", eventDate: "", eventTime: "", place: "", pinned: false, published: true, campus: null, attachment: "", hasFile: false, author: "Ejemplo" };
+  const base = { titleEn: "", bodyEn: "", eventDate: "", eventTime: "", place: "", pinned: false, published: true, campus: null, attachment: "", hasFile: false, isImage: false, author: "Ejemplo" };
   const at = (n: number) => new Date(Date.now() - n * 86400000).toISOString();
   return [
     { ...base, id: "mej1", createdAt: at(0), updatedAt: at(0), kind: "comunicado", pinned: true, titleEs: "[Ejemplo] Horario especial de salida el viernes",

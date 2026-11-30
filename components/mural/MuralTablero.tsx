@@ -98,9 +98,14 @@ export function Nota({ p, lang, t, today, index = 0, big = false, campusName, sh
       {/* cinta adhesiva del color de la categoría */}
       <span
         aria-hidden
-        className="absolute -top-3 left-1/2 h-6 w-28 -translate-x-1/2 -rotate-2 rounded-[3px] opacity-85 shadow-sm"
+        className="absolute -top-3 left-1/2 z-10 h-6 w-28 -translate-x-1/2 -rotate-2 rounded-[3px] opacity-85 shadow-sm"
         style={{ background: `repeating-linear-gradient(45deg, ${k.color}cc 0 6px, ${k.color}a6 6px 12px)` }}
       />
+      {p.hasFile && p.isImage && (
+        /* imagen adjunta: se ve dentro de la nota (la URL pública solo responde si la nota está publicada) */
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={`/api/mural/${p.id}/adjunto`} alt="" loading="lazy" className={`-mx-6 -mt-8 mb-5 block aspect-[16/9] w-[calc(100%+3rem)] max-w-none rounded-t-[22px] object-cover sm:-mx-7 sm:-mt-9 sm:w-[calc(100%+3.5rem)] ${big ? "lg:-mx-9 lg:-mt-10 lg:w-[calc(100%+4.5rem)]" : ""}`} />
+      )}
       <div className="flex flex-wrap items-center gap-2">
         <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[12px] font-bold uppercase tracking-[0.12em]" style={{ background: k.soft, color: k.color }}>
           <Icon size={14} aria-hidden /> {t.kinds[p.kind]}
@@ -151,7 +156,7 @@ export function Nota({ p, lang, t, today, index = 0, big = false, campusName, sh
       )}
 
       <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-dashed border-line pt-4">
-        {p.hasFile && (
+        {p.hasFile && !p.isImage && (
           <a href={`/api/mural/${p.id}/adjunto`} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-4 text-sm font-semibold text-white">
             <FileText size={16} aria-hidden /> <span className="max-sm:hidden">{t.download}</span><span className="sm:hidden">{t.downloadShort}</span>
           </a>
