@@ -85,11 +85,11 @@ export const es = {
         { label: "Noticias y logros", page: "achievements", hash: "noticias" },
       ],
     },
+    { label: "Mural", page: "mural", items: [] },
     {
       label: "Contacto",
       page: "contact",
       items: [
-        { label: "Mural de familias", page: "mural" },
         { label: "Nuestras sedes", page: "contact", hash: "visitanos" },
         { label: "PQRSF", page: "pqrsf", hash: "radicar" },
         { label: "Consultar mi radicado", page: "pqrsf", hash: "consultar" },

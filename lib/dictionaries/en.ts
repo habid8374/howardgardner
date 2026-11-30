@@ -86,11 +86,11 @@ export const en: Dict = {
         { label: "News", page: "achievements", hash: "noticias" },
       ],
     },
+    { label: "Board", page: "mural", items: [] },
     {
       label: "Contact",
       page: "contact",
       items: [
-        { label: "Family board", page: "mural" },
         { label: "Our campuses", page: "contact", hash: "visitanos" },
         { label: "Requests & complaints (PQRSF)", page: "pqrsf", hash: "radicar" },
         { label: "Check my request", page: "pqrsf", hash: "consultar" },
