@@ -16,7 +16,8 @@ const AREAS = ["admisiones", "pqrsf"] as const;
 const FLAGS = ["exportar", "sedes", "usuarios", "mural"] as const;
 const ACCESS: Access[] = ["none", "ver", "gestionar"];
 
-const samePerms = (a: Perms, b: Perms) => (Object.keys(a) as (keyof Perms)[]).every((k) => a[k] === b[k]);
+// El mural se activa aparte: «Coordinación» con o sin mural sigue siendo el perfil Coordinación
+const samePerms = (a: Perms, b: Perms) => (Object.keys(a) as (keyof Perms)[]).every((k) => a[k] === b[k] || (k === "mural" && !a.sedes));
 const presetOf = (p: Perms): Preset | "custom" => PRESETS.find((k) => samePerms(PERM_PRESETS[k], p)) ?? "custom";
 
 /** Contraseña aleatoria legible (sin letras que se confundan). Se genera en el navegador con crypto. */
@@ -78,8 +79,10 @@ export default function UsersPanel({ me, campuses, a: d, lang }: { me: StaffUser
 
   const summary = (p: Perms) => {
     const preset = presetOf(p);
-    if (preset !== "custom") return s.presets[preset];
-    return AREAS.filter((k) => p[k] !== "none").map((k) => `${s.areas[k]}: ${s.access[p[k]]}`).join(" · ") || s.access.none;
+    // Perfil + extras activados aparte (por ejemplo, «Coordinación · Mural de familias»)
+    const extra = preset === "rectoria" ? [] : FLAGS.filter((k) => p[k] && !(preset !== "custom" && PERM_PRESETS[preset][k])).map((k) => s.flagShort[k]);
+    if (preset !== "custom") return [s.presets[preset], ...extra].join(" · ");
+    return [...AREAS.filter((k) => p[k] !== "none").map((k) => `${s.areas[k]}: ${s.access[p[k]]}`), ...extra].join(" · ") || s.access.none;
   };
 
   const v = edit?.value;

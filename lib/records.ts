@@ -57,7 +57,7 @@ export type Access = "none" | "ver" | "gestionar";
 export type Perms = { admisiones: Access; pqrsf: Access; exportar: boolean; sedes: boolean; usuarios: boolean; mural: boolean };
 export const PERM_PRESETS: Record<"rectoria" | "coordinacion" | "consulta", Perms> = {
   rectoria: { admisiones: "gestionar", pqrsf: "gestionar", exportar: true, sedes: true, usuarios: true, mural: true },
-  coordinacion: { admisiones: "gestionar", pqrsf: "gestionar", exportar: true, sedes: false, usuarios: false, mural: true },
+  coordinacion: { admisiones: "gestionar", pqrsf: "gestionar", exportar: true, sedes: false, usuarios: false, mural: false },
   consulta: { admisiones: "ver", pqrsf: "ver", exportar: false, sedes: false, usuarios: false, mural: false },
 };
 export const NO_PERMS: Perms = { admisiones: "none", pqrsf: "none", exportar: false, sedes: false, usuarios: false, mural: false };

@@ -13,7 +13,7 @@ const campus = process.argv.find((a) => a.startsWith("--sede="))?.split("=")[1] 
 // Opcional: --perfil=rectoria|coordinacion|consulta (por defecto: rectoría si ve todas las sedes, coordinación si tiene sede)
 const PRESETS = {
   rectoria: { admisiones: "gestionar", pqrsf: "gestionar", exportar: true, sedes: true, usuarios: true, mural: true },
-  coordinacion: { admisiones: "gestionar", pqrsf: "gestionar", exportar: true, sedes: false, usuarios: false, mural: true },
+  coordinacion: { admisiones: "gestionar", pqrsf: "gestionar", exportar: true, sedes: false, usuarios: false, mural: false },
   consulta: { admisiones: "ver", pqrsf: "ver", exportar: false, sedes: false, usuarios: false, mural: false },
 };
 const superuser = process.argv.includes("--superusuario"); // cuenta de soporte de Axentia

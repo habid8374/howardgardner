@@ -69,8 +69,9 @@ const es = {
       profile: "Perfil", perms: "Permisos", lastLogin: "Último ingreso", never: "Nunca", inactive: "Desactivado", you: "tú",
     },
     presets: { rectoria: "Rectoría", coordinacion: "Coordinación", consulta: "Solo consulta", custom: "Personalizado" },
-    presetHelp: { rectoria: "Todo, en todas las sedes.", coordinacion: "Atiende preinscripciones y PQRSF y descarga reportes.", consulta: "Solo ve la información, sin cambiar nada." },
+    presetHelp: { rectoria: "Todo, en todas las sedes, incluido el mural de familias.", coordinacion: "Atiende preinscripciones y PQRSF y descarga reportes.", consulta: "Solo ve la información, sin cambiar nada." },
     areas: { admisiones: "Preinscripciones", pqrsf: "PQRSF", exportar: "Descargar reportes en Excel", sedes: "Administrar sedes", usuarios: "Administrar usuarios", mural: "Publicar en el mural de familias" },
+    flagShort: { exportar: "Reportes en Excel", sedes: "Sedes", usuarios: "Usuarios", mural: "Mural de familias" },
     access: { none: "Sin acceso", ver: "Ver", gestionar: "Ver y gestionar" },
     errors: {
       invalid: "Revise los campos marcados.", exists: "Ya existe con ese identificador o usuario.", last_visible: "Debe quedar al menos una sede visible en el sitio.",
@@ -259,6 +260,7 @@ const en: AdminDict = {
     presets: { rectoria: "Principal", coordinacion: "Coordinator", consulta: "Read only", custom: "Custom" },
     presetHelp: { rectoria: "Everything, on every campus.", coordinacion: "Handles pre-registrations and requests and downloads reports.", consulta: "Can only view information, without changing anything." },
     areas: { admisiones: "Pre-registrations", pqrsf: "Requests (PQRSF)", exportar: "Download Excel reports", sedes: "Manage campuses", usuarios: "Manage users", mural: "Post on the family board" },
+    flagShort: { exportar: "Excel reports", sedes: "Campuses", usuarios: "Users", mural: "Family board" },
     access: { none: "No access", ver: "View", gestionar: "View and manage" },
     errors: {
       invalid: "Please check the highlighted fields.", exists: "One already exists with that identifier or username.", last_visible: "At least one campus must remain visible on the website.",
