@@ -76,7 +76,7 @@ export default function MuralInicio({ posts, lang, t, muralHref, shareBase, toda
                   const link = `${muralHref}#nota-${p.id}`;
                   const wa = `https://wa.me/?text=${encodeURIComponent(`📌 ${m.whatsappPrefix}\n*${title(p)}*\n${shareBase}#nota-${p.id}`)}`;
                   return (
-                    <li key={p.id} className="flex w-[78vw] max-w-[300px] flex-none snap-start flex-col overflow-hidden rounded-[22px] bg-paper ring-1 ring-line">
+                    <li key={p.id} className="relative flex w-[78vw] max-w-[300px] flex-none snap-start flex-col overflow-hidden rounded-[22px] bg-paper ring-1 ring-line">
                       {slides.length ? (
                         <button type="button" onClick={() => openPost(p)} aria-label={`${m.openAlbum}: ${title(p)}`} className="group relative block aspect-[5/4] overflow-hidden bg-paper-2">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
