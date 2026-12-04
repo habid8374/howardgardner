@@ -203,7 +203,8 @@
   .embedded .copy p strong { color: var(--gold-soft); font-weight: 800; }
 }
 /* Celulares bajitos: solo la frase principal, para que la isla se vea completa */
-@media (max-width: 760px) and (max-height: 760px) {
+/* Solo en celulares muy bajitos (tipo iPhone SE) se deja la frase principal */
+@media (max-width: 760px) and (max-height: 600px) {
   .embedded .rest { display: none; }
 }
 
