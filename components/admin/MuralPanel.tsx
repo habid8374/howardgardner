@@ -1,8 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Eye, EyeOff, FileText, Paperclip, Pencil, Pin, Plus, Trash2, X } from "lucide-react";
-import { ApiError, MAX_FILE_MB, MURAL_KINDS, MURAL_LIMITS, campusName, muralApi, todayBogota, type Campus, type MuralInput, type MuralKind, type MuralPost } from "@/lib/records";
+import { Eye, EyeOff, FileText, ImagePlus, Images, Paperclip, Pencil, Pin, Plus, Star, Trash2, X } from "lucide-react";
+import { ApiError, MAX_FILE_MB, MURAL_KINDS, MURAL_MAX_PHOTOS, muralPhotoUrl, MURAL_LIMITS, campusName, muralApi, todayBogota, type Campus, type MuralInput, type MuralKind, type MuralPost } from "@/lib/records";
 import { getDictionary } from "@/lib/dictionaries";
 import { Nota } from "@/components/mural/MuralTablero";
 import { KIND_STYLE } from "@/components/mural/estilos";
@@ -26,7 +26,10 @@ const TXT = {
     pickFile: "Adjuntar archivo", removeFile: "Quitar archivo", saveFirst: "Guarda la publicación para poder adjuntar un archivo.",
     save: "Guardar", saving: "Guardando…", del: "Borrar", confirmDel: "¿Borrar esta publicación? No se puede deshacer.",
     preview: "Así la verán los padres", draft: "Borrador", live: "Publicada",
-    errors: { generic: "No se pudo guardar. Revisa los campos e inténtalo de nuevo.", filetype: "El archivo debe ser PDF, JPG, PNG o WEBP.", filesize: `El archivo supera ${MAX_FILE_MB} MB.`, forbidden: "No tienes permiso para publicar en el mural.", load: "No se pudo cargar el mural." },
+    photos: "Fotos del álbum", photosHelp: `Hasta ${MURAL_MAX_PHOTOS} fotos (JPG, PNG o WEBP). Se reducen solas para que carguen rápido y se les quita la ubicación y los datos de la cámara. La primera es la portada.`,
+    addPhotos: "Agregar fotos", uploading: "Subiendo {i} de {n}…", cover: "Portada", makeCover: "Usar como portada", removePhoto: "Quitar foto", confirmPhoto: "¿Quitar esta foto del álbum?",
+    photoCount: "{n} fotos",
+    errors: { toomany: `El álbum ya tiene ${MURAL_MAX_PHOTOS} fotos.`, phototype: "Una de las fotos no es una imagen válida (usa JPG, PNG o WEBP).", photosize: "Una de las fotos es demasiado grande.", generic: "No se pudo guardar. Revisa los campos e inténtalo de nuevo.", filetype: "El archivo debe ser PDF, JPG, PNG o WEBP.", filesize: `El archivo supera ${MAX_FILE_MB} MB.`, forbidden: "No tienes permiso para publicar en el mural.", load: "No se pudo cargar el mural." },
   },
   en: {
     title: "Family board",
@@ -43,7 +46,10 @@ const TXT = {
     pickFile: "Attach file", removeFile: "Remove file", saveFirst: "Save the post to attach a file.",
     save: "Save", saving: "Saving…", del: "Delete", confirmDel: "Delete this post? This cannot be undone.",
     preview: "What parents will see", draft: "Draft", live: "Published",
-    errors: { generic: "Could not save. Check the fields and try again.", filetype: "The file must be a PDF, JPG, PNG or WEBP.", filesize: `The file is larger than ${MAX_FILE_MB} MB.`, forbidden: "You don't have permission to post on the board.", load: "Could not load the board." },
+    photos: "Album photos", photosHelp: `Up to ${MURAL_MAX_PHOTOS} photos (JPG, PNG or WEBP). They are resized to load fast and their location and camera data are removed. The first one is the cover.`,
+    addPhotos: "Add photos", uploading: "Uploading {i} of {n}…", cover: "Cover", makeCover: "Use as cover", removePhoto: "Remove photo", confirmPhoto: "Remove this photo from the album?",
+    photoCount: "{n} photos",
+    errors: { toomany: `The album already has ${MURAL_MAX_PHOTOS} photos.`, phototype: "One of the photos is not a valid image (use JPG, PNG or WEBP).", photosize: "One of the photos is too large.", generic: "Could not save. Check the fields and try again.", filetype: "The file must be a PDF, JPG, PNG or WEBP.", filesize: `The file is larger than ${MAX_FILE_MB} MB.`, forbidden: "You don't have permission to post on the board.", load: "Could not load the board." },
   },
 };
 
@@ -60,6 +66,7 @@ export default function MuralPanel({ campuses, lang, userCampus }: { campuses: C
   const [error, setError] = useState<string | null>(null);
   const [bad, setBad] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
+  const [progress, setProgress] = useState<string | null>(null);
   const today = todayBogota();
 
   const load = useCallback(async () => {
@@ -103,6 +110,41 @@ export default function MuralPanel({ campuses, lang, userCampus }: { campuses: C
     try { const p = await muralApi.upload(edit.id, file); setEdit((e) => (e ? { ...e, post: p } : e)); await load(); }
     catch (err) { showErr(err); } finally { setBusy(false); }
   }
+  // Fotos: se reducen en el navegador (máx. 2400 px) antes de subirlas, de a una, para no pasar el límite de tamaño
+  async function shrink(file: File): Promise<Blob> {
+    try {
+      const bmp = await createImageBitmap(file, { imageOrientation: "from-image" });
+      const scale = Math.min(1, 2400 / Math.max(bmp.width, bmp.height));
+      const c = document.createElement("canvas");
+      c.width = Math.round(bmp.width * scale); c.height = Math.round(bmp.height * scale);
+      c.getContext("2d")!.drawImage(bmp, 0, 0, c.width, c.height);
+      bmp.close();
+      return await new Promise<Blob>((ok, ko) => c.toBlob((b) => (b ? ok(b) : ko(new Error("blob"))), "image/jpeg", 0.88));
+    } catch { return file; }
+  }
+  async function onPhotos(list: FileList | null) {
+    if (!list?.length || !edit?.id) return;
+    const files = [...list].slice(0, Math.max(0, MURAL_MAX_PHOTOS - (edit.post?.photos.length ?? 0)));
+    if (!files.length) { setError(x.errors.toomany); return; }
+    setBusy(true); setError(null);
+    try {
+      for (const [i, f] of files.entries()) {
+        setProgress(x.uploading.replace("{i}", String(i + 1)).replace("{n}", String(files.length)));
+        const p = await muralApi.addPhoto(edit.id, await shrink(f), f.name.replace(/\.[^.]+$/, "") + ".jpg");
+        setEdit((e) => (e ? { ...e, post: p } : e));
+      }
+      await load();
+    } catch (err) { showErr(err); } finally { setBusy(false); setProgress(null); }
+  }
+  async function onPhotoAction(photo: string, action: "cover" | "remove") {
+    if (!edit?.id || (action === "remove" && !window.confirm(x.confirmPhoto))) return;
+    setBusy(true); setError(null);
+    try {
+      const p = action === "cover" ? await muralApi.coverPhoto(edit.id, photo) : await muralApi.removePhoto(edit.id, photo);
+      setEdit((e) => (e ? { ...e, post: p } : e)); await load();
+    } catch (err) { showErr(err); } finally { setBusy(false); }
+  }
+
   async function onRemoveFile() {
     if (!edit?.id) return;
     setBusy(true);
@@ -118,7 +160,7 @@ export default function MuralPanel({ campuses, lang, userCampus }: { campuses: C
   // Vista previa en vivo con el mismo diseño del sitio
   const preview: MuralPost | null = useMemo(() => edit ? {
     ...edit.value, id: edit.id ?? "vista", createdAt: edit.post?.createdAt ?? new Date().toISOString(), updatedAt: new Date().toISOString(),
-    attachment: edit.post?.attachment ?? "", hasFile: !!edit.post?.hasFile, isImage: !!edit.post?.isImage, author: "",
+    attachment: edit.post?.attachment ?? "", hasFile: !!edit.post?.hasFile, isImage: !!edit.post?.isImage, author: "", photos: edit.post?.photos ?? [],
     titleEs: edit.value.titleEs || (lang === "es" ? "Título de la publicación" : "Post title"),
   } : null, [edit, lang]);
 
@@ -161,6 +203,7 @@ export default function MuralPanel({ campuses, lang, userCampus }: { campuses: C
                   {p.eventDate && <>{p.eventDate}{p.eventTime ? ` · ${p.eventTime}` : ""} · </>}
                   {p.campus ? campusName(campuses.find((c) => c.id === p.campus) ?? ({ nameEs: p.campus, nameEn: p.campus } as Campus), lang) : x.allCampuses}
                   {p.hasFile && <> · <FileText size={13} className="inline" aria-hidden /></>}
+                  {p.photos.length > 0 && <> · <Images size={13} className="inline" aria-hidden /> {x.photoCount.replace("{n}", String(p.photos.length))}</>}
                 </p>
                 <button type="button" onClick={() => open(p)} className="mt-4 inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-full border border-ink/20 px-4 text-sm font-semibold hover:bg-paper-2">
                   <Pencil size={14} aria-hidden /> {x.edit}
@@ -224,6 +267,41 @@ export default function MuralPanel({ campuses, lang, userCampus }: { campuses: C
                 <input type="checkbox" checked={v.pinned} onChange={(e) => set("pinned", e.target.checked)} className="h-5 w-5 accent-[var(--navy)]" /></label>
               <label className="flex min-h-11 items-center justify-between gap-3 border-t border-line pt-2"><span className="text-sm">{x.published}</span>
                 <input type="checkbox" checked={v.published} onChange={(e) => set("published", e.target.checked)} className="h-5 w-5 accent-[var(--navy)]" /></label>
+            </div>
+
+            <div className="rounded-2xl bg-white p-4 ring-1 ring-line">
+              <p className="text-sm font-semibold">{x.photos}</p>
+              <p className="text-xs text-muted">{x.photosHelp}</p>
+              {edit?.id ? (
+                <>
+                  {(edit.post?.photos.length ?? 0) > 0 && (
+                    <ul className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-4">
+                      {edit.post!.photos.map((f, i) => (
+                        <li key={f.id} className={`relative aspect-square overflow-hidden rounded-xl bg-paper-2 ${i === 0 ? "ring-2 ring-gold" : "ring-1 ring-line"}`}>
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={muralPhotoUrl(edit.id!, f.id, "t")} alt="" loading="lazy" className="h-full w-full object-cover" />
+                          {i === 0 && <span className="absolute left-1.5 top-1.5 rounded-full bg-gold px-2 py-0.5 text-[10px] font-bold text-ink">{x.cover}</span>}
+                          <span className="absolute bottom-1 right-1 flex gap-1">
+                            {i > 0 && (
+                              <button type="button" disabled={busy} onClick={() => onPhotoAction(f.id, "cover")} aria-label={x.makeCover} title={x.makeCover}
+                                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-ink shadow"><Star size={15} aria-hidden /></button>
+                            )}
+                            <button type="button" disabled={busy} onClick={() => onPhotoAction(f.id, "remove")} aria-label={x.removePhoto} title={x.removePhoto}
+                              className="flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-red-700 shadow"><Trash2 size={15} aria-hidden /></button>
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {(edit.post?.photos.length ?? 0) < MURAL_MAX_PHOTOS && (
+                    <label className={`mt-3 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-ink px-4 text-sm font-semibold text-white ${busy ? "opacity-60" : ""}`}>
+                      <ImagePlus size={16} aria-hidden /> {progress ?? x.addPhotos}
+                      <input type="file" multiple accept="image/jpeg,image/png,image/webp" className="sr-only" disabled={busy}
+                        onChange={(e) => { onPhotos(e.target.files); e.target.value = ""; }} />
+                    </label>
+                  )}
+                </>
+              ) : <p className="mt-2 text-xs font-semibold text-navy">{x.saveFirst}</p>}
             </div>
 
             <div className="rounded-2xl bg-white p-4 ring-1 ring-line">

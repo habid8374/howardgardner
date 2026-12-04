@@ -149,3 +149,6 @@ CREATE TABLE IF NOT EXISTS mural_posts (
 );
 CREATE INDEX IF NOT EXISTS mural_posts_pub_idx ON mural_posts (published, pinned DESC, created_at DESC)
 ;
+-- Álbum de fotos de cada publicación (dic 2026): [{id, path, thumb, w, h}], la primera es la portada
+ALTER TABLE mural_posts ADD COLUMN IF NOT EXISTS photos jsonb NOT NULL DEFAULT '[]'
+;

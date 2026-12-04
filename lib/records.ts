@@ -430,8 +430,14 @@ export type MuralPost = {
   eventDate: string; eventTime: string; place: string; // fecha AAAA-MM-DD, hora libre ("7:00 a. m."), lugar
   pinned: boolean; published: boolean; campus: CampusId | null; // null = todas las sedes
   attachment: string; hasFile: boolean; isImage: boolean; author: string;
+  photos: MuralPhoto[]; // álbum: la primera es la portada
 };
-export type MuralInput = Omit<MuralPost, "id" | "createdAt" | "updatedAt" | "attachment" | "hasFile" | "isImage" | "author">;
+/** Foto del álbum de una publicación (lo público: sin la ruta interna del almacenamiento). */
+export type MuralPhoto = { id: string; w: number; h: number };
+export const MURAL_MAX_PHOTOS = 30;
+/** Dirección de una foto del mural: «t» miniatura (~640 px) o «g» grande (~1600 px). */
+export const muralPhotoUrl = (postId: string, photoId: string, size: "t" | "g" = "g") => `/api/mural/${postId}/foto/${photoId}?s=${size}`;
+export type MuralInput = Omit<MuralPost, "id" | "createdAt" | "updatedAt" | "attachment" | "hasFile" | "isImage" | "author" | "photos">;
 export const MURAL_LIMITS = { title: 120, body: 2000, place: 120, time: 40 };
 /** Fecha de hoy en Colombia (AAAA-MM-DD), para la cuenta regresiva de los eventos. */
 export const todayBogota = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Bogota" }).format(new Date());
@@ -447,4 +453,13 @@ export const muralApi = {
     return api<MuralPost>(`/api/admin/mural/${encodeURIComponent(id)}/adjunto`, { method: "POST", body: fd });
   },
   removeFile: (id: string) => api<MuralPost>(`/api/admin/mural/${encodeURIComponent(id)}/adjunto`, { method: "DELETE" }),
+  addPhoto: (id: string, file: Blob, name: string) => {
+    const fd = new FormData();
+    fd.append("file", file, name);
+    return api<MuralPost>(`/api/admin/mural/${encodeURIComponent(id)}/fotos`, { method: "POST", body: fd });
+  },
+  removePhoto: (id: string, photo: string) =>
+    api<MuralPost>(`/api/admin/mural/${encodeURIComponent(id)}/fotos/${encodeURIComponent(photo)}`, { method: "DELETE" }),
+  coverPhoto: (id: string, photo: string) =>
+    api<MuralPost>(`/api/admin/mural/${encodeURIComponent(id)}/fotos/${encodeURIComponent(photo)}`, { method: "PATCH" }),
 };

@@ -14,6 +14,7 @@ import Privacy from "@/components/Privacy";
 import Pqrsf from "@/components/Pqrsf";
 import CookiePolicy from "@/components/CookiePolicy";
 import MuralTablero from "@/components/mural/MuralTablero";
+import MuralHero from "@/components/mural/MuralHero";
 import { listPublished, samplePosts } from "@/lib/server/mural";
 import { dbReady } from "@/lib/server/db";
 import { SITE_URL } from "@/lib/site";
@@ -101,7 +102,7 @@ export default async function SubPage({ params }: PageProps<"/[lang]/[page]">) {
       const names = Object.fromEntries(campuses.map((c) => [c.id, campusName(c, lang)]));
       return (
         <>
-          <PageHeader {...t.pageHeaders.mural} />
+          <MuralHero t={t.mural} eyebrow={t.mural.eyebrow} lead={t.pageHeaders.mural.lead} />
           <MuralTablero posts={posts} lang={lang} t={t.mural} todayServer={todayBogota()} campuses={campuses.length > 1 ? names : {}} shareBase={`${SITE_URL}${href(lang, "mural")}`} />
         </>
       );

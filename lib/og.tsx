@@ -136,6 +136,54 @@ export async function ogHome(lang: Lang) {
   return new Response(new Uint8Array(jpg), { headers: { "Content-Type": "image/jpeg" } });
 }
 
+/* ── Tarjeta del mural de familias: «Mural / de familias» y el tablero de corcho en miniatura ── */
+export async function ogMural(lang: Lang) {
+  const t = getDictionary(lang);
+  const m = t.mural;
+  const [fraunces, frauncesItalic, manrope700, doodles, logo, tablero] = await Promise.all([
+    file("fraunces-500.woff"), file("fraunces-500-italic.woff"), file("manrope-700.woff"),
+    dataUrl("doodles.png", "image/png"), dataUrl("logo.png", "image/png"), dataUrl("tablero.png", "image/png"),
+  ]);
+  const png = new ImageResponse(
+    (
+      <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", background: "#12245a", color: "white", fontFamily: "Manrope" }}>
+        <img src={doodles} width={1280} height={720} alt="" style={{ position: "absolute", left: -40, top: -40, opacity: 0.08 }} />
+        <div style={{ position: "absolute", left: 64, top: 52, display: "flex", alignItems: "center", gap: 14 }}>
+          <img src={logo} width={58} height={56} alt="" />
+          <div style={{ display: "flex", flexDirection: "column" }}>
+            <span style={{ fontSize: 21, fontWeight: 700, letterSpacing: 2 }}>HOWARD GARDNER</span>
+            <span style={{ fontSize: 13, fontWeight: 700, letterSpacing: 4.5, color: GOLD }}>BILINGUAL SCHOOL</span>
+          </div>
+        </div>
+        <div style={{ position: "absolute", left: 64, top: 168, display: "flex", flexDirection: "column" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 14, color: GOLD, fontSize: 18, fontWeight: 700, letterSpacing: 3.5, textTransform: "uppercase" }}>
+            <div style={{ width: 34, height: 2, background: GOLD, opacity: 0.7 }} />{m.eyebrow}
+          </div>
+          <span style={{ fontFamily: "Fraunces", fontSize: 150, lineHeight: 0.9, letterSpacing: -5, marginTop: 14 }}>{m.heroTitle}</span>
+          <span style={{ fontFamily: "FrauncesItalic", fontSize: 108, lineHeight: 0.95, letterSpacing: -3, color: GOLD }}>{m.heroAccent}</span>
+          <div style={{ display: "flex", gap: 8, marginTop: 30 }}>
+            {m.heroChips.map((c) => (
+              <div key={c} style={{ display: "flex", alignItems: "center", height: 38, padding: "0 16px", borderRadius: 999, border: "1.5px solid rgba(255,255,255,0.35)", fontSize: 16, fontWeight: 700 }}>{c}</div>
+            ))}
+          </div>
+        </div>
+        <img src={tablero} width={640} height={430} alt="" style={{ position: "absolute", right: 10, top: 120 }} />
+      </div>
+    ),
+    {
+      ...OG_SIZE,
+      fonts: [
+        { name: "Fraunces", data: fraunces, weight: 500, style: "normal" },
+        { name: "FrauncesItalic", data: frauncesItalic, weight: 500, style: "normal" },
+        { name: "Manrope", data: manrope700, weight: 700, style: "normal" },
+      ],
+    },
+  );
+  const { default: sharp } = await import("sharp");
+  const jpg = await sharp(Buffer.from(await png.arrayBuffer())).jpeg({ quality: 84, mozjpeg: true }).toBuffer();
+  return new Response(new Uint8Array(jpg), { headers: { "Content-Type": "image/jpeg" } });
+}
+
 type Card = { eyebrow: string; title: [string, string, string]; badges: readonly string[]; side: React.ReactNode };
 
 /** Tarjeta base: fondo de dibujos, escudo, título y etiquetas a la izquierda; a la derecha, lo que se pase en `side`. */

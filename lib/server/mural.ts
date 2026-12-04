@@ -2,7 +2,7 @@ import "server-only";
 import { randomBytes } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { dbReady, sql } from "./db";
-import type { MuralInput, MuralKind, MuralPost } from "@/lib/records";
+import type { MuralInput, MuralKind, MuralPhoto, MuralPost } from "@/lib/records";
 
 /* Mural de familias. La tabla se crea sola la primera vez que se usa (CREATE TABLE IF NOT EXISTS),
    así no hace falta correr el script de base de datos para activarlo. */
@@ -17,6 +17,7 @@ function ensureTable() {
       attachment text NOT NULL DEFAULT '', attachment_path text NOT NULL DEFAULT '', author text NOT NULL DEFAULT ''
     )`;
     await sql`CREATE INDEX IF NOT EXISTS mural_posts_pub_idx ON mural_posts (published, pinned DESC, created_at DESC)`;
+    await sql`ALTER TABLE mural_posts ADD COLUMN IF NOT EXISTS photos jsonb NOT NULL DEFAULT '[]'`;
   })().catch((e) => { ready = null; throw e; });
   return ready;
 }
@@ -25,7 +26,10 @@ type Row = {
   id: string; created_at: string | Date; updated_at: string | Date; kind: MuralKind; title_es: string; title_en: string;
   body_es: string; body_en: string; event_date: string | Date | null; event_time: string; place: string;
   pinned: boolean; published: boolean; campus: string | null; attachment: string; attachment_path: string; author: string;
+  photos: StoredPhoto[] | null;
 };
+/** Foto guardada: rutas privadas en Vercel Blob de la versión grande y la miniatura. */
+export type StoredPhoto = MuralPhoto & { path: string; thumb: string };
 
 const iso = (d: string | Date) => new Date(d).toISOString();
 // La fecha del evento es solo día (sin hora): se devuelve como AAAA-MM-DD, sin corrimiento de zona horaria
@@ -37,6 +41,7 @@ export const toPost = (r: Row): MuralPost => ({
   eventDate: day(r.event_date), eventTime: r.event_time, place: r.place, pinned: r.pinned, published: r.published,
   campus: r.campus, attachment: r.attachment, hasFile: Boolean(r.attachment_path),
   isImage: /\.(jpe?g|png|webp)$/i.test(r.attachment_path), author: r.author,
+  photos: (r.photos ?? []).map(({ id, w, h }) => ({ id, w, h })),
 });
 
 /** Publicaciones visibles para los padres (las fijadas primero, luego las más recientes). */
@@ -91,6 +96,12 @@ export async function setAttachment(id: string, name: string, path: string): Pro
   return rows[0] ? toPost(rows[0]) : null;
 }
 
+export async function setPhotos(id: string, photos: StoredPhoto[]): Promise<MuralPost | null> {
+  const rows = (await sql`UPDATE mural_posts SET photos = ${JSON.stringify(photos)}::jsonb, updated_at = now() WHERE id = ${id} RETURNING *`) as Row[];
+  refresh();
+  return rows[0] ? toPost(rows[0]) : null;
+}
+
 export async function deletePost(id: string) {
   await ensureTable();
   await sql`DELETE FROM mural_posts WHERE id = ${id}`;
@@ -105,7 +116,7 @@ function refresh() {
 /* Solo para ver el diseño en una copia local sin base de datos (MURAL_EJEMPLOS=1). Nunca se usa en producción. */
 export function samplePosts(): MuralPost[] {
   const d = (n: number) => { const x = new Date(); x.setDate(x.getDate() + n); return x.toISOString().slice(0, 10); };
-  const base = { titleEn: "", bodyEn: "", eventDate: "", eventTime: "", place: "", pinned: false, published: true, campus: null, attachment: "", hasFile: false, isImage: false, author: "Ejemplo" };
+  const base = { photos: [], titleEn: "", bodyEn: "", eventDate: "", eventTime: "", place: "", pinned: false, published: true, campus: null, attachment: "", hasFile: false, isImage: false, author: "Ejemplo" };
   const at = (n: number) => new Date(Date.now() - n * 86400000).toISOString();
   return [
     { ...base, id: "mej1", createdAt: at(0), updatedAt: at(0), kind: "comunicado", pinned: true, titleEs: "[Ejemplo] Horario especial de salida el viernes",

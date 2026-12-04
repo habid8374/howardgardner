@@ -31,7 +31,9 @@ export async function DELETE(req: Request, { params }: Ctx) {
     const { id } = await params;
     const row = await getRow(id);
     if (!row || (row.campus && !canAccess(user, row.campus))) return json({ error: "notfound" }, 404);
-    if (row.attachment_path) await del(row.attachment_path).catch(() => {});
+    // Se borran también los archivos guardados: la circular y todas las fotos del álbum
+    const paths = [row.attachment_path, ...(row.photos ?? []).flatMap((f) => [f.path, f.thumb])].filter(Boolean);
+    if (paths.length) await del(paths).catch(() => {});
     await deletePost(id);
     await audit(user.username, "mural_borrado", id, clientIp(req));
     return json({ ok: true });

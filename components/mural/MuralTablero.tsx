@@ -7,8 +7,11 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "reac
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { CalendarPlus, Check, Clock, FileText, Link2, MapPin, Pin } from "lucide-react";
+import { CalendarPlus, Check, Clock, FileText, Images, Link2, MapPin, Pin } from "lucide-react";
 import { KIND_STYLE } from "./estilos";
+import Burbujas from "./Burbujas";
+import VisorHistorias from "./VisorHistorias";
+import { slidesOf, storyGroups, type StoryGroup } from "./historias";
 import { WhatsAppIcon } from "@/components/BrandIcons";
 import type { Dict } from "@/lib/dictionaries";
 import { MURAL_KINDS, todayBogota, type MuralKind, type MuralPost } from "@/lib/records";
@@ -19,7 +22,6 @@ type Lang = "es" | "en";
 type T = Dict["mural"];
 
 
-const TILT = [-1.4, 0.9, -0.6, 1.2, -1, 0.5];
 const sinCambios = () => () => {};
 
 /* ── Fechas ── */
@@ -71,9 +73,11 @@ const pick = (p: MuralPost, lang: Lang) => ({
 });
 
 /* ── Nota ── */
-export function Nota({ p, lang, t, today, index = 0, big = false, campusName, shareBase }: {
+export function Nota({ p, lang, t, today, big = false, campusName, shareBase, onOpenPhotos }: {
   p: MuralPost; lang: Lang; t: T; today: string | null; index?: number; big?: boolean; campusName?: string; shareBase: string;
+  onOpenPhotos?: (i: number) => void;
 }) {
+  const slides = slidesOf(p);
   const k = KIND_STYLE[p.kind];
   const Icon = k.icon;
   const { title, body } = pick(p, lang);
@@ -92,19 +96,28 @@ export function Nota({ p, lang, t, today, index = 0, big = false, campusName, sh
   return (
     <article
       id={`nota-${p.id}`}
-      className={`mural-nota group relative scroll-mt-32 rounded-[22px] bg-white p-6 pt-8 shadow-[0_18px_40px_-28px_rgba(12,22,49,0.45)] ring-1 ring-line transition-[transform,box-shadow] duration-300 sm:p-7 sm:pt-9 ${big ? "lg:p-9 lg:pt-10" : ""}`}
-      style={{ "--r": `${TILT[index % TILT.length]}deg` } as React.CSSProperties}
+      className={`mural-nota group relative scroll-mt-32 overflow-hidden rounded-[22px] bg-white p-6 shadow-[0_18px_40px_-28px_rgba(12,22,49,0.45)] ring-1 ring-line transition-[transform,box-shadow] duration-300 sm:p-7 ${big ? "lg:p-9" : ""}`}
     >
-      {/* cinta adhesiva del color de la categoría */}
-      <span
-        aria-hidden
-        className="absolute -top-3 left-1/2 z-10 h-6 w-28 -translate-x-1/2 -rotate-2 rounded-[3px] opacity-85 shadow-sm"
-        style={{ background: `repeating-linear-gradient(45deg, ${k.color}cc 0 6px, ${k.color}a6 6px 12px)` }}
-      />
-      {p.hasFile && p.isImage && (
-        /* imagen adjunta: se ve dentro de la nota (la URL pública solo responde si la nota está publicada) */
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={`/api/mural/${p.id}/adjunto`} alt="" loading="lazy" className={`-mx-6 -mt-8 mb-5 block aspect-[16/9] w-[calc(100%+3rem)] max-w-none rounded-t-[22px] object-cover sm:-mx-7 sm:-mt-9 sm:w-[calc(100%+3.5rem)] ${big ? "lg:-mx-9 lg:-mt-10 lg:w-[calc(100%+4.5rem)]" : ""}`} />
+      {slides.length > 0 && (
+        /* portada del álbum: al tocarla se abre el visor tipo historia (las fotos solo se sirven si la nota está publicada) */
+        <button type="button" onClick={() => onOpenPhotos?.(0)} disabled={!onOpenPhotos}
+          aria-label={`${t.openAlbum}: ${title} · ${t.photos.replace("{n}", String(slides.length))}`}
+          className={`relative -mx-6 -mt-6 mb-5 block w-[calc(100%+3rem)] max-w-none overflow-hidden bg-paper-2 sm:-mx-7 sm:-mt-7 sm:w-[calc(100%+3.5rem)] ${big ? "aspect-[16/9] lg:-mx-9 lg:-mt-9 lg:w-[calc(100%+4.5rem)]" : "aspect-[4/3]"}`}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={slides[0].thumb} srcSet={slides[0].thumb === slides[0].src ? undefined : `${slides[0].thumb} 640w, ${slides[0].src} 1600w`}
+            sizes={big ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw"}
+            alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+          {slides.length > 1 && (
+            <>
+              <span className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-ink/75 px-2.5 py-1 text-xs font-bold text-white backdrop-blur">
+                <Images size={14} aria-hidden /> {slides.length}
+              </span>
+              <span aria-hidden className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5">
+                {slides.slice(0, 5).map((s, i) => <i key={s.key} className={`block h-1.5 rounded-full ${i === 0 ? "w-4 bg-white" : "w-1.5 bg-white/60"}`} />)}
+              </span>
+            </>
+          )}
+        </button>
       )}
       <div className="flex flex-wrap items-center gap-2">
         <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[12px] font-bold uppercase tracking-[0.12em]" style={{ background: k.soft, color: k.color }}>
@@ -248,6 +261,15 @@ export default function MuralTablero({ posts, lang, t, todayServer, campuses, sh
 
   const campusName = (p: MuralPost) => (p.campus ? campuses[p.campus] : undefined);
 
+  // Historias (una por categoría con fotos) y visor a pantalla completa
+  const groups = useMemo(() => storyGroups(posts), [posts]);
+  const byId = useMemo(() => Object.fromEntries(posts.map((p) => [p.id, p])), [posts]);
+  const [visor, setVisor] = useState<{ groups: StoryGroup[]; g: number; s: number } | null>(null);
+  const openPost = (p: MuralPost, i: number) => {
+    const slides = slidesOf(p);
+    if (slides.length) setVisor({ groups: [{ kind: p.kind, slides, cover: slides[0], latest: p.createdAt, postIds: [p.id] }], g: 0, s: i });
+  };
+
   if (!posts.length) {
     return (
       <section className="section bg-paper">
@@ -264,14 +286,20 @@ export default function MuralTablero({ posts, lang, t, todayServer, campuses, sh
     <div ref={root}>
       <style>{`
         @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-          .mural-nota { transform: rotate(var(--r)); }
-          .mural-nota:hover { transform: rotate(0deg) translateY(-4px); box-shadow: 0 28px 50px -30px rgba(12,22,49,.55); }
+          .mural-nota:hover { transform: translateY(-4px); box-shadow: 0 28px 50px -30px rgba(12,22,49,.55); }
         }
         .mural-resaltada { outline: 3px solid var(--gold); outline-offset: 6px; }
       `}</style>
 
       <section className="section bg-paper">
         <div className="wrap">
+          {groups.length > 0 && (
+            <div className="mb-12">
+              <h2 className="font-[family-name:var(--font-display)] text-[clamp(1.8rem,3vw,2.4rem)] leading-tight text-ink">{t.storiesTitle}</h2>
+              <p className="mt-1 text-muted">{t.storiesLead}</p>
+              <Burbujas groups={groups} t={t} today={today || todayServer} onOpen={(g) => setVisor({ groups, g, s: 0 })} className="mt-5" />
+            </div>
+          )}
           {upcoming.length > 0 && (
             <div aria-labelledby="mural-proximas" className="mb-14">
               <h2 id="mural-proximas" className="font-[family-name:var(--font-display)] text-[clamp(1.8rem,3vw,2.4rem)] leading-tight text-ink">{t.upcoming}</h2>
@@ -284,7 +312,7 @@ export default function MuralTablero({ posts, lang, t, todayServer, campuses, sh
 
           {pinned.length > 0 && (
             <div className="mb-12 grid grid-cols-1 gap-7 pt-4 lg:grid-cols-2">
-              {pinned.map((p, i) => <Nota key={p.id} p={p} lang={lang} t={t} today={today} index={i + 1} big campusName={campusName(p)} shareBase={shareBase} />)}
+              {pinned.map((p, i) => <Nota key={p.id} p={p} lang={lang} t={t} today={today} index={i + 1} big campusName={campusName(p)} shareBase={shareBase} onOpenPhotos={(n) => openPost(p, n)} />)}
             </div>
           )}
 
@@ -309,7 +337,7 @@ export default function MuralTablero({ posts, lang, t, todayServer, campuses, sh
             <div className="columns-1 gap-7 md:columns-2 xl:columns-3">
               {rest.map((p, i) => (
                 <div key={p.id} className="inline-block w-full break-inside-avoid pb-8 pt-4">
-                  <Nota p={p} lang={lang} t={t} today={today} index={i} campusName={campusName(p)} shareBase={shareBase} />
+                  <Nota p={p} lang={lang} t={t} today={today} index={i} campusName={campusName(p)} shareBase={shareBase} onOpenPhotos={(n) => openPost(p, n)} />
                 </div>
               ))}
             </div>
@@ -318,6 +346,10 @@ export default function MuralTablero({ posts, lang, t, todayServer, campuses, sh
           )}
         </div>
       </section>
+      {visor && (
+        <VisorHistorias groups={visor.groups} start={{ g: visor.g, s: visor.s }} posts={byId} lang={lang} t={t}
+          postHref={(id) => `#nota-${id}`} shareBase={shareBase} onClose={() => setVisor(null)} />
+      )}
     </div>
   );
 }

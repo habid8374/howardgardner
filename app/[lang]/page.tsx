@@ -12,6 +12,9 @@ import { isLang, type Lang } from "@/lib/i18n";
 import { getDictionary } from "@/lib/dictionaries";
 import { pageMetadata } from "@/lib/seo";
 import { dbReady, publicCampuses } from "@/lib/server/db";
+import { href } from "@/lib/i18n";
+import { SITE_URL } from "@/lib/site";
+import { todayBogota } from "@/lib/records";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -34,7 +37,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <Bilingual t={t} />
       <Gallery lang={lang} t={{ gallery: t.gallery, viewer: t.viewer }} limit={4} />
       {/* Adelanto del mural de familias, sobre el mismo fondo claro de Noticias */}
-      <MuralInicio posts={mural} lang={lang} t={t} />
+      <MuralInicio posts={mural} lang={lang} t={t.mural} muralHref={href(lang, "mural")} shareBase={`${SITE_URL}${href(lang, "mural")}`} todayServer={todayBogota()} />
       <AdmissionsBand lang={lang} t={t} />
       <Visit t={t} lang={lang} campuses={campuses} />
     </>

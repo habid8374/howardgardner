@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { isLang, pageFromSlug, LOCALES, PAGES, SUBPAGES } from "@/lib/i18n";
-import { ogImage, OG_SIZE, OG_TYPE } from "@/lib/og";
+import { ogImage, ogMural, OG_SIZE, OG_TYPE } from "@/lib/og";
 
 export const alt = "Howard Gardner Bilingual School · Sabanalarga";
 export const size = OG_SIZE;
@@ -16,5 +16,5 @@ export default async function Image({ params }: { params: Promise<{ lang: string
   if (!isLang(lang)) notFound();
   const key = pageFromSlug(lang, page);
   if (!key) notFound();
-  return ogImage(lang, key);
+  return key === "mural" ? ogMural(lang) : ogImage(lang, key);
 }
