@@ -249,15 +249,6 @@ export default function HeroIsla({ t, enrollHref, homeHref, enrollLabel, siteLab
             </div>
 
             <div className={s.copy} data-ui>
-              {/* Solo en celular: cinta de logros que corre y cifras clave */}
-              <div className={s.ticker} aria-hidden>
-                <div className={s.tickerTrack}>
-                  {[...t.ticker, ...t.ticker].map((x, i) => <span key={i}>{x}<i>✦</i></span>)}
-                </div>
-              </div>
-              <ul className={s.stats}>
-                {t.stats.map(([n, l]) => <li key={l}><b>{n}</b><span>{l}</span></li>)}
-              </ul>
               <p>
                 <strong>{t.leadStrong}</strong> <span className={s.rest}>{t.lead}</span>
               </p>

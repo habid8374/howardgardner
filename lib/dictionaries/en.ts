@@ -113,9 +113,6 @@ export const en: Dict = {
     lead: "For 16 years we have taught children and teenagers in Spanish and English, from Nursery through 11th grade.",
     cta: "Pre-enroll my child",
     scroll: "Scroll",
-    // Mobile: figures and achievements ticker on the glass card
-    stats: [["A+", "ICFES 2026"], ["#1", "Sabanalarga"], ["16", "years"]],
-    ticker: ["The only A+ in Sabanalarga", "Oxford Quality", "2027 enrollment open", "Nursery to 11th grade", "Bilingual Spanish · English"],
   },
   hero: {
     eyebrow: "Sabanalarga, Colombia · Nursery to 11th grade",
