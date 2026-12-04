@@ -250,7 +250,7 @@ export default function HeroIsla({ t, enrollHref, homeHref, enrollLabel, siteLab
 
             <div className={s.copy} data-ui>
               <p>
-                <strong>{t.leadStrong}</strong> {t.lead}
+                <strong>{t.leadStrong}</strong> <span className={s.rest}>{t.lead}</span>
               </p>
               <Link href={enrollHref} className={s.pill}>
                 {t.cta}

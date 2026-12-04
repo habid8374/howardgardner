@@ -187,7 +187,21 @@
   .embedded .hudTL { top: 86px; }
   .embedded .name { top: 160px; }
   .embedded .islandWrap { top: 56%; }
-  .embedded .copy { bottom: calc(84px + env(safe-area-inset-bottom)); }
+  .embedded .copy { bottom: calc(80px + env(safe-area-inset-bottom)); }
+  .embedded .name { top: 150px; font-size: clamp(3rem, 16vw, 5rem); }
+  .embedded .crest { width: 0.62em; }
+  /* La isla va debajo del nombre (sin taparlo) y el texto en una tarjeta clara que se lee sobre cualquier fondo */
+  .embedded .islandWrap { width: 112vw; top: calc(150px + 2.6 * clamp(3rem, 16vw, 5rem)); translate: -50% 0; }
+  .embedded .copy {
+    left: 12px; right: 12px; padding: 14px 16px 16px; border-radius: 20px; color: var(--ink);
+    background: rgba(255, 255, 255, 0.9); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    box-shadow: 0 18px 40px -20px rgba(12, 22, 49, 0.55);
+  }
+  .embedded .copy p { margin-bottom: 12px; font-size: 0.93rem; line-height: 1.5; }
+}
+/* Celulares bajitos: solo la frase principal, para que la isla se vea completa */
+@media (max-width: 760px) and (max-height: 760px) {
+  .embedded .rest { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
