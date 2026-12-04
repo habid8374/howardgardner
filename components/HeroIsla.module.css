@@ -211,3 +211,52 @@
   .wall { display: none; }
   .closing { margin-top: 0; padding-top: 72px; }
 }
+
+/* ── Celular, dentro del sitio: tarjeta de vidrio azul noche con cinta de logros y cifras ── */
+.ticker, .stats { display: none; }
+@media (max-width: 760px) {
+  .embedded .copy {
+    left: 10px; right: 10px; padding: 0 12px 12px; overflow: hidden; color: #fff; border-radius: 26px;
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgba(227, 178, 60, 0.18), transparent 55%),
+      linear-gradient(165deg, rgba(26, 50, 120, 0.72), rgba(12, 22, 49, 0.88));
+    -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 24px 50px -24px rgba(6, 11, 26, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
+  .embedded .ticker {
+    display: block; margin: 0 -12px 12px; padding: 7px 0; overflow: hidden; white-space: nowrap;
+    background: linear-gradient(90deg, #e3b23c, #f3dfa6 50%, #e3b23c); color: var(--ink);
+    -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  .embedded .tickerTrack { display: inline-flex; animation: hg-ticker 26s linear infinite; }
+  .embedded .tickerTrack span { font-family: var(--font-mono-hud), ui-monospace, monospace; font-size: 0.66rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; padding-left: 14px; }
+  .embedded .tickerTrack i { font-style: normal; margin-left: 14px; color: var(--navy-2); }
+  @keyframes hg-ticker { to { transform: translateX(-50%); } }
+
+  .embedded .stats { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0 0 12px; padding: 0; list-style: none; }
+  .embedded .stats li { display: flex; flex-direction: column; align-items: center; padding: 2px 0; }
+  .embedded .stats li + li { border-left: 1px solid rgba(255, 255, 255, 0.14); }
+  .embedded .stats b { font-family: var(--font-display); font-weight: 500; font-size: 1.75rem; line-height: 1; color: var(--gold); letter-spacing: -0.02em; }
+  .embedded .stats span { margin-top: 5px; font-family: var(--font-mono-hud), ui-monospace, monospace; font-size: 0.58rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 255, 255, 0.72); }
+
+  .embedded .copy p { color: rgba(255, 255, 255, 0.82); text-align: center; font-size: 0.9rem; margin: 0 4px 12px; }
+  .embedded .copy p strong { color: #fff; font-weight: 700; }
+  .embedded .copy .pill { min-height: 50px; box-shadow: 0 10px 24px -10px rgba(227, 178, 60, 0.7); }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+  .embedded .tickerTrack { animation: none; }
+}
+/* Celulares bajitos: tarjeta compacta (cifras + botón) para dejar ver la isla */
+@media (max-width: 760px) and (max-height: 760px) {
+  .embedded .copy p { display: none; }
+  .embedded .copy .stats { margin-bottom: 10px; }
+  .embedded .stats b { font-size: 1.45rem; }
+  .embedded .ticker { margin-bottom: 10px; padding: 6px 0; }
+}
+@media (max-width: 760px) and (max-height: 600px) {
+  .embedded .name { top: 132px; font-size: clamp(2.6rem, 13vw, 4rem); }
+  .embedded .islandWrap { top: calc(132px + 2.5 * clamp(2.6rem, 13vw, 4rem)); width: 100vw; }
+  .embedded .stats { display: none; }
+  .embedded .hudTL { display: none; }
+}

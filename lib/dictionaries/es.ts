@@ -112,6 +112,9 @@ export const es = {
     lead: "Hace 16 años formamos niños y jóvenes en español e inglés, desde Párvulos hasta grado 11°.",
     cta: "Preinscribir a mi hijo",
     scroll: "Desliza",
+    // Celular: cifras y cinta de logros sobre la tarjeta de vidrio
+    stats: [["A+", "ICFES 2026"], ["#1", "Sabanalarga"], ["16", "años"]],
+    ticker: ["Único A+ de Sabanalarga", "Oxford Quality", "Inscripciones 2027 abiertas", "Párvulos a grado 11°", "Bilingüe español · inglés"],
   },
   hero: {
     eyebrow: "Sabanalarga · Párvulos a 11°",
