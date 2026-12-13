@@ -547,6 +547,13 @@ export const en: Dict = {
     nextEvent: "Next event",
     fromMural: "From the family board",
     featured: "Featured",
+    mobile: {
+      back: "Menu",
+      all: "See the whole section",
+      call: "Call",
+      whatsapp: "WhatsApp",
+      tiles: { about: "Our story and principal", learning: "Nursery to 11th grade", admissions: "2027 enrollment is open", achievements: "The only A+ in Sabanalarga", mural: "Photos, events and notices", contact: "Campuses, feedback and status" },
+    },
   },
 
   // "What do you need?" search

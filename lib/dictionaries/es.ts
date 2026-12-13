@@ -546,6 +546,13 @@ export const es = {
     nextEvent: "Próximo evento",
     fromMural: "Del mural de familias",
     featured: "Destacado",
+    mobile: {
+      back: "Menú",
+      all: "Ver toda la sección",
+      call: "Llamar",
+      whatsapp: "WhatsApp",
+      tiles: { about: "Historia y rector", learning: "De Párvulos a 11°", admissions: "Inscripciones 2027 abiertas", achievements: "Único A+ de Sabanalarga", mural: "Fotos, eventos y avisos", contact: "Sedes, PQRSF y radicado" },
+    },
   },
 
   // Buscador «¿Qué necesitas?»

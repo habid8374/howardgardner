@@ -15,7 +15,7 @@ import type { MuralLite } from "./Buscador";
 type Mega = { title: string[]; lead: string; stats?: string[][]; path?: string[]; items: Record<string, string>;
   feature: { img: string; tag: string; title: string; text: string; page: string; hash?: string } };
 
-const ICONS: Record<string, [React.ComponentType<{ size?: number; "aria-hidden"?: boolean }>, string, string]> = {
+export const ICONS: Record<string, [React.ComponentType<{ size?: number; "aria-hidden"?: boolean }>, string, string]> = {
   historia: [Building2, "#e4e9f7", "#1a3278"], rector: [Quote, "#f8ecd0", "#8a6410"],
   niveles: [Layers, "#e4e9f7", "#1a3278"], preescolar: [Baby, "#f8ecd0", "#8a6410"], primaria: [Pencil, "#e4e9f7", "#1a3278"],
   secundaria: [Microscope, "#dff2ef", "#14857a"], media: [GraduationCap, "#ece5fa", "#7650c9"], bilinguismo: [Languages, "#f9e3da", "#c4552f"],

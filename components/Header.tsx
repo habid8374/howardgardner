@@ -4,12 +4,12 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Globe, Menu, MessageSquareText, Phone, Search, X } from "lucide-react";
+import { ChevronDown, Globe, Menu, MessageSquareText, Search, X } from "lucide-react";
 import { href, pageFromPath, type Lang } from "@/lib/i18n";
 import type { Dict, NavGroup } from "@/lib/dictionaries";
-import { PHONE_DISPLAY, TEL_HREF } from "@/lib/site";
 import Buscador, { type MuralLite } from "./Buscador";
 import MegaPanel from "./MegaMenu";
+import MenuMovil from "./MenuMovil";
 
 type Props = { lang: Lang; t: Pick<Dict, "nav" | "common" | "wa" | "search" | "mega" | "faq">; mural?: MuralLite[] };
 
@@ -127,63 +127,6 @@ function DesktopGroup({
   );
 }
 
-/* ── Grupo del acordeón móvil ── */
-function MobileGroup({
-  group, lang, expanded, onToggle, onNavigate,
-}: {
-  group: NavGroup; lang: Lang; expanded: boolean; onToggle: () => void; onNavigate: () => void;
-}) {
-  const id = `acordeon-${group.page}`;
-  const row = "flex min-h-16 w-full items-center justify-between text-left font-[family-name:var(--font-display)] text-[1.45rem] text-white";
-
-  if (group.items.length === 0) {
-    return (
-      <li className="border-b border-white/10">
-        <Link href={href(lang, group.page)} onClick={onNavigate} className={row}>
-          {group.label}
-        </Link>
-      </li>
-    );
-  }
-
-  return (
-    <li className="border-b border-white/10">
-      <button type="button" aria-expanded={expanded} aria-controls={id} onClick={onToggle} className={row}>
-        <span className={expanded ? "text-gold" : undefined}>{group.label}</span>
-        <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15">
-          <ChevronDown
-            size={18}
-            aria-hidden
-            className="transition-transform duration-200"
-            style={{ transform: expanded ? "rotate(180deg)" : "none" }}
-          />
-        </span>
-      </button>
-      <div
-        id={id}
-        className="grid transition-[grid-template-rows] duration-[240ms]"
-        style={{ gridTemplateRows: expanded ? "1fr" : "0fr", transitionTimingFunction: "var(--ease-out)" }}
-      >
-        <ul className="overflow-hidden" inert={!expanded}>
-          <li className="pb-3" />
-          {group.items.map((item) => (
-            <li key={item.label}>
-              <Link
-                href={href(lang, item.page, item.hash)}
-                onClick={onNavigate}
-                className="ml-1 flex min-h-12 items-center border-l-2 border-gold/40 pl-5 text-[1.02rem] text-white/80 active:text-white"
-              >
-                {item.label}
-              </Link>
-            </li>
-          ))}
-          <li className="pb-4" />
-        </ul>
-      </div>
-    </li>
-  );
-}
-
 export default function Header({ lang, t, mural = [] }: Props) {
   const pathname = usePathname();
   const [searchOpen, setSearchOpen] = useState(false);
@@ -208,7 +151,6 @@ export default function Header({ lang, t, mural = [] }: Props) {
 
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [expanded, setExpanded] = useState<number | null>(null);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const navRef = useRef<HTMLUListElement>(null);
@@ -224,7 +166,6 @@ export default function Header({ lang, t, mural = [] }: Props) {
   const closeAll = useCallback(() => {
     setOpenIndex(null);
     setMobileOpen(false);
-    setExpanded(null);
   }, []);
 
   useEffect(() => {
@@ -240,7 +181,6 @@ export default function Header({ lang, t, mural = [] }: Props) {
     setPrevPath(pathname);
     setOpenIndex(null);
     setMobileOpen(false);
-    setExpanded(null);
   }
 
   // Escape y clic afuera cierran el submenú de escritorio
@@ -320,7 +260,7 @@ export default function Header({ lang, t, mural = [] }: Props) {
             aria-label={t.search.button}
             aria-haspopup="dialog"
             title={`${t.search.button} (Ctrl K)`}
-            className="inline-flex h-11 items-center gap-2 rounded-full border border-white/25 px-3 text-sm font-semibold text-white/90 transition-colors hover:border-gold hover:text-white min-[1600px]:px-4"
+            className="max-[359px]:hidden inline-flex h-11 items-center gap-2 rounded-full border border-white/25 px-3 text-sm font-semibold text-white/90 transition-colors hover:border-gold hover:text-white min-[1600px]:px-4"
           >
             <Search size={17} aria-hidden />
             <span className="hidden min-[1600px]:inline">{t.search.button}</span>
@@ -353,42 +293,15 @@ export default function Header({ lang, t, mural = [] }: Props) {
         </div>
       </div>
 
-      {/* Menú de celular y tableta: acordeón */}
+      {/* Menú de celular y tableta: tarjetas */}
       <div id="menu-movil" hidden={!mobileOpen} className="xl:hidden" style={{ height: "calc(100dvh - 76px)", background: "var(--ink)" }}>
-        <div className="wrap flex h-full flex-col gap-6 overflow-y-auto pb-8 pt-4">
-          <button type="button" onClick={() => { setMobileOpen(false); setSearchOpen(true); }}
-            className="flex min-h-14 w-full items-center gap-3 rounded-2xl border border-white/15 bg-white/[0.07] px-4 text-left text-[1rem] text-white/75">
-            <Search size={20} className="text-gold" aria-hidden /> {t.search.button}
-          </button>
-          <LangSwitch lang={lang} t={t} variant="menu" />
-
-          <nav aria-label={lang === "es" ? "Menú" : "Menu"}>
-            <ul className="border-t border-white/10">
-              {nav.map((group, i) => (
-                <MobileGroup
-                  key={group.page}
-                  group={group}
-                  lang={lang}
-                  expanded={expanded === i}
-                  onToggle={() => setExpanded(expanded === i ? null : i)}
-                  onNavigate={closeAll}
-                />
-              ))}
-            </ul>
-          </nav>
-
-          <div className="mt-auto flex flex-col gap-3 pt-4">
-            <Link href={href(lang, "pqrsf")} onClick={closeAll} className="btn w-full !whitespace-normal border-[1.5px] border-gold py-2 text-center leading-snug text-gold">
-              <MessageSquareText size={18} aria-hidden /> {t.common.pqrsfLong}
-            </Link>
-            <Link href={href(lang, "admissions", "preinscripcion")} onClick={closeAll} className="btn btn-primary w-full">
-              {t.common.enroll}
-            </Link>
-            <a href={TEL_HREF} className="btn btn-ghost w-full">
-              <Phone size={18} aria-hidden /> {t.common.call} · {PHONE_DISPLAY}
-            </a>
+        {mobileOpen && (
+          <div className="wrap flex h-full flex-col pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] md:max-w-[760px]">
+            <MenuMovil lang={lang} t={t} nav={nav} onNavigate={closeAll}
+              onSearch={() => { setMobileOpen(false); setSearchOpen(true); }}
+              langSwitch={<LangSwitch lang={lang} t={t} variant="bar" />} />
           </div>
-        </div>
+        )}
       </div>
       {/* Se monta al abrir: cada vez empieza vacío */}
       {searchOpen && <Buscador lang={lang} t={t} mural={mural} open onClose={() => setSearchOpen(false)} />}
