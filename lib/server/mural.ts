@@ -110,7 +110,8 @@ export async function deletePost(id: string) {
 
 /* El mural público se regenera en la siguiente visita después de cada cambio */
 function refresh() {
-  try { revalidatePath("/[lang]/[page]", "page"); revalidatePath("/[lang]", "page"); } catch {}
+  // El menú (megamenú y buscador) también muestra el mural: se regenera todo el sitio público
+  try { revalidatePath("/[lang]", "layout"); } catch {}
 }
 
 /* Solo para ver el diseño en una copia local sin base de datos (MURAL_EJEMPLOS=1). Nunca se usa en producción. */

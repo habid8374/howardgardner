@@ -512,6 +512,67 @@ export const en: Dict = {
     heroAlt: "Illustration of a cork board with photos of school families, colorful pins, a note and a calendar",
   },
 
+  // Mega menu: one "showcase" per menu section (keys are the group's page)
+  mega: {
+    about: {
+      title: ["A school that believes in ", "every student."], lead: "16 years teaching children and teenagers in Sabanalarga, in Spanish and English.",
+      stats: [["16", "years"], ["A+", "ICFES 2026"], ["#1", "Sabanalarga"]],
+      items: { historia: "Our story and what drives us", rector: "A message from our principal to families" },
+      feature: { img: "/menu/visita.webp", tag: "Visit us", title: "See the school in person", text: "Book a campus tour", page: "contact", hash: "visitanos" },
+    },
+    learning: {
+      title: ["From Nursery to 11th grade, ", "in two languages."], lead: "One path with the same team, from age one all the way to university.",
+      path: ["Age 1", "6", "11", "17"],
+      items: { niveles: "All four stages at a glance", preescolar: "Nursery, Pre-K and Kindergarten · ages 1 to 5", primaria: "1st to 5th grade · strong foundations in two languages", secundaria: "6th to 9th grade · science, English and projects", media: "10th and 11th grade · Saber 11° and university", bilinguismo: "Oxford Quality from preschool", pedagogia: "Every child learns in their own way" },
+      feature: { img: "/menu/oxford.webp", tag: "Oxford Quality", title: "English with Oxford University Press resources", text: "See the bilingual program", page: "learning", hash: "bilinguismo" },
+    },
+    admissions: {
+      title: ["2027 enrollment ", "is open."], lead: "Save your child's place, from Nursery to 11th grade, at the only A+ school in Sabanalarga.",
+      stats: [["1–17", "ages"], ["A+", "ICFES 2026"], ["2027", "open"]],
+      items: { proceso: "How to join, step by step", preinscripcion: "Online form in 4 steps", preguntas: "Grades, fees, hours and more" },
+      feature: { img: "/menu/proceso.webp", tag: "Admissions", title: "How the 2027 admission process works", text: "Pre-enroll my child", page: "admissions", hash: "preinscripcion" },
+    },
+    achievements: {
+      title: ["Results that ", "speak for them."], lead: "ICFES ranks us as the only A+ school in Sabanalarga.",
+      stats: [["A+", "rating"], ["#1", "Sabanalarga"], ["71st", "of 540"]],
+      items: { resultados: "2026 ICFES index and Saber 11°", noticias: "What we celebrate with our community" },
+      feature: { img: "/menu/aplus.webp", tag: "ICFES 2026", title: "The only A+ school in Sabanalarga", text: "See the results", page: "achievements", hash: "resultados" },
+    },
+    contact: {
+      title: ["Let's talk. ", "We're here to help."], lead: "Message us, call us or visit us in Sabanalarga.",
+      stats: [["Mon–Fri", "7 a.m. – 5 p.m."], ["WhatsApp", "quick replies"]],
+      items: { visitanos: "Address, map and hours for each campus", radicar: "Requests, complaints, claims and compliments", consultar: "Check the status with your reference number" },
+      feature: { img: "/menu/puertas.webp", tag: "Open house", title: "Come and meet us", text: "Get directions", page: "contact", hash: "visitanos" },
+    },
+    nextEvent: "Next event",
+    fromMural: "From the family board",
+    featured: "Featured",
+  },
+
+  // "What do you need?" search
+  search: {
+    button: "What do you need?",
+    placeholder: "Type what you're looking for: enrollment, hours, age, ICFES…",
+    label: "Search the site",
+    close: "Close",
+    actions: "Actions",
+    answers: "Quick answers",
+    pages: "Pages",
+    mural: "Family board",
+    empty: "We couldn't find that. Message us on WhatsApp and we'll help.",
+    hintMove: "move", hintOpen: "open", hintClose: "close",
+    suggestions: ["Pre-enroll", "Hours", "Location", "ICFES", "Starting age", "WhatsApp"],
+    quick: [
+      { id: "preinscribir", title: "Pre-enroll my child for 2027", sub: "4-step online form", kw: "enroll enrollment register registration admission apply place 2027 form pre-enroll" },
+      { id: "whatsapp", title: "Ask about a place on WhatsApp", sub: "Admissions will reply", kw: "whatsapp chat message place question cost price fee tuition" },
+      { id: "llamar", title: "Call the school", sub: "301 202 8756", kw: "call phone number contact" },
+      { id: "mapa", title: "How to get to the school", sub: "Calle 12 #34 B-2, Sabanalarga", kw: "location address map directions where campus" },
+      { id: "visita", title: "Book a visit", sub: "Campus tour", kw: "visit tour see campus book appointment" },
+      { id: "pqrsf", title: "Submit a request or complaint", sub: "Request, complaint, claim, suggestion or compliment", kw: "pqrsf complaint claim request suggestion compliment feedback" },
+      { id: "radicado", title: "Check my request status", sub: "With your reference number", kw: "check status reference tracking request pqrsf" },
+    ],
+  },
+
   pageHeaders: {
     about: { eyebrow: "About us", title: "A school that believes in every student's talent.", lead: "Our story, what drives us and a message from our principal." },
     learning: { eyebrow: "Learning", title: "From Nursery to 11th grade, in two languages.", lead: "Our grade levels, the bilingual program with Oxford Quality and our multiple-intelligences approach." },

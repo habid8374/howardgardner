@@ -4,12 +4,14 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Globe, Menu, MessageSquareText, Phone, X } from "lucide-react";
+import { ChevronDown, Globe, Menu, MessageSquareText, Phone, Search, X } from "lucide-react";
 import { href, pageFromPath, type Lang } from "@/lib/i18n";
 import type { Dict, NavGroup } from "@/lib/dictionaries";
 import { PHONE_DISPLAY, TEL_HREF } from "@/lib/site";
+import Buscador, { type MuralLite } from "./Buscador";
+import MegaPanel from "./MegaMenu";
 
-type Props = { lang: Lang; t: Pick<Dict, "nav" | "common" | "wa"> };
+type Props = { lang: Lang; t: Pick<Dict, "nav" | "common" | "wa" | "search" | "mega" | "faq">; mural?: MuralLite[] };
 
 function rememberLang(lang: Lang) {
   try {
@@ -63,10 +65,11 @@ function LangSwitch({ lang, t, variant }: Props & { variant: "bar" | "menu" }) {
 
 /* ── Submenú de escritorio ── */
 function DesktopGroup({
-  group, lang, open, active, onOpen, onClose, onToggle,
+  group, lang, open, active, onOpen, onClose, onToggle, mega, event,
 }: {
   group: NavGroup; lang: Lang; open: boolean; active: boolean;
   onOpen: () => void; onClose: () => void; onToggle: () => void;
+  mega: Dict["mega"]; event?: MuralLite;
 }) {
   const id = `submenu-${group.page}`;
 
@@ -76,7 +79,7 @@ function DesktopGroup({
         <Link
           href={href(lang, group.page)}
           aria-current={active ? "page" : undefined}
-          className={`link inline-flex min-h-11 items-center whitespace-nowrap px-2 text-[0.93rem] 2xl:px-3 font-medium transition-colors hover:text-white ${active ? "text-white" : "text-white/80"}`}
+          className={`link inline-flex min-h-11 items-center whitespace-nowrap px-2 text-[0.93rem] xl:max-[1439px]:px-1 font-medium transition-colors hover:text-white ${active ? "text-white" : "text-white/80"}`}
         >
           {group.label}
         </Link>
@@ -86,7 +89,6 @@ function DesktopGroup({
 
   return (
     <li
-      className="relative"
       onPointerEnter={(e) => e.pointerType === "mouse" && onOpen()}
       onPointerLeave={(e) => e.pointerType === "mouse" && onClose()}
     >
@@ -95,8 +97,8 @@ function DesktopGroup({
         aria-expanded={open}
         aria-controls={id}
         onClick={onToggle}
-        className={`inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full px-2 text-[0.93rem] 2xl:px-3 font-medium transition-colors hover:text-white ${
-          open || active ? "text-white" : "text-white/80"
+        className={`relative inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full px-2 text-[0.93rem] xl:max-[1439px]:px-1 font-medium transition-colors hover:text-white ${
+          open ? "bg-white/10 text-white" : active ? "text-white" : "text-white/80"
         }`}
       >
         {group.label}
@@ -108,27 +110,18 @@ function DesktopGroup({
         />
       </button>
 
-      {/* pt-3 hace de puente para que el cursor no cierre el panel al bajar */}
+      {/* Megamenú «vitrina» a lo ancho, debajo del menú (pt hace de puente para que el cursor no lo cierre) */}
       <div
         id={id}
-        className={`absolute left-1/2 top-full z-10 origin-top -translate-x-1/2 pt-3 transition-[opacity,transform,visibility] duration-[180ms] ${
-          open ? "visible translate-y-0 scale-100 opacity-100" : "pointer-events-none invisible -translate-y-1 scale-[0.98] opacity-0"
+        className={`absolute inset-x-0 top-[60px] z-10 pt-4 transition-[opacity,transform,visibility] duration-200 ${
+          open ? "visible translate-y-0 opacity-100" : "pointer-events-none invisible -translate-y-2 opacity-0"
         }`}
         style={{ transitionTimingFunction: "var(--ease-out)" }}
+        inert={!open}
       >
-        <ul className="min-w-[264px] rounded-2xl bg-paper p-2 text-ink shadow-[0_24px_60px_-20px_rgba(0,0,0,0.55)] ring-1 ring-black/5">
-          {group.items.map((item) => (
-            <li key={item.label}>
-              <Link
-                href={href(lang, item.page, item.hash)}
-                onClick={onClose}
-                className="flex min-h-11 items-center rounded-xl px-4 text-[0.95rem] font-medium text-ink transition-colors hover:bg-paper-2 focus-visible:bg-paper-2"
-              >
-                {item.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <div className="mx-auto w-[min(1320px,calc(100vw-48px))]">
+          <MegaPanel group={group} lang={lang} t={mega} event={event} onNavigate={onClose} />
+        </div>
       </div>
     </li>
   );
@@ -191,8 +184,25 @@ function MobileGroup({
   );
 }
 
-export default function Header({ lang, t }: Props) {
+export default function Header({ lang, t, mural = [] }: Props) {
   const pathname = usePathname();
+  const [searchOpen, setSearchOpen] = useState(false);
+  // Próximo evento del mural para el destacado del megamenú (la fecha se compara en el navegador)
+  const [today] = useState(() => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Bogota" }).format(new Date()));
+  const nextEvent = mural.filter((p) => p.eventDate && p.eventDate >= today).sort((a, b) => a.eventDate.localeCompare(b.eventDate))[0];
+
+  // Ctrl/⌘ + K o «/» abren «¿Qué necesitas?»
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((e.target as HTMLElement)?.tagName) || (e.target as HTMLElement)?.isContentEditable;
+      if ((e.key.toLowerCase() === "k" && (e.ctrlKey || e.metaKey)) || (e.key === "/" && !typing)) {
+        e.preventDefault();
+        setSearchOpen(true);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
   const currentPage = pageFromPath(pathname);
   const nav = t.nav as NavGroup[];
 
@@ -275,7 +285,7 @@ export default function Header({ lang, t }: Props) {
         transition: "background-color 250ms ease, box-shadow 250ms ease",
       }}
     >
-      <div className="wrap flex h-[76px] items-center gap-4 xl:max-w-[1360px] xl:px-8 xl:max-[1439px]:gap-3 xl:max-[1439px]:px-5 2xl:gap-6">
+      <div className="wrap flex h-[76px] items-center gap-4 xl:max-w-[1560px] xl:px-8 xl:max-[1439px]:gap-3 xl:max-[1439px]:px-4 2xl:gap-6">
         <Link href={href(lang, "home")} className="flex min-h-11 flex-none items-center gap-3" aria-label={`${t.common.home}: Howard Gardner Bilingual School`}>
           <Image src="/howard_gardner_logo_sin_fondo.png" alt="" width={44} height={42} className="h-11 w-auto" />
           <span className="flex flex-col whitespace-nowrap leading-none">
@@ -296,16 +306,29 @@ export default function Header({ lang, t }: Props) {
                 onOpen={() => openGroup(i)}
                 onClose={closeSoon}
                 onToggle={() => setOpenIndex(openIndex === i ? null : i)}
+                mega={t.mega}
+                event={nextEvent}
               />
             ))}
           </ul>
         </nav>
 
         <div className="ml-auto flex flex-none items-center gap-2.5 xl:ml-0 xl:max-[1439px]:gap-2">
+          <button
+            type="button"
+            onClick={() => setSearchOpen(true)}
+            aria-label={t.search.button}
+            aria-haspopup="dialog"
+            title={`${t.search.button} (Ctrl K)`}
+            className="inline-flex h-11 items-center gap-2 rounded-full border border-white/25 px-3 text-sm font-semibold text-white/90 transition-colors hover:border-gold hover:text-white min-[1600px]:px-4"
+          >
+            <Search size={17} aria-hidden />
+            <span className="hidden min-[1600px]:inline">{t.search.button}</span>
+          </button>
           <Link
             href={href(lang, "pqrsf")}
             aria-current={currentPage === "pqrsf" ? "page" : undefined}
-            className={`hidden h-11 items-center gap-1.5 rounded-full border px-3.5 text-xs font-bold uppercase tracking-wider transition-colors md:inline-flex ${
+            className={`hidden h-11 items-center gap-1.5 rounded-full border px-3.5 text-xs font-bold uppercase tracking-wider transition-colors md:inline-flex xl:max-[1439px]:px-3 ${
               currentPage === "pqrsf" ? "border-gold bg-gold text-ink" : "border-gold/60 text-gold hover:bg-gold hover:text-ink"
             }`}
           >
@@ -314,7 +337,7 @@ export default function Header({ lang, t }: Props) {
           <div className="hidden md:block">
             <LangSwitch lang={lang} t={t} variant="bar" />
           </div>
-          <Link href={href(lang, "admissions", "preinscripcion")} className="btn btn-primary hidden !min-h-11 !px-5 !text-sm sm:inline-flex">
+          <Link href={href(lang, "admissions", "preinscripcion")} className="btn btn-primary hidden !min-h-11 !px-5 !text-sm sm:inline-flex xl:max-[1439px]:!px-4">
             {t.common.enroll}
           </Link>
           <button
@@ -333,6 +356,10 @@ export default function Header({ lang, t }: Props) {
       {/* Menú de celular y tableta: acordeón */}
       <div id="menu-movil" hidden={!mobileOpen} className="xl:hidden" style={{ height: "calc(100dvh - 76px)", background: "var(--ink)" }}>
         <div className="wrap flex h-full flex-col gap-6 overflow-y-auto pb-8 pt-4">
+          <button type="button" onClick={() => { setMobileOpen(false); setSearchOpen(true); }}
+            className="flex min-h-14 w-full items-center gap-3 rounded-2xl border border-white/15 bg-white/[0.07] px-4 text-left text-[1rem] text-white/75">
+            <Search size={20} className="text-gold" aria-hidden /> {t.search.button}
+          </button>
           <LangSwitch lang={lang} t={t} variant="menu" />
 
           <nav aria-label={lang === "es" ? "Menú" : "Menu"}>
@@ -363,6 +390,8 @@ export default function Header({ lang, t }: Props) {
           </div>
         </div>
       </div>
+      {/* Se monta al abrir: cada vez empieza vacío */}
+      {searchOpen && <Buscador lang={lang} t={t} mural={mural} open onClose={() => setSearchOpen(false)} />}
     </header>
   );
 }

@@ -4,6 +4,7 @@ import { Fraunces, Manrope, JetBrains_Mono } from "next/font/google";
 import ConsentAnalytics from "@/components/ConsentAnalytics";
 import CookieBanner from "@/components/CookieBanner";
 import Header from "@/components/Header";
+import { listPublished } from "@/lib/server/mural";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import { SITE_URL, SITE_NAME, LEGAL_NAME, NIT, PHONE_E164, ADDRESS, SOCIAL } from "@/lib/site";
@@ -54,6 +55,10 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
   const { lang } = await params;
   if (!isLang(lang)) notFound();
   const t = getDictionary(lang);
+  // Publicaciones del mural para el buscador y el próximo evento del megamenú (solo título, fecha y lugar)
+  const mural = (await listPublished()).slice(0, 30).map((p) => ({
+    id: p.id, title: (lang === "en" && p.titleEn) || p.titleEs, eventDate: p.eventDate, eventTime: p.eventTime, place: p.place,
+  }));
 
   /* Datos estructurados — el colegio como organización educativa y negocio local. */
   const jsonLd = {
@@ -107,7 +112,7 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
           {t.common.skip}
         </a>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-        <Header lang={lang} t={{ nav: t.nav, common: t.common, wa: t.wa }} />
+        <Header lang={lang} t={{ nav: t.nav, common: t.common, wa: t.wa, search: t.search, mega: t.mega, faq: t.faq }} mural={mural} />
         <main id="contenido">{children}</main>
         <Footer lang={lang} t={t} />
         <WhatsAppFloat t={t} />

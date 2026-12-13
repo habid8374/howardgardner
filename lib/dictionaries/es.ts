@@ -511,6 +511,67 @@ export const es = {
     heroAlt: "Ilustración de un tablero de corcho con fotos de familias del colegio, chinches de colores, una nota y un calendario",
   },
 
+  // Megamenú: una "vitrina" por sección del menú (las claves son la página del grupo)
+  mega: {
+    about: {
+      title: ["Un colegio que cree en ", "cada estudiante."], lead: "16 años formando niños y jóvenes en Sabanalarga, en español e inglés.",
+      stats: [["16", "años"], ["A+", "ICFES 2026"], ["#1", "Sabanalarga"]],
+      items: { historia: "Nuestra historia y lo que nos mueve", rector: "El mensaje de nuestro rector a las familias" },
+      feature: { img: "/menu/visita.webp", tag: "Visítanos", title: "Conoce el colegio en persona", text: "Agenda un recorrido por las instalaciones", page: "contact", hash: "visitanos" },
+    },
+    learning: {
+      title: ["De Párvulos a 11°, ", "en dos idiomas."], lead: "Un mismo camino con el mismo equipo, desde el primer año hasta la universidad.",
+      path: ["1 año", "6", "11", "17"],
+      items: { niveles: "Los cuatro niveles, de un vistazo", preescolar: "Párvulos, Prejardín, Jardín y Transición · 1 a 5 años", primaria: "1° a 5° · bases sólidas en dos idiomas", secundaria: "6° a 9° · ciencia, inglés y proyectos", media: "10° y 11° · Saber 11° y universidad", bilinguismo: "Oxford Quality desde preescolar", pedagogia: "Cada niño aprende a su manera" },
+      feature: { img: "/menu/oxford.webp", tag: "Oxford Quality", title: "Inglés con recursos de Oxford University Press", text: "Conoce el programa bilingüe", page: "learning", hash: "bilinguismo" },
+    },
+    admissions: {
+      title: ["Inscripciones 2027 ", "abiertas."], lead: "Separa el cupo de tu hijo, de Párvulos a grado 11°, en el único colegio A+ de Sabanalarga.",
+      stats: [["1–17", "años"], ["A+", "ICFES 2026"], ["2027", "abiertas"]],
+      items: { proceso: "Los pasos para ingresar, explicados", preinscripcion: "Formulario en línea en 4 pasos", preguntas: "Grados, costos, horarios y más" },
+      feature: { img: "/menu/proceso.webp", tag: "Admisiones", title: "Así es el proceso de admisión 2027", text: "Preinscribir a mi hijo", page: "admissions", hash: "preinscripcion" },
+    },
+    achievements: {
+      title: ["Resultados que ", "hablan por ellos."], lead: "El ICFES nos ubica como el único colegio A+ de Sabanalarga.",
+      stats: [["A+", "categoría"], ["#1", "Sabanalarga"], ["71°", "de 540"]],
+      items: { resultados: "Índice ICFES 2026 y Saber 11°", noticias: "Lo que celebramos con nuestra comunidad" },
+      feature: { img: "/menu/aplus.webp", tag: "ICFES 2026", title: "Somos el único colegio A+ de Sabanalarga", text: "Ver los resultados", page: "achievements", hash: "resultados" },
+    },
+    contact: {
+      title: ["Hablemos. ", "Te atendemos."], lead: "Escríbenos, llámanos o visítanos en Sabanalarga.",
+      stats: [["L–V", "7 a. m. – 5 p. m."], ["WhatsApp", "respuesta rápida"]],
+      items: { visitanos: "Dirección, mapa y horarios de cada sede", radicar: "Peticiones, quejas, reclamos y felicitaciones", consultar: "Revisa el estado con tu número de radicado" },
+      feature: { img: "/menu/puertas.webp", tag: "Puertas abiertas", title: "Ven a conocernos", text: "Cómo llegar", page: "contact", hash: "visitanos" },
+    },
+    nextEvent: "Próximo evento",
+    fromMural: "Del mural de familias",
+    featured: "Destacado",
+  },
+
+  // Buscador «¿Qué necesitas?»
+  search: {
+    button: "¿Qué necesitas?",
+    placeholder: "Escribe lo que buscas: cupo, horario, edad, ICFES…",
+    label: "Buscar en el sitio",
+    close: "Cerrar",
+    actions: "Acciones",
+    answers: "Respuestas rápidas",
+    pages: "Páginas",
+    mural: "Mural de familias",
+    empty: "No encontramos eso. Escríbenos por WhatsApp y te ayudamos.",
+    hintMove: "moverse", hintOpen: "abrir", hintClose: "cerrar",
+    suggestions: ["Preinscribir", "Horario", "Ubicación", "ICFES", "Edad de ingreso", "WhatsApp"],
+    quick: [
+      { id: "preinscribir", title: "Preinscribir a mi hijo para 2027", sub: "Formulario en línea de 4 pasos", kw: "cupo inscripcion inscribir matricula matricular preinscripcion 2027 formulario ingreso" },
+      { id: "whatsapp", title: "Preguntar por un cupo por WhatsApp", sub: "Te responde admisiones", kw: "whatsapp chat escribir cupo pregunta costo precio pension mensualidad" },
+      { id: "llamar", title: "Llamar al colegio", sub: "301 202 8756", kw: "llamar telefono numero celular contacto" },
+      { id: "mapa", title: "Cómo llegar al colegio", sub: "Calle 12 #34 B-2, Sabanalarga", kw: "ubicacion direccion mapa llegar donde queda sede" },
+      { id: "visita", title: "Agendar una visita", sub: "Recorrido por las instalaciones", kw: "visita recorrido conocer instalaciones agendar cita" },
+      { id: "pqrsf", title: "Radicar una PQRSF", sub: "Petición, queja, reclamo, sugerencia o felicitación", kw: "pqrsf queja reclamo peticion sugerencia felicitacion radicar" },
+      { id: "radicado", title: "Consultar el estado de mi PQRSF", sub: "Con tu número de radicado", kw: "consultar estado radicado seguimiento pqrsf" },
+    ],
+  },
+
   pageHeaders: {
     about: { eyebrow: "Nosotros", title: "Un colegio que cree en el talento de cada estudiante.", lead: "Conoce nuestra historia, lo que nos mueve y el mensaje de nuestro rector." },
     learning: { eyebrow: "Aprendizaje", title: "De Párvulos a grado 11°, en dos idiomas.", lead: "Nuestros niveles de formación, el programa bilingüe con Oxford Quality y la pedagogía de las inteligencias múltiples." },
