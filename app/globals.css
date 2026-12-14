@@ -215,3 +215,8 @@ dialog.admin-drawer[open] { animation: drawer-in 280ms var(--ease-drawer); }
 @keyframes mm-in { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
 @keyframes mm-back { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .mm-tile, .mm-detail, .mm-home { animation: enter-fade 200ms ease both; } }
+
+/* Sello A+ de Resultados: el anillo gira despacio */
+.sello-giro { animation: sello-giro 48s linear infinite; transform-origin: 50% 50%; }
+@keyframes sello-giro { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .sello-giro { animation: none; } }
