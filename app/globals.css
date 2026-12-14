@@ -220,3 +220,40 @@ dialog.admin-drawer[open] { animation: drawer-in 280ms var(--ease-drawer); }
 .sello-giro { animation: sello-giro 48s linear infinite; transform-origin: 50% 50%; }
 @keyframes sello-giro { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .sello-giro { animation: none; } }
+
+/* ---------- Niveles: camino dorado que se enciende ---------- */
+.cn-tarjeta {
+  box-shadow: 0 24px 50px -32px rgba(12, 22, 49, 0.55);
+  transition: box-shadow 0.6s ease, translate 0.6s ease;
+}
+.cn-card.cn-on .cn-tarjeta {
+  translate: 0 -6px;
+  box-shadow: 0 0 0 2px var(--gold), 0 30px 60px -28px rgba(227, 178, 60, 0.7);
+}
+.cn-num { transition: scale 0.5s cubic-bezier(.34,1.56,.64,1), box-shadow 0.5s ease; }
+.cn-card.cn-on .cn-num { scale: 1.12; box-shadow: 0 0 0 6px rgba(227, 178, 60, 0.35), 0 0 24px rgba(227, 178, 60, 0.8); }
+
+.cn-linea {
+  background: linear-gradient(90deg, var(--gold) 0%, #fff1c2 50%, var(--gold) 100%);
+  background-size: 200% 100%;
+  box-shadow: 0 0 12px rgba(227, 178, 60, 0.7);
+  animation: cn-brillo 2.4s linear infinite;
+}
+.cn-chispa { box-shadow: 0 0 0 4px rgba(227, 178, 60, 0.5), 0 0 22px 6px rgba(227, 178, 60, 0.9); }
+.cn-punto {
+  background: #d8d2c2;
+  transition: background-color 0.4s ease, scale 0.4s cubic-bezier(.34,1.56,.64,1);
+}
+.cn-marca.cn-on .cn-punto { background: var(--gold); scale: 1.2; animation: cn-pulso 1.8s ease-out infinite; }
+.cn-edad { color: var(--muted); opacity: 0.6; transition: color 0.4s ease, opacity 0.4s ease; }
+.cn-marca.cn-on .cn-edad { color: var(--navy); opacity: 1; font-weight: 700; }
+
+@keyframes cn-brillo { to { background-position: -200% 0; } }
+@keyframes cn-pulso {
+  0% { box-shadow: 0 0 0 0 rgba(227, 178, 60, 0.6); }
+  100% { box-shadow: 0 0 0 16px rgba(227, 178, 60, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cn-linea, .cn-marca.cn-on .cn-punto { animation: none; }
+  .cn-chispa { display: none; }
+}
