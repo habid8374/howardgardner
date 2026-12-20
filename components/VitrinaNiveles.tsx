@@ -29,18 +29,20 @@ function Ficha({ item, i, l }: { item: L["items"][number]; i: number; l: L }) {
       <p className="font-[family-name:var(--font-mono-hud)] text-[0.7rem] uppercase tracking-[0.18em] text-gold">
         {l.stepOf} 0{i + 1} · {item.ages}
       </p>
-      <h3 className="mt-2 font-[family-name:var(--font-display)] text-[1.55rem] leading-[1.05] text-white lg:text-[1.9rem]">
+      <h3 className="mt-1.5 font-[family-name:var(--font-display)] text-[1.25rem] leading-[1.08] text-white lg:mt-2 lg:text-[1.9rem]">
         {item.name}
-        <span className="block italic text-gold-soft">{item.other}</span>
+        <span className="block text-[0.95rem] italic text-gold-soft lg:text-[1.9rem]">{item.other}</span>
       </h3>
-      <p className="mt-2 text-sm font-semibold text-white/85">{item.grades}</p>
+      <p className="mt-1.5 text-xs font-semibold text-white/85 lg:mt-2 lg:text-sm">{item.grades}</p>
       <p className="vn-desc mt-2 text-[0.92rem] leading-relaxed text-white/70">{item.desc}</p>
-      <p className="mt-3 font-[family-name:var(--font-display)] text-[1rem] italic text-gold">{item.say}</p>
-      {item.duration && (
-        <p className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-white/70">
-          <Clock size={14} aria-hidden /> {item.duration}
-        </p>
-      )}
+      <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 lg:mt-3 lg:block">
+        <p className="font-[family-name:var(--font-display)] text-[0.88rem] italic text-gold lg:text-[1rem]">{item.say}</p>
+        {item.duration && (
+          <p className="flex items-center gap-1.5 text-[0.7rem] font-semibold text-white/70 lg:mt-3 lg:text-xs">
+            <Clock size={13} aria-hidden /> {item.duration}
+          </p>
+        )}
+      </div>
     </>
   );
 }
