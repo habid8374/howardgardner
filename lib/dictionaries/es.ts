@@ -220,12 +220,15 @@ export const es = {
   levels: {
     eyebrow: "Propuesta educativa",
     title: "Cuatro niveles, un mismo camino bilingüe.",
+    hint: "Baja para encender cada nivel",
+    goTo: "Ir a",
+    stepOf: "Nivel",
     lead: "Un proceso continuo desde el primer año de vida hasta el grado 11°, con el mismo equipo y la misma filosofía.",
     items: [
-      { id: "preescolar", name: "Educación Preescolar", grades: "Párvulos, Prejardín, Jardín y Transición (grado 0)", ages: "1 a 5 años", duration: "Duración: 1 a 3 años", desc: "Primeros pasos en un ambiente bilingüe, cálido y seguro, donde el juego, la música y la exploración despiertan la curiosidad de cada niño." },
-      { id: "primaria", name: "Básica Primaria", grades: "1° a 5° (Primero a Quinto)", ages: "6 a 10 años", duration: "Duración: 5 años", desc: "Bases sólidas en lectura, escritura, matemáticas e inglés, con pensamiento crítico y valores desde temprano." },
-      { id: "secundaria", name: "Básica Secundaria", grades: "6° a 9° (Sexto a Noveno)", ages: "11 a 14 años", duration: "Duración: 4 años", desc: "Profundización en todas las áreas con enfoque bilingüe y experimental, preparando el paso a la media." },
-      { id: "media", name: "Media Académica", grades: "10° y 11° (Décimo y Undécimo)", ages: "15 a 17 años", duration: "Duración: 2 años", desc: "Preparación para las Pruebas Saber 11° y orientación para la universidad y la vida profesional." },
+      { id: "preescolar", other: "Preschool", say: "“Let’s play and learn!” · ¡A jugar y aprender!", name: "Educación Preescolar", grades: "Párvulos, Prejardín, Jardín y Transición (grado 0)", ages: "1 a 5 años", duration: "Duración: 1 a 3 años", desc: "Primeros pasos en un ambiente bilingüe, cálido y seguro, donde el juego, la música y la exploración despiertan la curiosidad de cada niño." },
+      { id: "primaria", other: "Elementary School", say: "“I can read in English!” · ¡Ya leo en inglés!", name: "Básica Primaria", grades: "1° a 5° (Primero a Quinto)", ages: "6 a 10 años", duration: "Duración: 5 años", desc: "Bases sólidas en lectura, escritura, matemáticas e inglés, con pensamiento crítico y valores desde temprano." },
+      { id: "secundaria", other: "Middle School", say: "“Let’s find out why.” · Descubramos por qué.", name: "Básica Secundaria", grades: "6° a 9° (Sexto a Noveno)", ages: "11 a 14 años", duration: "Duración: 4 años", desc: "Profundización en todas las áreas con enfoque bilingüe y experimental, preparando el paso a la media." },
+      { id: "media", other: "High School", say: "“Ready for university.” · Listos para la universidad.", name: "Media Académica", grades: "10° y 11° (Décimo y Undécimo)", ages: "15 a 17 años", duration: "Duración: 2 años", desc: "Preparación para las Pruebas Saber 11° y orientación para la universidad y la vida profesional." },
     ],
   },
 

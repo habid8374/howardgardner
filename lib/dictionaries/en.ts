@@ -221,12 +221,15 @@ export const en: Dict = {
   levels: {
     eyebrow: "Our program",
     title: "Four stages, one bilingual path.",
+    hint: "Scroll to light up each level",
+    goTo: "Go to",
+    stepOf: "Level",
     lead: "A continuous journey from age one to 11th grade, with the same team and the same philosophy.",
     items: [
-      { id: "preescolar", name: "Preschool", grades: "Nursery, Pre-K 3, Pre-K 4 and Kindergarten (grade 0)", ages: "Ages 1 to 5", duration: "Length: 1 to 3 years", desc: "First steps in a warm, safe bilingual setting where play, music and exploration spark every child's curiosity." },
-      { id: "primaria", name: "Elementary School", grades: "1st to 5th grade", ages: "Ages 6 to 10", duration: "Length: 5 years", desc: "Strong foundations in reading, writing, math and English, with critical thinking and values from an early age." },
-      { id: "secundaria", name: "Middle School", grades: "6th to 9th grade", ages: "Ages 11 to 14", duration: "Length: 4 years", desc: "Deeper learning across every subject with a bilingual, hands-on approach that prepares students for high school." },
-      { id: "media", name: "High School", grades: "10th and 11th grade", ages: "Ages 15 to 17", duration: "Length: 2 years", desc: "Preparation for the Saber 11° national exam and guidance for university and working life." },
+      { id: "preescolar", other: "Preescolar", say: "“Let’s play and learn!” · ¡A jugar y aprender!", name: "Preschool", grades: "Nursery, Pre-K 3, Pre-K 4 and Kindergarten (grade 0)", ages: "Ages 1 to 5", duration: "Length: 1 to 3 years", desc: "First steps in a warm, safe bilingual setting where play, music and exploration spark every child's curiosity." },
+      { id: "primaria", other: "Básica Primaria", say: "“I can read in English!” · ¡Ya leo en inglés!", name: "Elementary School", grades: "1st to 5th grade", ages: "Ages 6 to 10", duration: "Length: 5 years", desc: "Strong foundations in reading, writing, math and English, with critical thinking and values from an early age." },
+      { id: "secundaria", other: "Básica Secundaria", say: "“Let’s find out why.” · Descubramos por qué.", name: "Middle School", grades: "6th to 9th grade", ages: "Ages 11 to 14", duration: "Length: 4 years", desc: "Deeper learning across every subject with a bilingual, hands-on approach that prepares students for high school." },
+      { id: "media", other: "Media Académica", say: "“Ready for university.” · Listos para la universidad.", name: "High School", grades: "10th and 11th grade", ages: "Ages 15 to 17", duration: "Length: 2 years", desc: "Preparation for the Saber 11° national exam and guidance for university and working life." },
     ],
   },
 
