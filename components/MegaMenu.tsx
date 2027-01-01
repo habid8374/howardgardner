@@ -4,10 +4,12 @@
 // una presentación (título, frase y cifras o el camino de edades), las opciones con ícono y descripción,
 // y un destacado con ilustración más el próximo evento del mural (se actualiza solo).
 import Link from "next/link";
+import { ArrowRight, CalendarDays } from "lucide-react";
 import {
-  ArrowRight, Brain, Building2, CalendarDays, ClipboardList, FileQuestion, GraduationCap, Languages,
-  Layers, MapPin, MessageSquareText, Microscope, NotebookPen, Pencil, Quote, Search, Sparkles, Trophy, Baby, Newspaper, Telescope, Rocket, Star, Send,
-} from "lucide-react";
+  BabyIcon, BinocularsIcon, BrainIcon, BuildingsIcon, ChatTextIcon, ClipboardTextIcon, GraduationCapIcon, MagnifyingGlassIcon,
+  MapPinIcon, MicroscopeIcon, MoonStarsIcon, NewspaperIcon, NotePencilIcon, PaperPlaneTiltIcon, PencilSimpleLineIcon, QuestionIcon,
+  QuotesIcon, RocketIcon, SparkleIcon, StackSimpleIcon, TranslateIcon, TrophyIcon, type Icon as PhIcon,
+} from "@phosphor-icons/react";
 import { href, type Lang, type PageKey } from "@/lib/i18n";
 import type { Dict, NavGroup } from "@/lib/dictionaries";
 import type { MuralLite } from "./Buscador";
@@ -28,15 +30,17 @@ const ORION_PTS: [number, number][] = [[70, 18], [82, 30], [76, 48], [70, 50], [
 type Mega = { title: string[]; lead: string; stats?: string[][]; path?: string[]; items: Record<string, string>;
   feature: { img: string; tag: string; title: string; text: string; page: string; hash?: string } };
 
-export const ICONS: Record<string, [React.ComponentType<{ size?: number; "aria-hidden"?: boolean }>, string, string]> = {
-  historia: [Building2, "#e4e9f7", "#1a3278"], rector: [Quote, "#f8ecd0", "#8a6410"],
-  niveles: [Layers, "#e4e9f7", "#1a3278"], preescolar: [Baby, "#f8ecd0", "#8a6410"], primaria: [Pencil, "#e4e9f7", "#1a3278"],
-  secundaria: [Microscope, "#dff2ef", "#14857a"], media: [GraduationCap, "#ece5fa", "#7650c9"], bilinguismo: [Languages, "#f9e3da", "#c4552f"],
-  pedagogia: [Brain, "#fff1c2", "#8a6410"], planetario: [Rocket, "#e4e9f7", "#1a3278"], cielo: [Star, "#fff1c2", "#8a6410"], plaza: [Telescope, "#dff2ef", "#14857a"], solicitar: [Send, "#ece5fa", "#7650c9"],
-  proceso: [ClipboardList, "#e4e9f7", "#1a3278"], preinscripcion: [NotebookPen, "#f8ecd0", "#8a6410"], preguntas: [FileQuestion, "#dff2ef", "#14857a"],
-  resultados: [Trophy, "#f8ecd0", "#8a6410"], noticias: [Newspaper, "#ece5fa", "#7650c9"],
-  visitanos: [MapPin, "#f9e3da", "#c4552f"], radicar: [MessageSquareText, "#ece5fa", "#7650c9"], consultar: [Search, "#e4e9f7", "#1a3278"],
+// Íconos Phosphor en duotono, de una sola tinta (el azul del escudo): nada de cuadros de colores
+export const ICONS: Record<string, PhIcon> = {
+  historia: BuildingsIcon, rector: QuotesIcon,
+  niveles: StackSimpleIcon, preescolar: BabyIcon, primaria: PencilSimpleLineIcon,
+  secundaria: MicroscopeIcon, media: GraduationCapIcon, bilinguismo: TranslateIcon,
+  pedagogia: BrainIcon, planetario: RocketIcon, cielo: MoonStarsIcon, plaza: BinocularsIcon, solicitar: PaperPlaneTiltIcon,
+  proceso: ClipboardTextIcon, preinscripcion: NotePencilIcon, preguntas: QuestionIcon,
+  resultados: TrophyIcon, noticias: NewspaperIcon,
+  visitanos: MapPinIcon, radicar: ChatTextIcon, consultar: MagnifyingGlassIcon,
 };
+export const ICONO_BASE = SparkleIcon;
 
 export default function MegaPanel({ group, lang, t, event, onNavigate, open = true }: {
   group: NavGroup; lang: Lang; t: Dict["mega"]; event?: MuralLite; onNavigate: () => void; open?: boolean;
@@ -104,13 +108,13 @@ export default function MegaPanel({ group, lang, t, event, onNavigate, open = tr
       {/* Opciones */}
       <ul className={`grid content-start gap-1 p-5 ${twoCols ? "grid-cols-2" : "grid-cols-1"}`}>
         {group.items.map((it) => {
-          const [Icon, bg, fg] = ICONS[it.hash ?? ""] ?? [Sparkles, "#e4e9f7", "#1a3278"];
+          const Icon = ICONS[it.hash ?? ""] ?? ICONO_BASE;
           return (
             <li key={it.label} onMouseEnter={pl ? () => setHover(it.hash ?? null) : undefined} onFocus={pl ? () => setHover(it.hash ?? null) : undefined}>
               <Link href={href(lang, it.page, it.hash)} onClick={onNavigate}
                 className="group flex items-start gap-3.5 rounded-2xl p-3 transition-[background-color,box-shadow] hover:bg-white hover:shadow-[0_12px_26px_-18px_rgba(12,22,49,0.6)] focus-visible:bg-white">
-                <span className="flex h-11 w-11 flex-none items-center justify-center rounded-xl transition-transform group-hover:scale-105" style={{ background: bg, color: fg }}>
-                  <Icon size={20} aria-hidden />
+                <span className="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-white text-navy ring-1 ring-line transition-[color,box-shadow] group-hover:text-[#8a6410] group-hover:ring-gold/60">
+                  <Icon size={24} weight="duotone" aria-hidden />
                 </span>
                 <span className="min-w-0">
                   <b className="block text-[0.96rem] font-bold leading-tight">{it.label}</b>

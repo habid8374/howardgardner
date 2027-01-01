@@ -2,11 +2,11 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ChevronRight, MessageCircle, MessageSquareText, Phone, Search, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronRight, MessageCircle, MessageSquareText, Phone, Search } from "lucide-react";
 import { href, type Lang } from "@/lib/i18n";
 import type { Dict, NavGroup } from "@/lib/dictionaries";
 import { TEL_HREF, waLink } from "@/lib/site";
-import { ICONS } from "./MegaMenu";
+import { ICONS, ICONO_BASE } from "./MegaMenu";
 import CieloHoy, { type CieloHoyText } from "./planetario/CieloHoy";
 
 type T = Pick<Dict, "common" | "wa" | "search" | "mega">;
@@ -71,13 +71,13 @@ export default function MenuMovil({ lang, t, nav, onNavigate, onSearch, langSwit
 
           <ul className="mt-4 grid gap-2">
             {group.items.map((it) => {
-              const [Icon, bg, fg] = ICONS[it.hash ?? ""] ?? [Sparkles, "#e4e9f7", "#1a3278"];
+              const Icon = ICONS[it.hash ?? ""] ?? ICONO_BASE;
               return (
                 <li key={it.label}>
                   <Link href={href(lang, it.page, it.hash)} onClick={onNavigate}
                     className="flex min-h-[68px] items-center gap-3.5 rounded-2xl bg-white/[0.06] p-3 ring-1 ring-white/10 active:bg-white/[0.12]">
-                    <span className="flex h-11 w-11 flex-none items-center justify-center rounded-xl" style={{ background: bg, color: fg }}>
-                      <Icon size={20} aria-hidden />
+                    <span className="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-white/[0.08] text-gold-soft ring-1 ring-white/15">
+                      <Icon size={24} weight="duotone" aria-hidden />
                     </span>
                     <span className="min-w-0 flex-1">
                       <b className="block text-[1rem] font-semibold leading-tight text-white">{it.label}</b>
