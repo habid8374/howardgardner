@@ -1,6 +1,7 @@
 /* Resultados: el sello A+ como protagonista, una línea con los puestos y el podio del
    Saber 11° que se arma con el scroll. Fuentes: piezas oficiales del colegio (noviembre 2026),
    Índice de Clasificación del ICFES 2026 y Ranking Milton Ochoa. */
+import Image from "next/image";
 import type { Dict } from "@/lib/dictionaries";
 import CifraSube from "./CifraSube";
 import Podio from "./Podio";
@@ -58,7 +59,10 @@ export default function Results({ t }: { t: Dict }) {
         </div>
 
         {/* Podio del Saber 11° */}
-        <div className="doodle-bg relative mt-14 overflow-hidden rounded-[28px] bg-[linear-gradient(160deg,var(--navy-2),var(--ink))] px-5 pb-0 pt-8 text-white shadow-[0_30px_60px_-30px_rgba(12,22,49,0.7)] sm:px-10 sm:pt-10">
+        <div className="relative isolate mt-14 overflow-hidden rounded-[28px] bg-ink px-5 pb-0 pt-8 text-white shadow-[0_30px_60px_-30px_rgba(12,22,49,0.7)] sm:px-10 sm:pt-10">
+          {/* El patio del colegio, oscurecido en azul para que el podio mande */}
+          <Image src="/patio-podio.webp" alt="" fill sizes="(min-width: 1280px) 1200px, 100vw" className="-z-10 object-cover object-[50%_60%]" />
+          <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(12,22,49,0.78)_0%,rgba(18,36,90,0.6)_45%,rgba(12,22,49,0.92)_100%)] lg:bg-[linear-gradient(90deg,rgba(12,22,49,0.92)_0%,rgba(18,36,90,0.62)_55%,rgba(12,22,49,0.8)_100%)]" />
           <div className="relative grid gap-3 lg:grid-cols-[1fr_1.4fr] lg:items-end lg:gap-12">
             <div className="lg:pb-10">
               <h3 className="font-display text-[1.7rem] leading-tight sm:text-[2.1rem]">{r.areasTitle}</h3>
