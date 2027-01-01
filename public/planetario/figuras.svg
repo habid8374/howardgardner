@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="560" viewBox="0 0 560 560" fill="none" stroke="#12245a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Saturno -->
+  <g transform="translate(86 92) rotate(-18)">
+    <circle r="26"/>
+    <ellipse rx="50" ry="13"/>
+    <path d="M-14 -10 q8 -6 18 -4"/>
+  </g>
+  <!-- Cohete -->
+  <g transform="translate(300 78) rotate(32)">
+    <path d="M0 -40 C14 -26 16 0 12 22 H-12 C-16 0 -14 -26 0 -40 Z"/>
+    <circle cy="-10" r="6"/>
+    <path d="M-12 8 L-24 26 L-12 22 M12 8 L24 26 L12 22"/>
+    <path d="M-6 28 L0 44 L6 28"/>
+  </g>
+  <!-- Estrellas -->
+  <g transform="translate(470 60)"><path d="M0 -14 L4 -4 L14 0 L4 4 L0 14 L-4 4 L-14 0 L-4 -4 Z"/></g>
+  <g transform="translate(200 190)"><path d="M0 -9 L2.6 -2.6 L9 0 L2.6 2.6 L0 9 L-2.6 2.6 L-9 0 L-2.6 -2.6 Z"/></g>
+  <g transform="translate(40 300)"><path d="M0 -10 L3 -3 L10 0 L3 3 L0 10 L-3 3 L-10 0 L-3 -3 Z"/></g>
+  <g transform="translate(520 330)"><path d="M0 -12 L3.5 -3.5 L12 0 L3.5 3.5 L0 12 L-3.5 3.5 L-12 0 L-3.5 -3.5 Z"/></g>
+  <g transform="translate(330 520)"><path d="M0 -9 L2.6 -2.6 L9 0 L2.6 2.6 L0 9 L-2.6 2.6 L-9 0 L-2.6 -2.6 Z"/></g>
+  <circle cx="150" cy="30" r="2.5"/><circle cx="390" cy="170" r="2.5"/><circle cx="250" cy="300" r="2.5"/>
+  <circle cx="110" cy="420" r="2.5"/><circle cx="460" cy="470" r="2.5"/><circle cx="540" cy="200" r="2.5"/>
+  <!-- Telescopio -->
+  <g transform="translate(430 230)">
+    <path d="M-38 -14 L26 -40 L32 -26 L-32 0 Z"/>
+    <path d="M26 -40 L30 -44 L38 -24 L32 -26"/>
+    <circle cx="-2" cy="-10" r="4"/>
+    <path d="M-2 -6 L-22 34 M-2 -6 L4 36 M-2 -6 L18 30"/>
+  </g>
+  <!-- Luna creciente -->
+  <g transform="translate(150 250)"><path d="M14 -26 A28 28 0 1 0 14 26 A22 22 0 1 1 14 -26 Z"/></g>
+  <!-- Constelación -->
+  <g transform="translate(250 390)" stroke-width="1.6">
+    <path d="M-40 -20 L-10 -34 L18 -14 L44 -26 M18 -14 L10 18 L-24 26"/>
+    <circle cx="-40" cy="-20" r="3.5" fill="#12245a"/><circle cx="-10" cy="-34" r="3.5" fill="#12245a"/>
+    <circle cx="18" cy="-14" r="3.5" fill="#12245a"/><circle cx="44" cy="-26" r="3.5" fill="#12245a"/>
+    <circle cx="10" cy="18" r="3.5" fill="#12245a"/><circle cx="-24" cy="26" r="3.5" fill="#12245a"/>
+  </g>
+  <!-- Cúpula del planetario -->
+  <g transform="translate(90 500)">
+    <path d="M-46 0 A46 42 0 0 1 46 0 Z"/>
+    <path d="M-54 0 H54 M-8 0 V-18 H8 V0 M0 -42 V-30 M-30 -30 q30 -14 60 0"/>
+  </g>
+  <!-- Cometa -->
+  <g transform="translate(400 390) rotate(-30)">
+    <circle r="9"/>
+    <path d="M-9 -4 L-60 -14 M-9 0 L-66 0 M-9 4 L-60 14"/>
+  </g>
+  <!-- Planeta pequeño -->
+  <g transform="translate(500 530)"><circle r="16"/><path d="M-14 -6 q14 6 28 0 M-15 4 q15 6 30 0"/></g>
+  <!-- Órbita -->
+  <g transform="translate(300 250)" stroke-dasharray="4 8" stroke-width="1.6">
+    <ellipse rx="46" ry="20" transform="rotate(-20)"/>
+  </g>
+  <circle cx="340" cy="236" r="5"/>
+</svg>

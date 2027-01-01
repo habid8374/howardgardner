@@ -87,7 +87,7 @@ export default function PlanetarioPlaza({ lang, t, campuses }: Props) {
 
   return (
     <>
-      <section id="plaza" className="section bg-paper text-ink">
+      <section id="plaza" className="section figuras-planetario bg-paper text-ink">
         <div className="wrap">
           <div className="grid gap-10 lg:grid-cols-[1fr_1.25fr] lg:items-center">
             <div>
@@ -128,7 +128,7 @@ export default function PlanetarioPlaza({ lang, t, campuses }: Props) {
         </div>
       </section>
 
-      <section id="solicitar" className="section relative overflow-hidden border-t border-line bg-paper-2 text-ink">
+      <section id="solicitar" className="section figuras-planetario overflow-hidden border-t border-line bg-paper-2 text-ink">
         <div className="wrap relative grid gap-10 lg:grid-cols-[1fr_1.3fr]">
           <div>
             <p className="eyebrow text-navy">{f.eyebrow}</p>

@@ -295,3 +295,13 @@ dialog.admin-drawer[open] { animation: drawer-in 280ms var(--ease-drawer); }
   .vj-card .vj-desc { -webkit-line-clamp: unset; display: block; }
 }
 @media (max-height: 600px) and (max-width: 1023px) { .vj-card .vj-desc { display: none; } }
+
+/* Fondo de figuras del planetario para los bloques claros (líneas azules muy tenues) */
+.figuras-planetario { position: relative; isolation: isolate; }
+.figuras-planetario::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: url("/planetario/figuras.svg");
+  background-size: 520px auto; background-repeat: repeat; background-position: center top;
+  opacity: 0.085;
+}
+@media (max-width: 767px) { .figuras-planetario::before { background-size: 380px auto; opacity: 0.08; } }
