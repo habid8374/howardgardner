@@ -327,3 +327,31 @@ dialog.admin-drawer[open] { animation: drawer-in 280ms var(--ease-drawer); }
 /* Puntos tocables sobre la Luna y la galaxia en 3D */
 .marca-3d { transition: opacity .25s ease; will-change: transform; }
 .marca-3d[data-visible="0"] { opacity: 0; pointer-events: none; }
+
+/* ---------- Podio del Saber 11°: suben los pedestales y caen las medallas ---------- */
+.podio-armado .podio-pedestal { transform: scaleY(0.04); transform-origin: 50% 100%; }
+.podio-armado .podio-pedestal > * { opacity: 0; }
+.podio-armado .podio-medalla { transform: translateY(-110px); opacity: 0; }
+.podio-on .podio-pedestal { transform: none; transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d); }
+.podio-on .podio-pedestal > * { opacity: 1; transition: opacity 0.4s ease calc(var(--d) + 0.6s); }
+.podio-on .podio-medalla { transform: none; opacity: 1; transition: transform 0.75s cubic-bezier(0.34, 1.5, 0.64, 1) var(--d), opacity 0.25s ease var(--d); }
+/* Un solo brillo que cruza cada medalla cuando aterriza */
+.podio-on .podio-disco::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.75) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: podio-brillo 0.9s ease-out calc(var(--d) + 0.7s) 1 forwards;
+}
+@keyframes podio-brillo { to { transform: translateX(120%); } }
+@media (prefers-reduced-motion: reduce) {
+  .podio-armado .podio-pedestal, .podio-armado .podio-medalla { transform: none; opacity: 1; }
+  .podio-on .podio-disco::after { animation: none; }
+}
+
+/* ---------- Bilingüismo: frases que se voltean ---------- */
+.frase { perspective: 900px; }
+.frase-giro { transform-style: preserve-3d; transition: transform 0.6s cubic-bezier(0.3, 0.7, 0.2, 1); }
+.frase-girada .frase-giro { transform: rotateY(180deg); }
+.frase-lado { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.frase-atras { transform: rotateY(180deg); }
+@media (prefers-reduced-motion: reduce) { .frase-giro { transition: none; } }

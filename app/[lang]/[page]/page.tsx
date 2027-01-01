@@ -67,7 +67,7 @@ export default async function SubPage({ params }: PageProps<"/[lang]/[page]">) {
           <PageHeader {...t.pageHeaders.learning} />
           <Levels t={t} />
           <InteligenciasScroll lang={lang} t={{ pedagogy: t.pedagogy }} />
-          <Bilingual t={t} claro />
+          <Bilingual lang={lang} t={t} claro />
         </>
       );
     case "achievements":

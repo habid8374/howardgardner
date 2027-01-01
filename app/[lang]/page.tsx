@@ -35,7 +35,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <Results t={t} />
       <InteligenciasScroll lang={lang} t={{ pedagogy: t.pedagogy }} />
       <Levels t={t} />
-      <Bilingual t={t} />
+      <Bilingual lang={lang} t={t} />
       <PlanetarioInicio lang={lang} t={t.planetarium.teaser} />
       <Gallery lang={lang} t={{ gallery: t.gallery, viewer: t.viewer }} limit={4} />
       {/* Adelanto del mural de familias, sobre el mismo fondo claro de Noticias */}
