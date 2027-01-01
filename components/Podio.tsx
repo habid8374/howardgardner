@@ -4,10 +4,10 @@
 // Todo el contenido está en el HTML desde el inicio. La animación solo se arma si el podio
 // aún no está a la vista, y con «reducir movimiento» se muestra quieto.
 import { useEffect, useRef } from "react";
-import { BookOpen, Calculator, FlaskConical, Landmark } from "@/components/iconos";
 
 type Area = { area: string; place: string; first: boolean };
-const ICONOS: Record<string, typeof Calculator> = { 0: Calculator, 1: Landmark, 2: BookOpen, 3: FlaskConical };
+// Iniciales del área, como el grabado de una medalla ("Ciencias Sociales" → "CS")
+const iniciales = (n: string) => n.split(/\s+/).filter((w) => !/^(de|del|y|and|of)$/i.test(w)).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
 
 export default function Podio({ areas, primero, segundo, caption }: { areas: Area[]; primero: string; segundo: string; caption: string }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -26,7 +26,7 @@ export default function Podio({ areas, primero, segundo, caption }: { areas: Are
     return () => io.disconnect();
   }, []);
 
-  const conIcono = areas.map((a, i) => ({ ...a, Icono: ICONOS[i] }));
+  const conIcono = areas.map((a) => ({ ...a, sigla: iniciales(a.area) }));
   const oro = conIcono.filter((a) => a.first);
   const plata = conIcono.filter((a) => !a.first);
 
@@ -34,7 +34,8 @@ export default function Podio({ areas, primero, segundo, caption }: { areas: Are
     <li key={a.area} className="podio-medalla flex min-w-0 flex-1 flex-col items-center text-center" style={{ "--d": `${0.55 + k * 0.16}s` } as React.CSSProperties}>
       <span className={`podio-disco relative grid h-14 w-14 place-items-center overflow-hidden rounded-full text-ink shadow-[0_12px_22px_-10px_rgba(0,0,0,0.6)] sm:h-[72px] sm:w-[72px] ${
         tono === "oro" ? "bg-[linear-gradient(145deg,#f7e6b4,#e3b23c_55%,#b9861a)]" : "bg-[linear-gradient(145deg,#f4f5f8,#c9ceda_55%,#9aa1b3)]"}`}>
-        <a.Icono size={24} aria-hidden />
+        <span aria-hidden className="absolute inset-[4px] rounded-full ring-1 ring-ink/25 sm:inset-[5px]" />
+        <span className="h-display relative text-[1.3rem] leading-none tracking-tight text-ink/85 sm:text-[1.65rem]">{a.sigla}</span>
       </span>
       <span className="mt-2.5 max-w-full text-[0.7rem] font-semibold leading-tight text-white [overflow-wrap:anywhere] sm:text-[0.95rem]">{a.area}</span>
     </li>

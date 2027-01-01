@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Check } from "@/components/iconos";
+import { CheckIcon } from "@phosphor-icons/react/dist/ssr";
 import type { Dict } from "@/lib/dictionaries";
 import { FrasesBilingues, TituloDosIdiomas } from "./FrasesBilingues";
 
@@ -19,9 +19,7 @@ export default function Bilingual({ t, lang, claro = false }: { t: Dict; lang: "
             <ul className="mt-8 grid gap-x-8 gap-y-3 sm:grid-cols-2">
               {b.points.map((p) => (
                 <li key={p} className={`flex items-start gap-3 text-[0.95rem] leading-snug ${claro ? "text-ink/85" : "text-white/85"}`}>
-                  <span className="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-gold text-ink">
-                    <Check size={12} strokeWidth={3} aria-hidden />
-                  </span>
+                  <CheckIcon size={18} weight="bold" className={`mt-[1px] flex-none ${claro ? "text-navy" : "text-gold"}`} aria-hidden />
                   {p}
                 </li>
               ))}
