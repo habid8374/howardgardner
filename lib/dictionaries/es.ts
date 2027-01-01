@@ -551,6 +551,13 @@ export const es = {
       stats: [["8", "astros con voz"], ["2", "idiomas"], ["2026", "en la plaza"]],
       items: { planetario: "De la plaza a Saturno, con el scroll", cielo: "Estrellas y planetas reales, desde tu celular", plaza: "El evento de diciembre y nuestros equipos", solicitar: "Para juntas, alcaldías y colegios" },
       feature: { img: "/menu/planetario.webp", tag: "Diciembre 2026", title: "Llevamos los telescopios a la plaza", text: "Solicita el planetario", page: "planetarium", hash: "solicitar" },
+      live: {
+        title: "Esta noche sobre Sabanalarga", moon: "Iluminada", sunset: "Atardece a las", tonight: "Se ven:", none: "Noche para ver estrellas",
+        phases: ["Luna nueva", "Luna creciente", "Cuarto creciente", "Gibosa creciente", "Luna llena", "Gibosa menguante", "Cuarto menguante", "Luna menguante"],
+        planets: { venus: "Venus", jupiter: "Júpiter", saturno: "Saturno", marte: "Marte" },
+        dirs: ["N", "NE", "E", "SE", "S", "SO", "O", "NO"],
+      },
+      tags: { planetario: "Viaje", cielo: "En vivo", plaza: "Diciembre 2026", solicitar: "Para tu comunidad" },
     },
     achievements: {
       title: ["Resultados que ", "hablan por ellos."], lead: "El ICFES nos ubica como el único colegio A+ de Sabanalarga.",

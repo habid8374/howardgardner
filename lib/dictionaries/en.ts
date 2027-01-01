@@ -552,6 +552,13 @@ export const en: Dict = {
       stats: [["8", "narrated objects"], ["2", "languages"], ["2026", "in the square"]],
       items: { planetario: "From the square to Saturn, as you scroll", cielo: "Real stars and planets, from your phone", plaza: "The December event and our equipment", solicitar: "For neighborhood boards, town halls and schools" },
       feature: { img: "/menu/planetario.webp", tag: "December 2026", title: "We took the telescopes to the square", text: "Request the planetarium", page: "planetarium", hash: "solicitar" },
+      live: {
+        title: "Tonight over Sabanalarga", moon: "Lit", sunset: "Sunset at", tonight: "Visible:", none: "A night for stars",
+        phases: ["New moon", "Waxing crescent", "First quarter", "Waxing gibbous", "Full moon", "Waning gibbous", "Last quarter", "Waning crescent"],
+        planets: { venus: "Venus", jupiter: "Jupiter", saturno: "Saturn", marte: "Mars" },
+        dirs: ["N", "NE", "E", "SE", "S", "SW", "W", "NW"],
+      },
+      tags: { planetario: "Journey", cielo: "Live", plaza: "December 2026", solicitar: "For your community" },
     },
     achievements: {
       title: ["Results that ", "speak for them."], lead: "ICFES ranks us as the only A+ school in Sabanalarga.",

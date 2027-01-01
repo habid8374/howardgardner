@@ -305,3 +305,19 @@ dialog.admin-drawer[open] { animation: drawer-in 280ms var(--ease-drawer); }
   opacity: 0.085;
 }
 @media (max-width: 767px) { .figuras-planetario::before { background-size: 380px auto; opacity: 0.08; } }
+
+/* Megamenú del planetario: estrellas que titilan y Orión que se dibuja al abrir */
+.mm-titila { animation: mm-titila 3.6s ease-in-out infinite; opacity: 0.55; }
+@keyframes mm-titila { 0%, 100% { opacity: 0.2; } 50% { opacity: 0.9; } }
+.mm-orion { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0.55; }
+.mm-orion-st { opacity: 0; }
+.mm-cielo[data-open] .mm-orion { animation: mm-dibuja 1.6s 0.2s var(--ease-out) forwards; }
+.mm-cielo[data-open] .mm-orion-st { animation: mm-aparece 0.5s ease-out forwards; }
+@keyframes mm-dibuja { to { stroke-dashoffset: 0; } }
+@keyframes mm-aparece { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .mm-titila { animation: none; }
+  .mm-orion { stroke-dashoffset: 0; }
+  .mm-orion-st { opacity: 1; }
+  .mm-cielo[data-open] .mm-orion, .mm-cielo[data-open] .mm-orion-st { animation: none; }
+}

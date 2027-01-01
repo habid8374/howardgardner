@@ -120,7 +120,7 @@ function DesktopGroup({
         inert={!open}
       >
         <div className="mx-auto w-[min(1320px,calc(100vw-48px))]">
-          <MegaPanel group={group} lang={lang} t={mega} event={event} onNavigate={onClose} />
+          <MegaPanel group={group} lang={lang} t={mega} event={event} onNavigate={onClose} open={open} />
         </div>
       </div>
     </li>

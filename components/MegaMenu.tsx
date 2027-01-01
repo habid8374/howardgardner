@@ -11,6 +11,19 @@ import {
 import { href, type Lang, type PageKey } from "@/lib/i18n";
 import type { Dict, NavGroup } from "@/lib/dictionaries";
 import type { MuralLite } from "./Buscador";
+import { useState } from "react";
+import CieloHoy, { type CieloHoyText } from "./planetario/CieloHoy";
+
+// Planetario: la tarjeta destacada cambia según la opción que se señale
+const PL_IMG: Record<string, string> = {
+  planetario: "/menu/pl-saturno.webp", cielo: "/menu/pl-luna.webp", plaza: "/menu/planetario.webp", solicitar: "/menu/pl-plaza.webp",
+};
+// Estrellas del fondo (posiciones fijas) y la constelación de Orión que se dibuja al abrir
+const ESTRELLAS_MENU = Array.from({ length: 34 }, (_, i) => ({
+  x: (i * 37.7 + 11) % 100, y: (i * 61.3 + 7) % 100, r: i % 5 === 0 ? 1.6 : i % 3 === 0 ? 1.1 : 0.7, d: (i * 0.37) % 4,
+}));
+const ORION = "M70 18 L82 30 L76 48 L88 66 M76 48 L70 50 L64 52 M64 52 L58 70 M64 52 L62 30 L70 18";
+const ORION_PTS: [number, number][] = [[70, 18], [82, 30], [76, 48], [70, 50], [64, 52], [88, 66], [58, 70], [62, 30]];
 
 type Mega = { title: string[]; lead: string; stats?: string[][]; path?: string[]; items: Record<string, string>;
   feature: { img: string; tag: string; title: string; text: string; page: string; hash?: string } };
@@ -25,12 +38,17 @@ export const ICONS: Record<string, [React.ComponentType<{ size?: number; "aria-h
   visitanos: [MapPin, "#f9e3da", "#c4552f"], radicar: [MessageSquareText, "#ece5fa", "#7650c9"], consultar: [Search, "#e4e9f7", "#1a3278"],
 };
 
-export default function MegaPanel({ group, lang, t, event, onNavigate }: {
-  group: NavGroup; lang: Lang; t: Dict["mega"]; event?: MuralLite; onNavigate: () => void;
+export default function MegaPanel({ group, lang, t, event, onNavigate, open = true }: {
+  group: NavGroup; lang: Lang; t: Dict["mega"]; event?: MuralLite; onNavigate: () => void; open?: boolean;
 }) {
-  const m = (t as unknown as Record<string, Mega>)[group.page];
+  const [hover, setHover] = useState<string | null>(null);
+  const [visto, setVisto] = useState(false);
+  if (open && !visto) setVisto(true);
+  const m = (t as unknown as Record<string, Mega & { live?: CieloHoyText; tags?: Record<string, string> }>)[group.page];
   if (!m) return null;
+  const pl = group.page === "planetarium";
   const f = m.feature;
+  const actual = pl && hover ? group.items.find((it) => it.hash === hover) : undefined;
   const loc = lang === "es" ? "es-CO" : "en-US";
   const ev = event?.eventDate ? new Date(`${event.eventDate}T12:00:00`) : null;
   const twoCols = group.items.length > 3;
@@ -39,7 +57,16 @@ export default function MegaPanel({ group, lang, t, event, onNavigate }: {
     <div className="grid overflow-hidden rounded-[28px] bg-paper text-ink shadow-[0_40px_80px_-30px_rgba(6,11,26,0.75)] ring-1 ring-black/5"
       style={{ gridTemplateColumns: twoCols ? "1fr 1.55fr 1fr" : "1.1fr 1.2fr 1fr" }}>
       {/* Presentación */}
-      <div className="doodle-bg relative overflow-hidden bg-[linear-gradient(160deg,var(--navy-2),var(--ink))] p-8 text-white">
+      <div className={`${pl ? "mm-cielo" : "doodle-bg"} relative overflow-hidden bg-[linear-gradient(160deg,var(--navy-2),var(--ink))] p-8 text-white`} data-open={open ? "" : undefined}>
+        {pl && (
+          <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden>
+            {ESTRELLAS_MENU.map((e, i) => <circle key={i} className="mm-titila" cx={e.x} cy={e.y} r={e.r * 0.35} fill="#fff" style={{ animationDelay: `${e.d}s` }} />)}
+            <g transform="translate(49 -7) scale(0.56)">
+            <path className="mm-orion" d={ORION} pathLength={1} fill="none" stroke="#e3b23c" strokeWidth="0.55" strokeLinecap="round" strokeLinejoin="round" />
+            {ORION_PTS.map(([x, y], i) => <circle key={`o${i}`} className="mm-orion-st" cx={x} cy={y} r={i === 0 || i === 6 ? 0.9 : 0.65} fill="#f3dfa6" style={{ animationDelay: `${0.25 + i * 0.12}s` }} />)}
+            </g>
+          </svg>
+        )}
         <p className="relative text-[0.7rem] font-extrabold uppercase tracking-[0.18em] text-gold">{group.label}</p>
         <p className="relative mt-3 font-[family-name:var(--font-display)] text-[2.05rem] leading-[1.04] tracking-[-0.02em]">
           {m.title[0]}<em className="italic text-gold">{m.title[1]}</em>
@@ -60,7 +87,9 @@ export default function MegaPanel({ group, lang, t, event, onNavigate }: {
             </div>
           </div>
         )}
-        {m.stats && (
+        {pl && m.live ? (
+          <CieloHoy t={m.live} lang={lang} active={visto} />
+        ) : m.stats && (
           <dl className={`relative mt-6 grid gap-2 ${m.stats.length === 2 ? "grid-cols-2" : "grid-cols-3"}`}>
             {m.stats.map(([n, l]) => (
               <div key={l} className="rounded-2xl bg-white/[0.07] px-3 py-2.5 ring-1 ring-white/10">
@@ -77,7 +106,7 @@ export default function MegaPanel({ group, lang, t, event, onNavigate }: {
         {group.items.map((it) => {
           const [Icon, bg, fg] = ICONS[it.hash ?? ""] ?? [Sparkles, "#e4e9f7", "#1a3278"];
           return (
-            <li key={it.label}>
+            <li key={it.label} onMouseEnter={pl ? () => setHover(it.hash ?? null) : undefined} onFocus={pl ? () => setHover(it.hash ?? null) : undefined}>
               <Link href={href(lang, it.page, it.hash)} onClick={onNavigate}
                 className="group flex items-start gap-3.5 rounded-2xl p-3 transition-[background-color,box-shadow] hover:bg-white hover:shadow-[0_12px_26px_-18px_rgba(12,22,49,0.6)] focus-visible:bg-white">
                 <span className="flex h-11 w-11 flex-none items-center justify-center rounded-xl transition-transform group-hover:scale-105" style={{ background: bg, color: fg }}>
@@ -96,15 +125,19 @@ export default function MegaPanel({ group, lang, t, event, onNavigate }: {
       {/* Destacado y próximo evento */}
       <div className="flex flex-col gap-3 border-l border-line p-5">
         <p className="text-[0.66rem] font-extrabold uppercase tracking-[0.18em] text-navy">{t.featured}</p>
-        <Link href={href(lang, f.page as PageKey, f.hash)} onClick={onNavigate} className="group overflow-hidden rounded-[18px] bg-white shadow-[0_14px_30px_-20px_rgba(12,22,49,0.6)]">
+        <Link href={actual ? href(lang, actual.page, actual.hash) : href(lang, f.page as PageKey, f.hash)} onClick={onNavigate} className="group overflow-hidden rounded-[18px] bg-white shadow-[0_14px_30px_-20px_rgba(12,22,49,0.6)]">
           <span className="relative block aspect-[16/9] overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={f.img} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-            <span className="absolute left-3 top-3 rounded-full bg-gold px-2.5 py-1 text-[0.62rem] font-extrabold uppercase tracking-[0.1em] text-ink">{f.tag}</span>
+            <img src={f.img} alt="" loading="lazy" className="h-full w-full object-cover transition-[transform,opacity] duration-500 group-hover:scale-105" style={actual ? { opacity: 0 } : undefined} />
+            {pl && visto && Object.entries(PL_IMG).map(([k, src]) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={k} src={src} alt="" className="absolute inset-0 h-full w-full object-cover transition-[transform,opacity] duration-500 group-hover:scale-105" style={{ opacity: actual?.hash === k ? 1 : 0 }} />
+            ))}
+            <span className="absolute left-3 top-3 rounded-full bg-gold px-2.5 py-1 text-[0.62rem] font-extrabold uppercase tracking-[0.1em] text-ink">{actual && m.tags?.[actual.hash ?? ""] || f.tag}</span>
           </span>
           <span className="block p-4">
-            <b className="block font-[family-name:var(--font-display)] text-[1.08rem] font-medium leading-snug">{f.title}</b>
-            <span className="mt-1.5 inline-flex items-center gap-1 text-[0.8rem] font-bold text-navy-2">{f.text} <ArrowRight size={14} aria-hidden className="transition-transform group-hover:translate-x-0.5" /></span>
+            <b className="block font-[family-name:var(--font-display)] text-[1.08rem] font-medium leading-snug">{actual ? actual.label : f.title}</b>
+            <span className="mt-1.5 inline-flex items-center gap-1 text-[0.8rem] font-bold text-navy-2">{actual ? m.items[actual.hash ?? ""] : f.text} <ArrowRight size={14} aria-hidden className="transition-transform group-hover:translate-x-0.5" /></span>
           </span>
         </Link>
         {event && ev && (

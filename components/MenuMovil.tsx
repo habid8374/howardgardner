@@ -7,6 +7,7 @@ import { href, type Lang } from "@/lib/i18n";
 import type { Dict, NavGroup } from "@/lib/dictionaries";
 import { TEL_HREF, waLink } from "@/lib/site";
 import { ICONS } from "./MegaMenu";
+import CieloHoy, { type CieloHoyText } from "./planetario/CieloHoy";
 
 type T = Pick<Dict, "common" | "wa" | "search" | "mega">;
 type MegaEntry = { title: string[]; lead: string; items: Record<string, string>; feature: { img: string } };
@@ -64,6 +65,9 @@ export default function MenuMovil({ lang, t, nav, onNavigate, onSearch, langSwit
             </div>
           </div>
           {m && <p className="mt-3 text-[0.95rem] leading-relaxed text-white/70">{m.lead}</p>}
+          {group.page === "planetarium" && (m as MegaEntry & { live?: CieloHoyText }).live && (
+            <CieloHoy t={(m as MegaEntry & { live: CieloHoyText }).live} lang={lang} active variant="movil" />
+          )}
 
           <ul className="mt-4 grid gap-2">
             {group.items.map((it) => {
