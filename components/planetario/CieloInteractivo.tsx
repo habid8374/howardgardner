@@ -514,10 +514,15 @@ export default function CieloInteractivo({ lang, c }: { lang: Lang; c: C }) {
       const m = Math.hypot(a.x, a.y, a.z);
       if (m < 4 || m > 16) return; // sacudón: se ignora
       const g: V3 = [a.x / m, a.y / m, a.z / m];
+      // Cada celular puede medir la gravedad con el signo al revés. Con el celular derecho
+      // (como se sostiene para mirar) la medida en el eje largo es positiva si el signo es
+      // el estándar: así se detecta solo, sin suponer la marca del equipo.
+      if (Math.abs(g[1]) > 0.45) ejeLargo = ejeLargo * 0.97 + Math.sign(g[1]) * 0.03 * 10;
       grav = grav ? [grav[0] * 0.85 + g[0] * 0.15, grav[1] * 0.85 + g[1] * 0.15, grav[2] * 0.85 + g[2] * 0.15] : g;
     };
     window.addEventListener("devicemotion", onMotion);
     let volteadas = 0;
+    let ejeLargo = 0;
     const ios = typeof (DeviceMotionEvent as unknown as { requestPermission?: unknown }).requestPermission === "function";
 
     const aplicar = (d: V3, fuente: string) => {
@@ -527,7 +532,8 @@ export default function CieloInteractivo({ lang, c }: { lang: Lang; c: C }) {
       if (grav) {
         // Altura real de la cámara de atrás según la gravedad (iOS mide la gravedad al revés)
         const gz = grav[2] / (Math.hypot(...grav) || 1);
-        const altG = Math.asin(clamp(ios ? gz : -gz, -1, 1));
+        const signo = ejeLargo !== 0 ? Math.sign(ejeLargo) : ios ? -1 : 1;
+        const altG = Math.asin(clamp(-signo * gz, -1, 1));
         // Algunos celulares entregan a ratos la dirección contraria: se endereza
         if (Math.abs(altG) > 0.1 && Math.sign(d[2]) !== Math.sign(altG)) { d = [-d[0], -d[1], -d[2]]; volteadas++; }
         const h = Math.hypot(d[0], d[1]);
@@ -549,7 +555,7 @@ export default function CieloInteractivo({ lang, c }: { lang: Lang; c: C }) {
       // Mirando casi al cénit el rumbo no está definido: se conserva el anterior
       const az = Math.hypot(v[0], v[1]) < 0.06 && prev ? prev.yaw : wrap(Math.atan2(v[0], v[1]) / RAD);
       gyroRef.current = { yaw: az, pitch: clamp(alt, -88, 89) };
-      if (debug) setSensorInfo(`${fuente} · rumbo ${az.toFixed(0)}° · altura ${alt.toFixed(0)}° · descartadas ${raro} · enderezadas ${volteadas} · gravedad ${grav ? "sí" : "no"}`);
+      if (debug) setSensorInfo(`${fuente} · rumbo ${az.toFixed(0)}° · altura ${alt.toFixed(0)}° · descartadas ${raro} · enderezadas ${volteadas} · gravedad ${grav ? (ejeLargo >= 0 ? "normal" : "invertida") : "no"}`);
     };
 
     // Eventos del navegador (iPhone y respaldo)
