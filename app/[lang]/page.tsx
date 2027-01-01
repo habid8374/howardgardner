@@ -7,6 +7,7 @@ import Gallery from "@/components/Gallery";
 import MuralInicio from "@/components/mural/MuralInicio";
 import { listPublished, samplePosts } from "@/lib/server/mural";
 import AdmissionsBand from "@/components/AdmissionsBand";
+import PlanetarioInicio from "@/components/planetario/PlanetarioInicio";
 import Visit from "@/components/Visit";
 import { isLang, type Lang } from "@/lib/i18n";
 import { getDictionary } from "@/lib/dictionaries";
@@ -35,6 +36,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <InteligenciasScroll lang={lang} t={{ pedagogy: t.pedagogy }} />
       <Levels t={t} />
       <Bilingual t={t} />
+      <PlanetarioInicio lang={lang} t={t.planetarium.teaser} />
       <Gallery lang={lang} t={{ gallery: t.gallery, viewer: t.viewer }} limit={4} />
       {/* Adelanto del mural de familias, sobre el mismo fondo claro de Noticias */}
       <MuralInicio posts={mural} lang={lang} t={t.mural} muralHref={href(lang, "mural")} shareBase={`${SITE_URL}${href(lang, "mural")}`} todayServer={todayBogota()} />

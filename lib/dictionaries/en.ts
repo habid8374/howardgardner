@@ -2,6 +2,7 @@
    TODO(CLIENTE): have an English teacher at the school review this text. */
 import { ADDRESS_LINE, PHONE_DISPLAY } from "@/lib/site";
 import type { Dict } from "./es";
+import { planetarioEn } from "./planetario-en";
 
 const HOURS = "Monday to Friday, 7:00 a.m. – 5:00 p.m.";
 
@@ -17,6 +18,7 @@ export const en: Dict = {
       achievements: { title: "Achievements and ICFES results", description: "The only A+ school in Sabanalarga and first in town on the 2026 ICFES school index. Results and school news." },
       admissions: { title: "Admissions 2027", description: "Enrollment for 2027 is open, from Nursery to 11th grade. Learn about the process and send your pre-registration." },
       contact: { title: "Contact and location", description: `Visit us at ${ADDRESS_LINE}, Colombia. Phone and WhatsApp +57 ${PHONE_DISPLAY}.` },
+      planetarium: { title: "Howard Gardner Planetarium", description: "Our planetarium: see Sabanalarga’s sky tonight, travel through the solar system and request the planetarium for your community." },
       mural: { title: "Family board", description: "Announcements, circulars, events and important dates from Howard Gardner school for families." },
       pqrsf: { title: "Requests, complaints and suggestions (PQRSF)", description: "Submit a request, complaint, claim, suggestion or compliment and check its status with your reference number." },
       cookies: { title: "Cookie policy", description: "Which cookies the school website uses, what they are for and how to change your choice." },
@@ -67,6 +69,7 @@ export const en: Dict = {
         { label: "High School", page: "learning", hash: "media" },
         { label: "Bilingual program and Oxford Quality", page: "learning", hash: "bilinguismo" },
         { label: "Multiple intelligences", page: "learning", hash: "pedagogia" },
+        { label: "Planetarium", page: "planetarium", hash: "planetario" },
       ],
     },
     {
@@ -526,7 +529,7 @@ export const en: Dict = {
     learning: {
       title: ["From Nursery to 11th grade, ", "in two languages."], lead: "One path with the same team, from age one all the way to university.",
       path: ["Age 1", "6", "11", "17"],
-      items: { niveles: "All four stages at a glance", preescolar: "Nursery, Pre-K and Kindergarten · ages 1 to 5", primaria: "1st to 5th grade · strong foundations in two languages", secundaria: "6th to 9th grade · science, English and projects", media: "10th and 11th grade · Saber 11° and university", bilinguismo: "Oxford Quality from preschool", pedagogia: "Every child learns in their own way" },
+      items: { niveles: "All four stages at a glance", preescolar: "Nursery, Pre-K and Kindergarten · ages 1 to 5", primaria: "1st to 5th grade · strong foundations in two languages", secundaria: "6th to 9th grade · science, English and projects", media: "10th and 11th grade · Saber 11° and university", bilinguismo: "Oxford Quality from preschool", pedagogia: "Every child learns in their own way", planetario: "Tonight’s sky and the solar system" },
       feature: { img: "/menu/oxford.webp", tag: "Oxford Quality", title: "English with Oxford University Press resources", text: "See the bilingual program", page: "learning", hash: "bilinguismo" },
     },
     admissions: {
@@ -589,6 +592,7 @@ export const en: Dict = {
     achievements: { eyebrow: "Achievements", title: "Results that speak for our students.", lead: "Our ICFES results and the good news we share with our community." },
     admissions: { eyebrow: "Admissions 2027", title: "Enrollment is open.", lead: "Learn about the process, send your pre-registration and get answers to your questions." },
     contact: { eyebrow: "Contact", title: "Let's talk.", lead: "Message us, call us or visit us in Sabanalarga. We are happy to help." },
+    planetarium: { eyebrow: "Planetarium", title: "The sky is a classroom too.", lead: "Our planetarium, at school and in the town square." },
     mural: { eyebrow: "Family board", title: "What\u2019s happening at Howard, in one place.", lead: "Announcements, circulars, events and reminders from the school. Share them with your family on WhatsApp or add them to your calendar." },
     pqrsf: { eyebrow: "Requests & complaints", title: "Your feedback helps us improve.", lead: "Submit a request, complaint, claim, suggestion or compliment. You get a reference number to check its status." },
   },
@@ -744,4 +748,6 @@ export const en: Dict = {
     title: "We couldn't find this page.",
     body: "The address may have changed. Please go back to the home page.",
   },
+
+  planetarium: planetarioEn,
 };

@@ -15,6 +15,9 @@ import Pqrsf from "@/components/Pqrsf";
 import CookiePolicy from "@/components/CookiePolicy";
 import MuralTablero from "@/components/mural/MuralTablero";
 import MuralHero from "@/components/mural/MuralHero";
+import ViajeEspacial from "@/components/planetario/ViajeEspacial";
+import CieloInteractivo from "@/components/planetario/CieloInteractivo";
+import PlanetarioPlaza from "@/components/planetario/PlanetarioPlaza";
 import { listPublished, samplePosts } from "@/lib/server/mural";
 import { dbReady } from "@/lib/server/db";
 import { SITE_URL } from "@/lib/site";
@@ -45,7 +48,7 @@ export default async function SubPage({ params }: PageProps<"/[lang]/[page]">) {
   const t = getDictionary(lang);
   const viewer = t.viewer;
   // Sedes desde la base de datos (se editan en el panel; la página se regenera al guardar)
-  const campuses = ["admissions", "contact", "pqrsf", "mural"].includes(key) ? await publicCampuses() : [];
+  const campuses = ["admissions", "contact", "pqrsf", "mural", "planetarium"].includes(key) ? await publicCampuses() : [];
   const options = campuses.map((c) => ({ id: c.id, name: campusName(c, lang), soon: c.status === "soon" }));
 
   switch (key) {
@@ -107,6 +110,15 @@ export default async function SubPage({ params }: PageProps<"/[lang]/[page]">) {
         </>
       );
     }
+    case "planetarium":
+      return (
+        <>
+          <ViajeEspacial v={t.planetarium.viaje} />
+          <CieloInteractivo lang={lang} c={t.planetarium.cielo} />
+          <PlanetarioPlaza lang={lang} campuses={options}
+            t={{ plaza: t.planetarium.plaza, consent: t.pqrsf.consent, demo: t.demo, campuses: campusFormText(t) }} />
+        </>
+      );
     case "cookies":
       return <CookiePolicy lang={lang} t={t} />;
     case "privacy":

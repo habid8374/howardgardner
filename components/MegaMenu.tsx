@@ -6,7 +6,7 @@
 import Link from "next/link";
 import {
   ArrowRight, Brain, Building2, CalendarDays, ClipboardList, FileQuestion, GraduationCap, Languages,
-  Layers, MapPin, MessageSquareText, Microscope, NotebookPen, Pencil, Quote, Search, Sparkles, Trophy, Baby, Newspaper,
+  Layers, MapPin, MessageSquareText, Microscope, NotebookPen, Pencil, Quote, Search, Sparkles, Trophy, Baby, Newspaper, Telescope,
 } from "lucide-react";
 import { href, type Lang, type PageKey } from "@/lib/i18n";
 import type { Dict, NavGroup } from "@/lib/dictionaries";
@@ -19,7 +19,7 @@ export const ICONS: Record<string, [React.ComponentType<{ size?: number; "aria-h
   historia: [Building2, "#e4e9f7", "#1a3278"], rector: [Quote, "#f8ecd0", "#8a6410"],
   niveles: [Layers, "#e4e9f7", "#1a3278"], preescolar: [Baby, "#f8ecd0", "#8a6410"], primaria: [Pencil, "#e4e9f7", "#1a3278"],
   secundaria: [Microscope, "#dff2ef", "#14857a"], media: [GraduationCap, "#ece5fa", "#7650c9"], bilinguismo: [Languages, "#f9e3da", "#c4552f"],
-  pedagogia: [Brain, "#fff1c2", "#8a6410"],
+  pedagogia: [Brain, "#fff1c2", "#8a6410"], planetario: [Telescope, "#e4e9f7", "#1a3278"],
   proceso: [ClipboardList, "#e4e9f7", "#1a3278"], preinscripcion: [NotebookPen, "#f8ecd0", "#8a6410"], preguntas: [FileQuestion, "#dff2ef", "#14857a"],
   resultados: [Trophy, "#f8ecd0", "#8a6410"], noticias: [Newspaper, "#ece5fa", "#7650c9"],
   visitanos: [MapPin, "#f9e3da", "#c4552f"], radicar: [MessageSquareText, "#ece5fa", "#7650c9"], consultar: [Search, "#e4e9f7", "#1a3278"],

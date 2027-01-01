@@ -1,6 +1,7 @@
 /* Textos del sitio en español (versión principal).
    Para cambiar un texto, edítalo aquí y en en.ts. */
 import { ADDRESS_LINE, PHONE_DISPLAY } from "@/lib/site";
+import { planetarioEs } from "./planetario-es";
 
 const HOURS = "Lunes a viernes, 7:00 a. m. – 5:00 p. m.";
 
@@ -16,6 +17,7 @@ export const es = {
       achievements: { title: "Reconocimientos y resultados ICFES", description: "Único colegio A+ de Sabanalarga y primer puesto municipal en el Índice de Clasificación del ICFES 2026. Resultados y noticias del colegio." },
       admissions: { title: "Admisiones 2027", description: "Inscripciones y matrículas abiertas para 2027, de Párvulos a grado 11°. Conoce el proceso y envía tu preinscripción." },
       contact: { title: "Contacto y ubicación", description: `Visítanos en la ${ADDRESS_LINE}. Teléfono y WhatsApp ${PHONE_DISPLAY}.` },
+      planetarium: { title: "Planetario Howard Gardner", description: "Nuestro planetario: mira el cielo de Sabanalarga esta noche, viaja por el sistema solar y solicita el planetario para tu comunidad." },
       mural: { title: "Mural de familias", description: "Comunicados, circulares, eventos y fechas importantes del colegio Howard Gardner para las familias." },
       pqrsf: { title: "PQRSF: peticiones, quejas, reclamos, sugerencias y felicitaciones", description: "Radica tu petición, queja, reclamo, sugerencia o felicitación y consulta su estado con tu número de radicado." },
       cookies: { title: "Política de cookies", description: "Qué cookies usa el sitio del colegio, para qué sirven y cómo cambiar tu elección." },
@@ -66,6 +68,7 @@ export const es = {
         { label: "Media Académica", page: "learning", hash: "media" },
         { label: "Bilingüismo y Oxford Quality", page: "learning", hash: "bilinguismo" },
         { label: "Inteligencias múltiples", page: "learning", hash: "pedagogia" },
+        { label: "Planetario", page: "planetarium", hash: "planetario" },
       ],
     },
     {
@@ -525,7 +528,7 @@ export const es = {
     learning: {
       title: ["De Párvulos a 11°, ", "en dos idiomas."], lead: "Un mismo camino con el mismo equipo, desde el primer año hasta la universidad.",
       path: ["1 año", "6", "11", "17"],
-      items: { niveles: "Los cuatro niveles, de un vistazo", preescolar: "Párvulos, Prejardín, Jardín y Transición · 1 a 5 años", primaria: "1° a 5° · bases sólidas en dos idiomas", secundaria: "6° a 9° · ciencia, inglés y proyectos", media: "10° y 11° · Saber 11° y universidad", bilinguismo: "Oxford Quality desde preescolar", pedagogia: "Cada niño aprende a su manera" },
+      items: { niveles: "Los cuatro niveles, de un vistazo", preescolar: "Párvulos, Prejardín, Jardín y Transición · 1 a 5 años", primaria: "1° a 5° · bases sólidas en dos idiomas", secundaria: "6° a 9° · ciencia, inglés y proyectos", media: "10° y 11° · Saber 11° y universidad", bilinguismo: "Oxford Quality desde preescolar", pedagogia: "Cada niño aprende a su manera", planetario: "El cielo de esta noche y el sistema solar" },
       feature: { img: "/menu/oxford.webp", tag: "Oxford Quality", title: "Inglés con recursos de Oxford University Press", text: "Conoce el programa bilingüe", page: "learning", hash: "bilinguismo" },
     },
     admissions: {
@@ -588,6 +591,7 @@ export const es = {
     achievements: { eyebrow: "Reconocimientos", title: "Resultados que hablan por nuestros estudiantes.", lead: "Los resultados del ICFES y las buenas noticias que compartimos con nuestra comunidad." },
     admissions: { eyebrow: "Admisiones 2027", title: "Inscripciones y matrículas abiertas.", lead: "Conoce el proceso, envía tu preinscripción y resuelve tus dudas." },
     contact: { eyebrow: "Contacto", title: "Hablemos.", lead: "Escríbenos, llámanos o visítanos en Sabanalarga. Con gusto te atendemos." },
+    planetarium: { eyebrow: "Planetario", title: "El cielo también es un aula.", lead: "Nuestro planetario, en el colegio y en la plaza." },
     mural: { eyebrow: "Mural de familias", title: "Lo que pasa en Howard, en un solo lugar.", lead: "Comunicados, circulares, eventos y recordatorios del colegio. Compártelos con tu familia por WhatsApp o agrégalos a tu calendario." },
     pqrsf: { eyebrow: "PQRSF", title: "Tu opinión nos ayuda a mejorar.", lead: "Radica una petición, queja, reclamo, sugerencia o felicitación. Recibes un número de radicado para consultar su estado." },
   },
@@ -743,6 +747,8 @@ export const es = {
     title: "No encontramos esta página.",
     body: "Puede que la dirección haya cambiado. Te invitamos a volver al inicio.",
   },
+
+  planetarium: planetarioEs,
 };
 
 export type Dict = typeof es;
