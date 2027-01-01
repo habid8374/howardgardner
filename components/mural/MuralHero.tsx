@@ -1,4 +1,4 @@
-import { CalendarDays, Images, Megaphone } from "lucide-react";
+import { CalendarDays, Images, Megaphone } from "@/components/iconos";
 import type { Dict } from "@/lib/dictionaries";
 
 /* Encabezado de la página del mural: «Mural / de familias» en grande y, al lado, el tablero de corcho

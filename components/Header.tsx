@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Globe, Menu, MessageSquareText, Search, X } from "lucide-react";
+import { ChevronDown, Globe, Menu, MessageSquareText, Search, X } from "@/components/iconos";
 import { href, pageFromPath, type Lang } from "@/lib/i18n";
 import type { Dict, NavGroup } from "@/lib/dictionaries";
 import Buscador, { type MuralLite } from "./Buscador";

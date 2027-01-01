@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, CheckCircle2, FileText, MessageCircle, Phone, Send } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, FileText, MessageCircle, Phone, Send } from "@/components/iconos";
 import {
   ALLOWED_FILE_TYPES, ApiError, GUARDIAN_DOC_TYPES, LIMITS, MAX_FILE_MB, RELATIONS, SECTORS, SOURCES, STUDENT_DOC_TYPES,
   admissionsStore, ageAt, type CampusOption, type GuardianDocType, type Relation, type StudentDocType,

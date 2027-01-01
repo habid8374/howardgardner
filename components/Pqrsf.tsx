@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { CheckCircle2, FileDown, Search, Send } from "lucide-react";
+import { CheckCircle2, FileDown, Search, Send } from "@/components/iconos";
 import { downloadPqrsfPdf } from "@/lib/pqrsf-pdf";
 import { href, type Lang } from "@/lib/i18n";
 import type { CampusFormText, Dict } from "@/lib/dictionaries";

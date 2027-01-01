@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "@/components/iconos";
 import { WhatsAppIcon } from "./BrandIcons";
 import { waLink } from "@/lib/site";
 import { href, type Lang } from "@/lib/i18n";

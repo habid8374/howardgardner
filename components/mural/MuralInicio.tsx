@@ -4,7 +4,7 @@
 // fijadas y lo más reciente). Tocar una foto abre el visor tipo historia; el título lleva al mural.
 import { useMemo, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, CalendarDays, Images, Pin } from "lucide-react";
+import { ArrowLeft, ArrowRight, CalendarDays, Images, Pin } from "@/components/iconos";
 import { WhatsAppIcon } from "@/components/BrandIcons";
 import type { Dict } from "@/lib/dictionaries";
 import { todayBogota, type MuralPost } from "@/lib/records";

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Check } from "lucide-react";
+import { Check } from "@/components/iconos";
 import type { Dict } from "@/lib/dictionaries";
 
 /* TODO(CLIENTE): confirmar intensidad horaria de inglés, certificaciones

@@ -5,7 +5,7 @@
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, Star, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Star, X } from "@/components/iconos";
 import { href, type Lang } from "@/lib/i18n";
 import { SABANALARGA } from "@/lib/estrellas";
 import { LunaFase } from "./CieloHoy";

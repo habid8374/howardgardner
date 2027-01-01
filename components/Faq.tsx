@@ -1,4 +1,4 @@
-import { Plus } from "lucide-react";
+import { Plus } from "@/components/iconos";
 import type { Dict } from "@/lib/dictionaries";
 
 /* Solo respuestas con datos confirmados.

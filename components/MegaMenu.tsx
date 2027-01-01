@@ -4,7 +4,7 @@
 // una presentación (título, frase y cifras o el camino de edades), las opciones con ícono y descripción,
 // y un destacado con ilustración más el próximo evento del mural (se actualiza solo).
 import Link from "next/link";
-import { ArrowRight, CalendarDays } from "lucide-react";
+import { ArrowRight, CalendarDays } from "@/components/iconos";
 import {
   BabyIcon, BinocularsIcon, BrainIcon, BuildingsIcon, ChatTextIcon, ClipboardTextIcon, GraduationCapIcon, MagnifyingGlassIcon,
   MapPinIcon, MicroscopeIcon, MoonStarsIcon, NewspaperIcon, NotePencilIcon, PaperPlaneTiltIcon, PencilSimpleLineIcon, QuestionIcon,

@@ -5,7 +5,7 @@
 // del teclado, deslizar con el dedo, compartir por WhatsApp y descargar. Al terminar un grupo
 // sigue el siguiente. En computador muestra al lado las miniaturas de la publicación.
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Download, Pause, Play, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Download, Pause, Play, X } from "@/components/iconos";
 import { WhatsAppIcon } from "@/components/BrandIcons";
 import type { Dict } from "@/lib/dictionaries";
 import type { MuralPost } from "@/lib/records";

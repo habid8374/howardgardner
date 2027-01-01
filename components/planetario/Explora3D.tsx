@@ -1,27 +1,30 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { MinusIcon, PlusIcon, ArrowCounterClockwiseIcon, SpeakerHighIcon, StopIcon, XIcon, SunIcon, MoonIcon, RocketLaunchIcon } from "@phosphor-icons/react";
+import { MinusIcon, PlusIcon, ArrowCounterClockwiseIcon, SpeakerHighIcon, StopIcon, XIcon, SunIcon, MoonIcon, RocketLaunchIcon, PlanetIcon } from "@phosphor-icons/react";
 import type { Punto2D } from "./3d/comun";
 
 type Item = { name: string; tag: string; text: string };
 export type Explora3DText = {
   eyebrow: string; title: string; lead: string;
-  tabs: { luna: string; galaxia: string };
+  tabs: { luna: string; galaxia: string; sistema: string };
   hint: string; listen: string; stop: string; zoomIn: string; zoomOut: string; reset: string; close: string;
-  luzHoy: string; luzCompleta: string; viaje: string; loading: string; noWebgl: string; points: string; credit: string;
+  luzHoy: string; luzCompleta: string; viaje: string; seguir: string; loading: string; noWebgl: string; points: string; credit: string;
   luna: { intro: string; items: Record<string, Item> };
   galaxia: { intro: string; items: Record<string, Item> };
+  sistema: { intro: string; items: Record<string, Item> };
 };
 
-type Modo = "luna" | "galaxia";
-type Motor = { ir: (id: string) => void; zoom: (f: number) => void; inicio: () => void; destruir: () => void; luz?: (hoy: boolean) => void; viaje?: () => void };
+type Modo = "luna" | "galaxia" | "sistema";
+type Motor = { ir: (id: string) => void; zoom: (f: number) => void; inicio: () => void; destruir: () => void; luz?: (hoy: boolean) => void; viaje?: () => number };
 
 const ORDEN: Record<Modo, string[]> = {
   luna: ["apolo", "tycho", "copernico", "mares", "polo", "oculto"],
   galaxia: ["aqui", "centro", "perseo", "escudo", "halo"],
+  sistema: ["sol", "mercurio", "venus", "tierra", "marte", "jupiter", "saturno", "urano", "neptuno"],
 };
-const PREFIJO: Record<Modo, string> = { luna: "luna", galaxia: "gal" };
+const PREFIJO: Record<Modo, string> = { luna: "luna", galaxia: "gal", sistema: "ss" };
+const CUERPOS = { mercurio: "Mercury", venus: "Venus", tierra: "Earth", marte: "Mars", jupiter: "Jupiter", saturno: "Saturn", urano: "Uranus", neptuno: "Neptune" } as const;
 
 export default function Explora3D({ t, lang }: { t: Explora3DText; lang: "es" | "en" }) {
   const seccion = useRef<HTMLElement>(null);
@@ -29,6 +32,7 @@ export default function Explora3D({ t, lang }: { t: Explora3DText; lang: "es" | 
   const marcas = useRef<Record<string, HTMLButtonElement | null>>({});
   const motor = useRef<Motor | null>(null);
   const audio = useRef<HTMLAudioElement | null>(null);
+  const ficha = useRef<HTMLDivElement>(null);
 
   const [cerca, setCerca] = useState(false);
   const [modo, setModo] = useState<Modo>("luna");
@@ -37,6 +41,8 @@ export default function Explora3D({ t, lang }: { t: Explora3DText; lang: "es" | 
   const [falla, setFalla] = useState(false);
   const [hoy, setHoy] = useState(false);
   const [sonando, setSonando] = useState(false);
+  const [llego, setLlego] = useState(false);
+  const espera = useRef<number | undefined>(undefined);
 
   // Se prepara el 3D solo cuando la sección está por aparecer
   useEffect(() => {
@@ -69,10 +75,18 @@ export default function Explora3D({ t, lang }: { t: Explora3DText; lang: "es" | 
           const [{ montarLuna }, astro] = await Promise.all([import("./3d/luna"), import("astronomy-engine")]);
           if (!vivo) return;
           motor.current = montarLuna(cv, { movil, quieto, fase: astro.MoonPhase(new Date()), onPuntos: moverMarcas, onListo: () => vivo && setListo(true) });
-        } else {
+        } else if (modo === "galaxia") {
           const { montarGalaxia } = await import("./3d/galaxia");
           if (!vivo) return;
           motor.current = montarGalaxia(cv, { movil, quieto, onPuntos: moverMarcas, onListo: () => vivo && setListo(true) });
+        } else {
+          const [{ montarSistema }, astro] = await Promise.all([import("./3d/sistema"), import("astronomy-engine")]);
+          if (!vivo) return;
+          // Posición real de hoy de cada planeta alrededor del Sol (longitud en el plano de las órbitas)
+          const hoy = new Date();
+          const angulos: Record<string, number> = {};
+          for (const [id, b] of Object.entries(CUERPOS)) angulos[id] = astro.Ecliptic(astro.HelioVector(astro.Body[b], hoy)).elon;
+          motor.current = montarSistema(cv, { movil, quieto, angulos, onPuntos: moverMarcas, onListo: () => vivo && setListo(true) });
         }
       } catch {
         if (vivo) setFalla(true);
@@ -85,7 +99,7 @@ export default function Explora3D({ t, lang }: { t: Explora3DText; lang: "es" | 
     };
   }, [cerca, modo, moverMarcas]);
 
-  useEffect(() => () => audio.current?.pause(), []);
+  useEffect(() => () => { audio.current?.pause(); clearTimeout(espera.current); }, []);
 
   const parar = () => { audio.current?.pause(); setSonando(false); };
 
@@ -96,6 +110,8 @@ export default function Explora3D({ t, lang }: { t: Explora3DText; lang: "es" | 
     setHoy(false);
     setListo(false);
     setFalla(false);
+    setLlego(false);
+    clearTimeout(espera.current);
     setModo(m);
   };
 
@@ -103,6 +119,8 @@ export default function Explora3D({ t, lang }: { t: Explora3DText; lang: "es" | 
     parar();
     setSel(id);
     motor.current?.ir(id);
+    // En celular la ficha queda debajo de la escena: se acerca a la vista sin perder el 3D
+    setTimeout(() => ficha.current?.scrollIntoView({ block: "end", behavior: "smooth" }), 80);
   };
 
   const escuchar = () => {
@@ -130,17 +148,17 @@ export default function Explora3D({ t, lang }: { t: Explora3DText; lang: "es" | 
           <p className="lead max-w-xl text-white/75">{t.lead}</p>
         </div>
 
-        <div role="tablist" aria-label={t.eyebrow} className="mt-10 inline-flex rounded-full bg-white/[0.06] p-1 ring-1 ring-white/10">
-          {(["luna", "galaxia"] as Modo[]).map((m) => (
+        <div role="tablist" aria-label={t.eyebrow} className="mt-10 flex w-fit max-w-full overflow-x-auto rounded-full bg-white/[0.06] p-1 ring-1 ring-white/10">
+          {(["luna", "galaxia", "sistema"] as Modo[]).map((m) => (
             <button key={m} role="tab" aria-selected={modo === m} aria-controls="explora-escena" onClick={() => cambiar(m)}
-              className={`rounded-full px-5 py-2.5 text-sm font-semibold transition ${modo === m ? "bg-gold text-ink" : "text-white/75 hover:text-white"}`}>
+              className={`shrink-0 whitespace-nowrap rounded-full px-3.5 py-2.5 text-sm font-semibold transition sm:px-5 ${modo === m ? "bg-gold text-ink" : "text-white/75 hover:text-white"}`}>
               {t.tabs[m]}
             </button>
           ))}
         </div>
 
         <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
-          <div id="explora-escena" role="tabpanel" className="relative h-[68svh] min-h-[420px] overflow-hidden rounded-[28px] bg-[radial-gradient(ellipse_at_center,#0f1d46_0%,#060b1c_70%)] ring-1 ring-white/10 lg:h-[min(74svh,700px)]">
+          <div id="explora-escena" role="tabpanel" className={`relative overflow-hidden rounded-[28px] ${item ? "h-[40svh] min-h-[250px]" : "h-[68svh] min-h-[360px]"} [@media(max-height:500px)]:h-[calc(100svh-150px)] [@media(max-height:500px)]:min-h-[220px] bg-[radial-gradient(ellipse_at_center,#0f1d46_0%,#060b1c_70%)] ring-1 ring-white/10 lg:h-[min(74svh,700px)]`}>
             <canvas ref={canvas} key={modo} className="absolute inset-0 h-full w-full touch-none" aria-label={`${t.tabs[modo]}. ${datos.intro}`} role="img" />
 
             {/* Puntos tocables sobre el 3D */}
@@ -148,9 +166,13 @@ export default function Explora3D({ t, lang }: { t: Explora3DText; lang: "es" | 
               {ORDEN[modo].map((id) => (
                 <button key={`${modo}-${id}`} ref={(el) => { marcas.current[id] = el; }} data-visible="0" onClick={() => elegir(id)}
                   aria-label={datos.items[id].name}
-                  className="marca-3d group pointer-events-auto absolute left-0 top-0 -ml-[18px] -mt-[18px] grid h-9 w-9 place-items-center rounded-full">
-                  <span className={`block h-3.5 w-3.5 rounded-full ring-2 transition ${sel === id ? "bg-gold ring-gold-soft" : "bg-white/90 ring-gold/80 group-hover:bg-gold"} ${id === "aqui" ? "bg-gold" : ""}`} />
-                  <span className="pointer-events-none absolute left-9 top-1/2 -translate-y-1/2 whitespace-nowrap rounded-full bg-ink/80 px-2.5 py-1 text-xs font-semibold text-white ring-1 ring-white/15 backdrop-blur max-sm:hidden">
+                  className="marca-3d group pointer-events-auto absolute left-0 top-0 -ml-[22px] -mt-[22px] grid h-11 w-11 place-items-center rounded-full">
+                  {modo === "sistema" ? (
+                    <span className={`block h-7 w-7 rounded-full ring-2 transition ${sel === id ? "ring-gold" : "ring-white/40 group-hover:ring-gold"}`} />
+                  ) : (
+                    <span className={`block h-3.5 w-3.5 rounded-full ring-2 transition ${sel === id ? "bg-gold ring-gold-soft" : "bg-white/90 ring-gold/80 group-hover:bg-gold"} ${id === "aqui" ? "bg-gold" : ""}`} />
+                  )}
+                  <span className="pointer-events-none absolute left-10 top-1/2 -translate-y-1/2 whitespace-nowrap rounded-full bg-ink/80 px-2.5 py-1 text-xs font-semibold text-white ring-1 ring-white/15 backdrop-blur max-sm:hidden [@media(max-height:500px)]:hidden">
                     {datos.items[id].name}
                   </span>
                 </button>
@@ -176,11 +198,23 @@ export default function Explora3D({ t, lang }: { t: Explora3DText; lang: "es" | 
                   {hoy ? t.luzCompleta : t.luzHoy}
                 </button>
               ) : (
-                <button type="button" onClick={() => { setSel("aqui"); parar(); motor.current?.viaje?.(); }}
-                  className="inline-flex items-center gap-2 rounded-full bg-gold px-4 py-2.5 text-sm font-semibold text-ink transition hover:bg-gold-soft">
-                  <RocketLaunchIcon size={18} weight="duotone" />
-                  {t.viaje}
-                </button>
+                modo === "galaxia" && (llego ? (
+                  <button type="button" onClick={() => cambiar("sistema")}
+                    className="inline-flex items-center gap-2 rounded-full bg-gold px-4 py-2.5 text-sm font-semibold text-ink transition hover:bg-gold-soft">
+                    <PlanetIcon size={18} weight="duotone" />
+                    {t.seguir}
+                  </button>
+                ) : (
+                  <button type="button" onClick={() => {
+                    setSel(null); parar(); clearTimeout(espera.current);
+                    const ms = motor.current?.viaje?.() ?? 0;
+                    espera.current = window.setTimeout(() => setLlego(true), ms);
+                  }}
+                    className="inline-flex items-center gap-2 rounded-full bg-gold px-4 py-2.5 text-sm font-semibold text-ink transition hover:bg-gold-soft">
+                    <RocketLaunchIcon size={18} weight="duotone" />
+                    {t.viaje}
+                  </button>
+                ))
               )}
             </div>
 
@@ -188,11 +222,17 @@ export default function Explora3D({ t, lang }: { t: Explora3DText; lang: "es" | 
 
             {/* Ficha del punto elegido (en celular va sobre la escena) */}
             {item && (
-              <div className="absolute inset-x-3 bottom-3 rounded-[22px] bg-ink/90 p-5 ring-1 ring-white/15 backdrop-blur lg:hidden" aria-live="polite">
+              <div className="absolute bottom-3 right-3 top-3 hidden w-[min(46%,380px)] overflow-y-auto rounded-[22px] bg-ink/90 p-5 ring-1 ring-white/15 backdrop-blur [@media(max-height:500px)]:block lg:!hidden">
                 <Ficha item={item} t={t} sonando={sonando} escuchar={escuchar} cerrar={() => { setSel(null); parar(); }} />
               </div>
             )}
           </div>
+
+          {item && (
+            <div ref={ficha} className="scroll-mb-24 rounded-[22px] bg-white/[0.06] p-4 ring-1 ring-white/12 lg:hidden [@media(max-height:500px)]:hidden" aria-live="polite">
+              <Ficha item={item} t={t} sonando={sonando} escuchar={escuchar} cerrar={() => { setSel(null); parar(); }} />
+            </div>
+          )}
 
           <aside className="flex flex-col gap-4">
             <div className="hidden rounded-[24px] bg-white/[0.05] p-6 ring-1 ring-white/10 lg:block" aria-live="polite">
@@ -237,7 +277,7 @@ function Ficha({ item, t, sonando, escuchar, cerrar }: { item: Item; t: Explora3
           <XIcon size={16} weight="bold" />
         </button>
       </div>
-      <p className="mt-3 text-[0.95rem] leading-relaxed text-white/80 max-lg:max-h-[22svh] max-lg:overflow-y-auto">{item.text}</p>
+      <p className="mt-3 text-[0.95rem] leading-relaxed text-white/80 ">{item.text}</p>
       <button type="button" onClick={escuchar}
         className="mt-4 inline-flex items-center gap-2 rounded-full bg-gold px-4 py-2 text-sm font-semibold text-ink transition hover:bg-gold-soft">
         {sonando ? <StopIcon size={16} weight="fill" /> : <SpeakerHighIcon size={16} weight="duotone" />}

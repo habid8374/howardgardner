@@ -6,7 +6,7 @@
 // abre su ficha bilingüe, con la voz del planetario cuando está disponible.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import * as A from "astronomy-engine";
-import { Compass, Crosshair, Maximize2, Minimize2, Minus, Pause, Plus, Smartphone, Volume2, X as Cerrar } from "lucide-react";
+import { Compass, Crosshair, Maximize2, Minimize2, Minus, Pause, Plus, Smartphone, Volume2, X as Cerrar } from "@/components/iconos";
 import type { Lang } from "@/lib/i18n";
 import type { Dict } from "@/lib/dictionaries";
 import { CONSTELACIONES, ESTRELLAS, SABANALARGA } from "@/lib/estrellas";

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ChevronRight, MessageCircle, MessageSquareText, Phone, Search } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronRight, MessageCircle, MessageSquareText, Phone, Search } from "@/components/iconos";
 import { href, type Lang } from "@/lib/i18n";
 import type { Dict, NavGroup } from "@/lib/dictionaries";
 import { TEL_HREF, waLink } from "@/lib/site";

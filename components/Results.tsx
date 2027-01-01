@@ -1,7 +1,7 @@
 /* Resultados — vitrina de logros: sello A+, puesto municipal destacado y medallero por área.
    Fuentes: piezas oficiales del colegio (noviembre 2026), Índice de
    Clasificación del ICFES 2026 y Ranking Milton Ochoa. */
-import { BookOpen, CalendarHeart, Calculator, FlaskConical, Landmark, MapPin, BarChart3, Trophy } from "lucide-react";
+import { BookOpen, CalendarHeart, Calculator, FlaskConical, Landmark, MapPin, BarChart3, Trophy } from "@/components/iconos";
 import type { Dict } from "@/lib/dictionaries";
 import CifraSube from "./CifraSube";
 

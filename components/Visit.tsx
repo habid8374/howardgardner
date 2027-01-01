@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MapPin, Phone, Clock, Navigation, Sparkles, MessageCircle, GraduationCap } from "lucide-react";
+import { MapPin, Phone, Clock, Navigation, Sparkles, MessageCircle, GraduationCap } from "@/components/iconos";
 import { WhatsAppIcon, InstagramIcon, FacebookIcon } from "./BrandIcons";
 import MapEmbed from "./MapEmbed";
 import { SOCIAL, campusMaps, telHref, waLink, waLinkTo } from "@/lib/site";

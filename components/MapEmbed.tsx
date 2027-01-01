@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { MapPin } from "lucide-react";
+import { MapPin } from "@/components/iconos";
 import { consent, parseConsent } from "@/lib/consent";
 
 /* El mapa de Google pone cookies de terceros: solo se carga con permiso. */

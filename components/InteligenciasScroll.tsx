@@ -10,7 +10,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { BookOpen, Sigma, Shapes, PersonStanding, Music, Users, HeartHandshake, Leaf, type LucideIcon } from "lucide-react";
+import { BookOpen, Sigma, Shapes, PersonStanding, Music, Users, HeartHandshake, Leaf, type LucideIcon } from "@/components/iconos";
 import type { Lang } from "@/lib/i18n";
 import type { Dict } from "@/lib/dictionaries";
 

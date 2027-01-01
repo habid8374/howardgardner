@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { LockKeyhole } from "lucide-react";
+import { LockKeyhole } from "@/components/iconos";
 import CookiePrefsButton from "./CookiePrefsButton";
 import { LEGAL_NAME, NIT, ADDRESS_LINE, PHONE_DISPLAY, TEL_HREF, SOCIAL } from "@/lib/site";
 import { href, type Lang, type PageKey } from "@/lib/i18n";

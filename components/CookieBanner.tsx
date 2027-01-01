@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { Cookie } from "lucide-react";
+import { Cookie } from "@/components/iconos";
 import { consent, parseConsent } from "@/lib/consent";
 import { href, type Lang } from "@/lib/i18n";
 import type { Dict } from "@/lib/dictionaries";

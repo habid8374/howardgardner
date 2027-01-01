@@ -4,7 +4,7 @@
 // una comunidad pida el planetario. La solicitud llega a la bandeja «Planetario» del panel del colegio.
 import { useState } from "react";
 import Link from "next/link";
-import { CheckCircle2, Orbit, Send, Telescope, Users } from "lucide-react";
+import { CheckCircle2, Orbit, Send, Telescope, Users } from "@/components/iconos";
 import { href, type Lang } from "@/lib/i18n";
 import type { CampusFormText, Dict } from "@/lib/dictionaries";
 import { ApiError, type CampusOption, LIMITS, planetarioApi } from "@/lib/records";

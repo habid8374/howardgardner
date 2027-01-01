@@ -7,7 +7,7 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "reac
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { CalendarPlus, Check, Clock, FileText, Images, Link2, MapPin, Pin } from "lucide-react";
+import { CalendarPlus, Check, Clock, FileText, Images, Link2, MapPin, Pin } from "@/components/iconos";
 import { KIND_STYLE } from "./estilos";
 import Burbujas from "./Burbujas";
 import VisorHistorias from "./VisorHistorias";

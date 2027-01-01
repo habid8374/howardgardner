@@ -4,7 +4,7 @@
 // se verán esta noche. Se calcula en el equipo de quien visita, solo cuando se muestra por
 // primera vez (el cálculo astronómico se carga aparte para no hacer pesado el menú).
 import { useEffect, useState } from "react";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight } from "@/components/iconos";
 import LunaMes, { type LunaMesText } from "./LunaMes";
 import { SABANALARGA } from "@/lib/estrellas";
 

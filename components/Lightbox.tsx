@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, X } from "@/components/iconos";
 
 export type Slide = { src: string; alt: string };
 export type ViewerLabels = { label: string; close: string; prev: string; next: string };

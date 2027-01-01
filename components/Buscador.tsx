@@ -8,7 +8,7 @@ import { useRouter } from "next/navigation";
 import {
   ArrowUpRight, CalendarCheck, CornerDownLeft, FileQuestion, MapPin, MessageCircle, MessageSquareText,
   Navigation, NotebookPen, Phone, Pin, Search, X,
-} from "lucide-react";
+} from "@/components/iconos";
 import { href, type Lang, type PageKey } from "@/lib/i18n";
 import type { Dict, NavGroup } from "@/lib/dictionaries";
 import { MAPS_URL, TEL_HREF, waLink } from "@/lib/site";

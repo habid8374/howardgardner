@@ -8,7 +8,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useRef, useState, useSyncExternalStore } from "react";
-import { MessageCircle, Pause, Play } from "lucide-react";
+import { MessageCircle, Pause, Play } from "@/components/iconos";
 
 export type SlideCine = {
   id: string;
