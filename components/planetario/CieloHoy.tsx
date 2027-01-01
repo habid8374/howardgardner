@@ -4,11 +4,13 @@
 // se verán esta noche. Se calcula en el equipo de quien visita, solo cuando se muestra por
 // primera vez (el cálculo astronómico se carga aparte para no hacer pesado el menú).
 import { useEffect, useState } from "react";
+import { ChevronRight } from "lucide-react";
+import LunaMes, { type LunaMesText } from "./LunaMes";
 import { SABANALARGA } from "@/lib/estrellas";
 
 export type CieloHoyText = {
   title: string; moon: string; sunset: string; tonight: string; none: string;
-  phases: string[]; planets: Record<string, string>; dirs: string[];
+  phases: string[]; planets: Record<string, string>; dirs: string[]; open: string; luna: LunaMesText;
 };
 type Datos = { fase: number; luz: number; ocaso: string; planetas: string[] };
 
@@ -70,29 +72,37 @@ export function useCieloHoy(active: boolean, lang: "es" | "en") {
 
 export default function CieloHoy({ t, lang, active, variant = "panel" }: { t: CieloHoyText; lang: "es" | "en"; active: boolean; variant?: "panel" | "movil" }) {
   const d = useCieloHoy(active, lang);
+  const [abierto, setAbierto] = useState(false);
   const lista = d?.planetas.map((p) => { const [id, dir] = p.split(":"); return `${t.planets[id]} (${t.dirs[Number(dir)]})`; });
   return (
-    <div className={`relative rounded-2xl bg-white/[0.07] ring-1 ring-white/10 ${variant === "panel" ? "mt-6 p-3.5" : "mt-4 p-3.5"}`} aria-live="polite">
-      <p className="flex items-center gap-2 font-[family-name:var(--font-mono-hud)] text-[0.6rem] uppercase tracking-[0.12em] text-gold">
-        <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold opacity-60 motion-reduce:hidden" /><span className="relative inline-flex h-2 w-2 rounded-full bg-gold" /></span>
-        {t.title}
-      </p>
-      {d ? (
-        <>
-          <div className="mt-2.5 flex items-center gap-3">
-            <LunaFase fase={d.fase} />
-            <div className="min-w-0">
-              <b className="block text-[0.95rem] font-bold leading-tight text-white">{nombreFase(d.fase, t.phases)}</b>
-              <small className="block text-[0.76rem] text-white/65">{t.moon} {Math.round(d.luz * 100)}% · {t.sunset} {d.ocaso}</small>
-            </div>
-          </div>
-          <p className="mt-2.5 border-t border-white/10 pt-2.5 text-[0.78rem] leading-snug text-white/75">
-            <span className="text-white/55">{t.tonight} </span>{lista && lista.length ? lista.join(" · ") : t.none}
-          </p>
-        </>
-      ) : (
-        <div className="mt-2.5 h-[78px] animate-pulse rounded-xl bg-white/[0.05]" />
-      )}
-    </div>
+    <>
+      <button type="button" onClick={() => setAbierto(true)} aria-haspopup="dialog"
+        className={`group relative block w-full rounded-2xl bg-white/[0.07] text-left ring-1 ring-white/10 transition-[background-color,box-shadow] hover:bg-white/[0.11] hover:ring-gold/60 focus-visible:ring-2 focus-visible:ring-gold ${variant === "panel" ? "mt-6 p-3.5" : "mt-4 p-3.5"}`}>
+        <span className="flex items-center gap-2 font-[family-name:var(--font-mono-hud)] text-[0.6rem] uppercase tracking-[0.12em] text-gold">
+          <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold opacity-60 motion-reduce:hidden" /><span className="relative inline-flex h-2 w-2 rounded-full bg-gold" /></span>
+          {t.title}
+        </span>
+        {d ? (
+          <>
+            <span className="mt-2.5 flex items-center gap-3">
+              <LunaFase fase={d.fase} />
+              <span className="min-w-0">
+                <b className="block text-[0.95rem] font-bold leading-tight text-white">{nombreFase(d.fase, t.phases)}</b>
+                <small className="block text-[0.76rem] text-white/65">{t.moon} {Math.round(d.luz * 100)}% · {t.sunset} {d.ocaso}</small>
+              </span>
+            </span>
+            <span className="mt-2.5 block border-t border-white/10 pt-2.5 text-[0.78rem] leading-snug text-white/75">
+              <span className="text-white/55">{t.tonight} </span>{lista && lista.length ? lista.join(" · ") : t.none}
+            </span>
+            <span className="mt-2.5 flex items-center justify-between rounded-xl bg-gold/15 px-3 py-2 text-[0.8rem] font-bold text-gold-soft">
+              {t.open} <ChevronRight size={16} aria-hidden className="transition-transform group-hover:translate-x-0.5" />
+            </span>
+          </>
+        ) : (
+          <span className="mt-2.5 block h-[78px] animate-pulse rounded-xl bg-white/[0.05]" />
+        )}
+      </button>
+      <LunaMes open={abierto} onClose={() => setAbierto(false)} t={t.luna} lang={lang} />
+    </>
   );
 }

@@ -556,6 +556,12 @@ export const es = {
         phases: ["Luna nueva", "Luna creciente", "Cuarto creciente", "Gibosa creciente", "Luna llena", "Gibosa menguante", "Cuarto menguante", "Luna menguante"],
         planets: { venus: "Venus", jupiter: "Júpiter", saturno: "Saturno", marte: "Marte" },
         dirs: ["N", "NE", "E", "SE", "S", "SO", "O", "NO"],
+        open: "Ver las fases de la Luna",
+        luna: {
+          title: "La Luna este mes", today: "Hoy", quarters: ["Luna nueva", "Cuarto creciente", "Luna llena", "Cuarto menguante"],
+          next: "Próximas fases", rise: "Sale", set: "se oculta", tonight: "La Luna hoy", lit: "Iluminada", cta: "Ver la Luna en el cielo",
+          close: "Cerrar", prev: "Mes anterior", nextMonth: "Mes siguiente", days: ["L", "M", "M", "J", "V", "S", "D"],
+        },
       },
       tags: { planetario: "Viaje", cielo: "En vivo", plaza: "Diciembre 2026", solicitar: "Para tu comunidad" },
     },

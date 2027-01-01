@@ -403,6 +403,17 @@ export default function CieloInteractivo({ lang, c }: { lang: Lang; c: C }) {
     if (el?.requestFullscreen) await el.requestFullscreen().catch(() => {});
   };
 
+  // Enlace directo a un astro (p. ej. desde el calendario de la Luna: ?astro=luna)
+  const pedido = useRef(false);
+  useEffect(() => {
+    if (pedido.current || !info) return;
+    const id = new URLSearchParams(location.search).get("astro") as ObjId | null;
+    if (!id || !info[id]) return;
+    pedido.current = true;
+    const tm = setTimeout(() => { setSel(id); mirar(id); }, 300);
+    return () => clearTimeout(tm);
+  }, [info, mirar]);
+
   const elegir = (id: ObjId | null) => {
     audio.current?.pause();
     setPlaying(false);

@@ -557,6 +557,12 @@ export const en: Dict = {
         phases: ["New moon", "Waxing crescent", "First quarter", "Waxing gibbous", "Full moon", "Waning gibbous", "Last quarter", "Waning crescent"],
         planets: { venus: "Venus", jupiter: "Jupiter", saturno: "Saturn", marte: "Mars" },
         dirs: ["N", "NE", "E", "SE", "S", "SW", "W", "NW"],
+        open: "See the Moon phases",
+        luna: {
+          title: "The Moon this month", today: "Today", quarters: ["New moon", "First quarter", "Full moon", "Last quarter"],
+          next: "Upcoming phases", rise: "Rises", set: "sets", tonight: "The Moon today", lit: "Lit", cta: "See the Moon in the sky",
+          close: "Close", prev: "Previous month", nextMonth: "Next month", days: ["S", "M", "T", "W", "T", "F", "S"],
+        },
       },
       tags: { planetario: "Journey", cielo: "Live", plaza: "December 2026", solicitar: "For your community" },
     },
