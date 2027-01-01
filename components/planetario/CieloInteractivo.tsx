@@ -499,11 +499,33 @@ export default function CieloInteractivo({ lang, c }: { lang: Lang; c: C }) {
     let raro = 0;
     let offset: number | null = null; // iPhone: corrige el norte con la brújula
     const debug = new URLSearchParams(location.search).has("sensor");
+    // Gravedad: dice sin confusión si la cámara de atrás apunta arriba o abajo
+    let grav: V3 | null = null;
+    const onMotion = (e: DeviceMotionEvent) => {
+      const a = e.accelerationIncludingGravity;
+      if (!a || a.x == null || a.y == null || a.z == null) return;
+      const m = Math.hypot(a.x, a.y, a.z);
+      if (m < 4 || m > 16) return; // sacudón: se ignora
+      const g: V3 = [a.x / m, a.y / m, a.z / m];
+      grav = grav ? [grav[0] * 0.85 + g[0] * 0.15, grav[1] * 0.85 + g[1] * 0.15, grav[2] * 0.85 + g[2] * 0.15] : g;
+    };
+    window.addEventListener("devicemotion", onMotion);
+    let volteadas = 0;
+    const ios = typeof (DeviceMotionEvent as unknown as { requestPermission?: unknown }).requestPermission === "function";
 
     const aplicar = (d: V3, fuente: string) => {
       const n0 = Math.hypot(...d);
       if (!isFinite(n0) || n0 < 0.5) return;
       d = [d[0] / n0, d[1] / n0, d[2] / n0];
+      if (grav) {
+        // Altura real de la cámara de atrás según la gravedad (iOS mide la gravedad al revés)
+        const gz = grav[2] / (Math.hypot(...grav) || 1);
+        const altG = Math.asin(clamp(ios ? gz : -gz, -1, 1));
+        // Algunos celulares entregan a ratos la dirección contraria: se endereza
+        if (Math.abs(altG) > 0.1 && Math.sign(d[2]) !== Math.sign(altG)) { d = [-d[0], -d[1], -d[2]]; volteadas++; }
+        const h = Math.hypot(d[0], d[1]);
+        if (h > 0.05) d = [(d[0] / h) * Math.cos(altG), (d[1] / h) * Math.cos(altG), Math.sin(altG)];
+      }
       if (smooth) {
         const ang = Math.acos(clamp(dot(d, smooth), -1, 1)) / RAD;
         // Un salto grande en una sola lectura es ruido del sensor; si se repite, es real
@@ -520,7 +542,7 @@ export default function CieloInteractivo({ lang, c }: { lang: Lang; c: C }) {
       // Mirando casi al cénit el rumbo no está definido: se conserva el anterior
       const az = Math.hypot(v[0], v[1]) < 0.06 && prev ? prev.yaw : wrap(Math.atan2(v[0], v[1]) / RAD);
       gyroRef.current = { yaw: az, pitch: clamp(alt, -10, 89) };
-      if (debug) setSensorInfo(`${fuente} · rumbo ${az.toFixed(0)}° · altura ${alt.toFixed(0)}° · descartadas ${raro}`);
+      if (debug) setSensorInfo(`${fuente} · rumbo ${az.toFixed(0)}° · altura ${alt.toFixed(0)}° · descartadas ${raro} · enderezadas ${volteadas} · gravedad ${grav ? "sí" : "no"}`);
     };
 
     // Eventos del navegador (iPhone y respaldo)
@@ -569,6 +591,7 @@ export default function CieloInteractivo({ lang, c }: { lang: Lang; c: C }) {
 
     return () => {
       clearTimeout(espera);
+      window.removeEventListener("devicemotion", onMotion);
       sensor?.stop();
       window.removeEventListener(ev, handler as EventListener);
       gyroRef.current = null;
@@ -580,6 +603,8 @@ export default function CieloInteractivo({ lang, c }: { lang: Lang; c: C }) {
     const D = DeviceOrientationEvent as unknown as { requestPermission?: () => Promise<string> };
     try {
       if (typeof D.requestPermission === "function" && (await D.requestPermission()) !== "granted") return setGyro("denied");
+      const M = DeviceMotionEvent as unknown as { requestPermission?: () => Promise<string> };
+      if (typeof M.requestPermission === "function") await M.requestPermission().catch(() => "denied");
       setGyro("on");
     } catch {
       setGyro("denied");
