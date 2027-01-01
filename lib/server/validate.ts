@@ -1,7 +1,7 @@
 import "server-only";
 import { z } from "zod";
 import {
-  MURAL_KINDS, MURAL_LIMITS, CAMPUS_STATUSES, ADMISSION_STATUSES, GUARDIAN_DOC_TYPES, RELATIONS, SECTORS, SOURCES, STUDENT_DOC_TYPES, ageAt, ALLOWED_FILE_TYPES, LIMITS, MAX_FILE_MB, PQRSF_STATUSES, PQRSF_TYPES, PRIORITIES, clean,
+  MURAL_KINDS, MURAL_LIMITS, PLANETARIO_LIMITS as PL, PLANETARIO_STATUSES, CAMPUS_STATUSES, ADMISSION_STATUSES, GUARDIAN_DOC_TYPES, RELATIONS, SECTORS, SOURCES, STUDENT_DOC_TYPES, ageAt, ALLOWED_FILE_TYPES, LIMITS, MAX_FILE_MB, PQRSF_STATUSES, PQRSF_TYPES, PRIORITIES, clean,
 } from "@/lib/records";
 
 /* Validación en el servidor de TODO lo que llega (OWASP A05/A06). La del navegador es solo ayuda. */
@@ -119,7 +119,7 @@ export const campusInput = z.object({
 
 const access = z.enum(["none", "ver", "gestionar"]);
 export const permsInput = z.object({
-  admisiones: access, pqrsf: access, exportar: z.boolean(), sedes: z.boolean(), usuarios: z.boolean(), mural: z.boolean().default(false),
+  admisiones: access, pqrsf: access, exportar: z.boolean(), sedes: z.boolean(), usuarios: z.boolean(), mural: z.boolean().default(false), planetario: z.boolean().default(false),
 }).strict();
 
 /* Contraseña: mínimo 10 caracteres (ASVS V6), sin máximo bajo */
@@ -150,4 +150,25 @@ export const muralInput = z.object({
   eventTime: text(MURAL_LIMITS.time), place: text(MURAL_LIMITS.place),
   pinned: z.boolean(), published: z.boolean(),
   campus: campus.nullable(),
+}).strict();
+
+/* Solicitud del planetario (formulario público) */
+const fecha = z.union([z.literal(""), z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine((v) => !Number.isNaN(Date.parse(v)))]);
+export const planetarioInput = z.object({
+  lang, campus,
+  name: text(PL.name, 3),
+  org: text(PL.org),
+  email: text(PL.email).pipe(z.email()),
+  phone: text(PL.phone),
+  place: text(PL.place, 3),
+  date: fecha,
+  people: z.union([z.literal(""), z.string().regex(/^\d{1,6}$/)]).transform((v) => (v === "" ? null : Number(v))),
+  message: text(PL.message),
+  consent: z.literal(true),
+  website: z.string().max(200).default(""),
+}).strict();
+export const planetarioPatch = z.object({
+  status: z.enum(PLANETARIO_STATUSES).optional(),
+  scheduledFor: fecha.optional(),
+  note: text(PL.note, 1).optional(),
 }).strict();

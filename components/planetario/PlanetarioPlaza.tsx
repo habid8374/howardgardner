@@ -1,14 +1,13 @@
 "use client";
 
 // «El planetario va a la plaza»: el evento de diciembre, los equipos y el formulario para que
-// una comunidad pida el planetario. La solicitud se radica como petición (PQRSF), así llega
-// al panel del colegio con su número de radicado, plazo y respuesta.
+// una comunidad pida el planetario. La solicitud llega a la bandeja «Planetario» del panel del colegio.
 import { useState } from "react";
 import Link from "next/link";
 import { CheckCircle2, Orbit, Send, Telescope, Users } from "lucide-react";
 import { href, type Lang } from "@/lib/i18n";
 import type { CampusFormText, Dict } from "@/lib/dictionaries";
-import { ApiError, type CampusOption, LIMITS, pqrsfStore } from "@/lib/records";
+import { ApiError, type CampusOption, LIMITS, planetarioApi } from "@/lib/records";
 
 type P = Dict["planetarium"]["plaza"];
 type Props = { lang: Lang; t: { plaza: P; consent: Dict["pqrsf"]["consent"]; demo: Dict["demo"]; campuses: CampusFormText }; campuses: CampusOption[] };
@@ -48,30 +47,17 @@ export default function PlanetarioPlaza({ lang, t, campuses }: Props) {
       form.querySelector<HTMLElement>("[aria-invalid='true']")?.focus();
       return;
     }
-    // Se radica como una petición con los datos del evento en la descripción
-    const L = f.labels;
-    const desc = [
-      v("organizacion") && `${L.org}: ${v("organizacion")}`,
-      `${L.place}: ${v("lugar")}`,
-      v("fecha") && `${L.date}: ${v("fecha")}`,
-      v("personas") && `${L.people}: ${v("personas")}`,
-      v("mensaje") && `${L.message}: ${v("mensaje")}`,
-    ].filter(Boolean).join("\n");
-    const out = new FormData();
-    out.set("lang", lang);
-    out.set("sede", campus);
-    out.set("tipo", "peticion");
-    out.set("nombre", v("nombre"));
-    out.set("correo", v("correo"));
-    out.set("telefono", v("telefono"));
-    out.set("asunto", `${f.subject}: ${v("lugar")}`.slice(0, LIMITS.subject));
-    out.set("descripcion", desc.padEnd(20, ".").slice(0, LIMITS.description));
-    out.set("acepta", "on");
-    out.set("website", v("website"));
+    // Llega a la bandeja «Planetario» del panel del colegio, con su propio número de solicitud
+    const personas = Number(v("personas"));
+    const body = {
+      lang, campus, name: v("nombre"), org: v("organizacion"), email: v("correo"), phone: v("telefono"), place: v("lugar"),
+      date: v("fecha"), people: personas > 0 ? String(Math.min(999999, Math.round(personas))) : "", message: v("mensaje"),
+      website: v("website"),
+    };
     setBusy(true);
     setNetError(null);
     try {
-      const r = await pqrsfStore.add(out);
+      const r = await planetarioApi.add({ ...body, consent: true });
       setSent(r.id);
       form.reset();
       requestAnimationFrame(() => document.getElementById("solicitud-ok")?.focus());
@@ -143,7 +129,6 @@ export default function PlanetarioPlaza({ lang, t, campuses }: Props) {
                 <p className="mt-3 font-[family-name:var(--font-display)] text-2xl">{f.okTitle}</p>
                 <p className="mt-2 text-muted">{f.okText} <strong className="font-[family-name:var(--font-mono-hud)] text-ink">{sent}</strong></p>
                 <p className="mt-2 text-sm text-muted">{f.okNext}</p>
-                <Link href={href(lang, "pqrsf", "consultar")} className="btn btn-primary mt-5">{f.okLink}</Link>
               </div>
             ) : (
               <form onSubmit={onSubmit} noValidate className="grid gap-4 sm:grid-cols-2">

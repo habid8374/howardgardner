@@ -152,3 +152,26 @@ CREATE INDEX IF NOT EXISTS mural_posts_pub_idx ON mural_posts (published, pinned
 -- Álbum de fotos de cada publicación (dic 2026): [{id, path, thumb, w, h}], la primera es la portada
 ALTER TABLE mural_posts ADD COLUMN IF NOT EXISTS photos jsonb NOT NULL DEFAULT '[]'
 ;
+
+-- Solicitudes del planetario «Planetario va a la plaza» (ene 2027)
+CREATE SEQUENCE IF NOT EXISTS planetario_seq;
+CREATE TABLE IF NOT EXISTS planetario_requests (
+  id             text PRIMARY KEY,
+  created_at     timestamptz NOT NULL DEFAULT now(),
+  lang           text NOT NULL CHECK (lang IN ('es','en')),
+  campus         text NOT NULL DEFAULT 'principal',
+  name           text NOT NULL,
+  org            text NOT NULL DEFAULT '',
+  email          text NOT NULL,
+  phone          text NOT NULL DEFAULT '',
+  place          text NOT NULL,
+  event_date     text NOT NULL DEFAULT '',
+  people         integer,
+  message        text NOT NULL DEFAULT '',
+  status         text NOT NULL DEFAULT 'nueva',
+  scheduled_for  text NOT NULL DEFAULT '',
+  notes          jsonb NOT NULL DEFAULT '[]',
+  history        jsonb NOT NULL DEFAULT '[]',
+  sample         boolean NOT NULL DEFAULT false
+);
+CREATE INDEX IF NOT EXISTS planetario_campus_idx ON planetario_requests (campus, created_at DESC)

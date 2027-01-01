@@ -1,7 +1,7 @@
 import "server-only";
 import { Resend } from "resend";
 import { SITE_URL } from "@/lib/site";
-import type { Admission, CampusId, Pqrsf } from "@/lib/records";
+import type { Admission, CampusId, PlanetarioRequest, Pqrsf } from "@/lib/records";
 import { getCampus } from "./db";
 
 /* Correos con Resend. Si falta la clave, no se envía nada y el resto sigue funcionando.
@@ -89,4 +89,20 @@ export async function mailAnswer(p: Pqrsf) {
     <p style="font-size:14px;line-height:1.6">${en ? `Hello ${esc(p.name)}, this is our answer to <b>${esc(p.subject)}</b>:` : `Hola ${esc(p.name)}, esta es nuestra respuesta sobre <b>${esc(p.subject)}</b>:`}</p>
     <div style="border-left:4px solid #e3b23c;background:#f7f4ec;padding:14px 16px;font-size:14px;line-height:1.6;white-space:pre-wrap">${esc(p.answer)}</div>
     <p style="margin-top:20px;font-size:13px"><a href="${lookup}" style="color:#12245a;font-weight:bold">${en ? "Download the answer as PDF" : "Descargar la respuesta en PDF"}</a> · ${esc(p.id)}</p>`));
+}
+
+export async function mailNewPlanetario(r: PlanetarioRequest) {
+  const en = r.lang === "en";
+  const c = await campusInfo(r.campus);
+  await Promise.all([
+    send(c.to, `Nueva solicitud del planetario ${r.id} · ${r.place}`, layout("Nueva solicitud del planetario", `
+      <table role="presentation">${row("Solicitud", r.id)}${row("Quién la envía", r.name)}${r.org ? row("Comunidad o entidad", r.org) : ""}${row("Lugar", r.place)}${r.date ? row("Fecha deseada", r.date) : ""}${r.people ? row("Personas", String(r.people)) : ""}${row("Correo", r.email)}${r.phone ? row("Teléfono", r.phone) : ""}</table>
+      <p style="margin-top:20px"><a href="${SITE_URL}/admin" style="background:#e3b23c;color:#0c1631;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:bold">Abrir el panel</a></p>`)),
+    send(r.email, en ? `We received your planetarium request · ${r.id}` : `Recibimos tu solicitud del planetario · ${r.id}`, layout(
+      en ? "We received your request" : "Recibimos tu solicitud", `
+      <p style="font-size:14px;line-height:1.6">${en ? `Hello ${esc(r.name)}, thank you for inviting the planetarium to your community. Keep this request number:` : `Hola ${esc(r.name)}, gracias por invitar al planetario a tu comunidad. Guarda este número de solicitud:`}</p>
+      <p style="font-size:24px;font-weight:bold;letter-spacing:1px;margin:8px 0 16px">${esc(r.id)}</p>
+      <table role="presentation">${row(en ? "Place" : "Lugar", r.place)}${r.date ? row(en ? "Preferred date" : "Fecha deseada", r.date) : ""}</table>
+      <p style="margin-top:16px;font-size:14px;line-height:1.6">${en ? "The school team will contact you to agree on the date and the details." : "El equipo del colegio te contactará para acordar la fecha y los detalles."}</p>`)),
+  ]);
 }

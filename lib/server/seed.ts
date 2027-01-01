@@ -1,5 +1,6 @@
 import "server-only";
 import { sql } from "./db";
+import { ensurePlanetario, seedPlanetario } from "./planetario";
 import { sampleAdmissions, samplePqrsf } from "@/lib/records";
 
 /* Datos de ejemplo (ficticios) para que el panel de la demo no se vea vacío.
@@ -13,6 +14,8 @@ export async function seedSamples() {
         ${a.status}, ${JSON.stringify(a.notes)}::jsonb, true, ${a.studentName}, ${a.studentDoc}, ${JSON.stringify(a.details)}::jsonb)
       ON CONFLICT (id) DO UPDATE SET campus = EXCLUDED.campus, student_name = EXCLUDED.student_name, student_doc = EXCLUDED.student_doc, details = EXCLUDED.details`;
   }
+  await ensurePlanetario();
+  await seedPlanetario();
   for (const p of samplePqrsf()) {
     await sql`INSERT INTO pqrsf (id, created_at, lang, campus, type, name, email, phone, student, grade, subject, description, attachment,
         urgent, priority, status, answer, answered_at, sample)

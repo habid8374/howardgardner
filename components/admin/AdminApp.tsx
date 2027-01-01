@@ -3,9 +3,9 @@
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Building2, ClipboardList, ExternalLink, Globe, LogOut, MessagesSquare, Pin, RotateCcw, Users } from "lucide-react";
+import { Building2, ClipboardList, ExternalLink, Globe, LogOut, MessagesSquare, Pin, RotateCcw, Telescope, Users } from "lucide-react";
 
-const TAB_ICON = { admisiones: ClipboardList, pqrsf: MessagesSquare, sedes: Building2, usuarios: Users, mural: Pin } as const;
+const TAB_ICON = { admisiones: ClipboardList, pqrsf: MessagesSquare, planetario: Telescope, sedes: Building2, usuarios: Users, mural: Pin } as const;
 import {
   ApiError, adminLang, campusName, fetchAll, pqrsfAlert, resetDemo, session, subscribeDemo, type Admission, type Campus, type CampusId, type Pqrsf, type StaffUser,
 } from "@/lib/records";
@@ -15,6 +15,7 @@ import PqrsfPanel from "./PqrsfPanel";
 import CampusesPanel from "./CampusesPanel";
 import UsersPanel from "./UsersPanel";
 import MuralPanel from "./MuralPanel";
+import PlanetarioPanel from "./PlanetarioPanel";
 
 /* Panel del colegio, en español e inglés.
    Acceso con usuario y contraseña verificados en el servidor; la sesión es una cookie segura.
@@ -23,7 +24,7 @@ import MuralPanel from "./MuralPanel";
 
 type Lang = "es" | "en";
 type Data = { admissions: Admission[]; pqrsf: Pqrsf[]; campuses: Campus[] };
-type Tab = "admisiones" | "pqrsf" | "sedes" | "usuarios" | "mural";
+type Tab = "admisiones" | "pqrsf" | "planetario" | "sedes" | "usuarios" | "mural";
 
 function LangToggle({ lang, label, dark }: { lang: Lang; label: string; dark?: boolean }) {
   const other: Lang = lang === "es" ? "en" : "es";
@@ -174,12 +175,13 @@ export default function AdminApp() {
   const tabs = [
     p.admisiones !== "none" && { key: "admisiones" as Tab, label: a.tabs.admissions, count: newAdmissions, urgent: false },
     p.pqrsf !== "none" && { key: "pqrsf" as Tab, label: a.tabs.pqrsf, count: pqrsfUrgent || pqrsfOpen, urgent: pqrsfUrgent > 0 },
+    p.planetario && { key: "planetario" as Tab, label: lang === "es" ? "Planetario" : "Planetarium", count: 0, urgent: false },
     p.sedes && { key: "sedes" as Tab, label: a.settings.tabCampuses, count: 0, urgent: false },
     p.usuarios && { key: "usuarios" as Tab, label: a.settings.tabUsers, count: 0, urgent: false },
     p.mural && { key: "mural" as Tab, label: lang === "es" ? "Mural de familias" : "Family board", count: 0, urgent: false },
   ].filter(Boolean) as { key: Tab; label: string; count: number; urgent: boolean }[];
   const tab: Tab | undefined = tabs.find((t) => t.key === tabPick)?.key ?? tabs[0]?.key;
-  const isRecords = tab === "admisiones" || tab === "pqrsf";
+  const isRecords = tab === "admisiones" || tab === "pqrsf" || tab === "planetario";
 
   return (
     <div className="min-h-svh bg-paper">
@@ -263,6 +265,9 @@ export default function AdminApp() {
         {tab === "pqrsf" && (
           <PqrsfPanel key={`p-${campus}`} rows={view.pqrsf} a={a} lang={lang} userName={user.name} campusLabel={campusLabel}
             campusNames={campusNames} canEdit={p.pqrsf === "gestionar"} canExport={p.exportar} />
+        )}
+        {tab === "planetario" && (
+          <PlanetarioPanel a={a} lang={lang} campus={campus} campusNames={campusNames} campusLabel={campusLabel} userName={user.name} canExport={p.exportar} />
         )}
         {tab === "sedes" && <CampusesPanel campuses={data.campuses} admissions={data.admissions} pqrsf={data.pqrsf} a={a} lang={lang} />}
         {tab === "usuarios" && <UsersPanel me={user} campuses={data.campuses} a={a} lang={lang} />}

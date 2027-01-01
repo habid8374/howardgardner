@@ -13,7 +13,7 @@ type Lang = "es" | "en";
 type Preset = keyof typeof PERM_PRESETS;
 const PRESETS = Object.keys(PERM_PRESETS) as Preset[];
 const AREAS = ["admisiones", "pqrsf"] as const;
-const FLAGS = ["exportar", "sedes", "usuarios", "mural"] as const;
+const FLAGS = ["exportar", "planetario", "sedes", "usuarios", "mural"] as const;
 const ACCESS: Access[] = ["none", "ver", "gestionar"];
 
 // El mural se activa aparte: «Coordinación» con o sin mural sigue siendo el perfil Coordinación

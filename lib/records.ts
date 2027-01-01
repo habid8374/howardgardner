@@ -14,7 +14,7 @@ export type PqrsfPriority = "alta" | "media" | "baja";
 
 export type Note = { at: string; text: string; by?: string };
 /* Historial de cambios (OWASP A09): se guarda en el servidor con el usuario que hizo cada cambio. */
-export type HistoryEntry = { at: string; field: "status" | "priority" | "answer"; value: string; by?: string };
+export type HistoryEntry = { at: string; field: "status" | "priority" | "answer" | "scheduled"; value: string; by?: string };
 
 /* Límites de tamaño de cada campo (OWASP ASVS V2: validación de entradas). */
 export const LIMITS = {
@@ -54,18 +54,20 @@ export const campusName = (c: Pick<Campus, "nameEs" | "nameEn">, lang: "es" | "e
 
 /* ── Permisos del panel ── */
 export type Access = "none" | "ver" | "gestionar";
-export type Perms = { admisiones: Access; pqrsf: Access; exportar: boolean; sedes: boolean; usuarios: boolean; mural: boolean };
+export type Perms = { admisiones: Access; pqrsf: Access; exportar: boolean; sedes: boolean; usuarios: boolean; mural: boolean; planetario: boolean };
 export const PERM_PRESETS: Record<"rectoria" | "coordinacion" | "consulta", Perms> = {
-  rectoria: { admisiones: "gestionar", pqrsf: "gestionar", exportar: true, sedes: true, usuarios: true, mural: true },
-  coordinacion: { admisiones: "gestionar", pqrsf: "gestionar", exportar: true, sedes: false, usuarios: false, mural: false },
-  consulta: { admisiones: "ver", pqrsf: "ver", exportar: false, sedes: false, usuarios: false, mural: false },
+  rectoria: { admisiones: "gestionar", pqrsf: "gestionar", exportar: true, sedes: true, usuarios: true, mural: true, planetario: true },
+  coordinacion: { admisiones: "gestionar", pqrsf: "gestionar", exportar: true, sedes: false, usuarios: false, mural: false, planetario: true },
+  consulta: { admisiones: "ver", pqrsf: "ver", exportar: false, sedes: false, usuarios: false, mural: false, planetario: false },
 };
-export const NO_PERMS: Perms = { admisiones: "none", pqrsf: "none", exportar: false, sedes: false, usuarios: false, mural: false };
+export const NO_PERMS: Perms = { admisiones: "none", pqrsf: "none", exportar: false, sedes: false, usuarios: false, mural: false, planetario: false };
 
 /** Permisos guardados antes de existir el mural: quien administra sedes también publica en el mural. */
 export function withDefaults(p: Partial<Perms> | null | undefined): Perms {
   const merged = { ...NO_PERMS, ...(p ?? {}) };
   if (p?.mural === undefined) merged.mural = merged.sedes;
+  // Antes de tener su bandeja, las solicitudes del planetario llegaban como PQRSF
+  if (p?.planetario === undefined) merged.planetario = merged.pqrsf === "gestionar";
   return merged;
 }
 
@@ -462,4 +464,26 @@ export const muralApi = {
     api<MuralPost>(`/api/admin/mural/${encodeURIComponent(id)}/fotos/${encodeURIComponent(photo)}`, { method: "DELETE" }),
   coverPhoto: (id: string, photo: string) =>
     api<MuralPost>(`/api/admin/mural/${encodeURIComponent(id)}/fotos/${encodeURIComponent(photo)}`, { method: "PATCH" }),
+};
+
+/* ── Solicitudes del planetario («Planetario va a la plaza») ──
+   Las envía una comunidad, junta o entidad desde /es/planetario#solicitar y se revisan en el panel. */
+export const PLANETARIO_STATUSES = ["nueva", "contactada", "agendada", "realizada", "descartada"] as const;
+export type PlanetarioStatus = (typeof PLANETARIO_STATUSES)[number];
+export const PLANETARIO_LIMITS = { name: 120, org: 160, place: 200, message: 1500, note: 1000, phone: 30, email: 160 };
+export type PlanetarioRequest = {
+  id: string; createdAt: string; lang: "es" | "en"; campus: CampusId;
+  name: string; org: string; email: string; phone: string; place: string; date: string; people: number | null; message: string;
+  status: PlanetarioStatus; scheduledFor: string; notes: Note[]; history: HistoryEntry[]; sample: boolean;
+};
+export type PlanetarioPatch = { status?: PlanetarioStatus; scheduledFor?: string; note?: string };
+export const planetarioApi = {
+  /** Formulario público */
+  add: (body: Record<string, string | boolean>) => api<{ id: string; createdAt: string }>("/api/planetario", { method: "POST", body: JSON.stringify(body) }),
+  list: () => api<{ requests: PlanetarioRequest[] }>("/api/admin/planetario"),
+  update: async (id: string, patch: PlanetarioPatch) => {
+    const r = await api<PlanetarioRequest>(`/api/admin/planetario/${encodeURIComponent(id)}`, { method: "PATCH", body: JSON.stringify(patch) });
+    notify();
+    return r;
+  },
 };

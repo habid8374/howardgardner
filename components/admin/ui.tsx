@@ -37,6 +37,9 @@ const TONES: Record<string, string> = {
   en_tramite: "bg-sky-100 text-sky-900",
   respondida: "bg-emerald-100 text-emerald-900",
   cerrada: "bg-zinc-200 text-zinc-700",
+  agendada: "bg-indigo-100 text-indigo-900",
+  realizada: "bg-emerald-100 text-emerald-900",
+  descartada: "bg-zinc-200 text-zinc-700",
 };
 
 export function Badge({ status, label }: { status: string; label: string }) {

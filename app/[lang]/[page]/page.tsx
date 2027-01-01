@@ -16,6 +16,7 @@ import CookiePolicy from "@/components/CookiePolicy";
 import MuralTablero from "@/components/mural/MuralTablero";
 import MuralHero from "@/components/mural/MuralHero";
 import ViajeEspacial from "@/components/planetario/ViajeEspacial";
+import Explora3D from "@/components/planetario/Explora3D";
 import CieloInteractivo from "@/components/planetario/CieloInteractivo";
 import PlanetarioPlaza from "@/components/planetario/PlanetarioPlaza";
 import { listPublished, samplePosts } from "@/lib/server/mural";
@@ -115,6 +116,7 @@ export default async function SubPage({ params }: PageProps<"/[lang]/[page]">) {
         <>
           <ViajeEspacial v={t.planetarium.viaje} />
           <CieloInteractivo lang={lang} c={t.planetarium.cielo} />
+          <Explora3D lang={lang} t={t.planetarium.explora} />
           <PlanetarioPlaza lang={lang} campuses={options}
             t={{ plaza: t.planetarium.plaza, consent: t.pqrsf.consent, demo: t.demo, campuses: campusFormText(t) }} />
         </>

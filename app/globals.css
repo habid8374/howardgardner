@@ -321,3 +321,7 @@ dialog.admin-drawer[open] { animation: drawer-in 280ms var(--ease-drawer); }
   .mm-orion-st { opacity: 1; }
   .mm-cielo[data-open] .mm-orion, .mm-cielo[data-open] .mm-orion-st { animation: none; }
 }
+
+/* Puntos tocables sobre la Luna y la galaxia en 3D */
+.marca-3d { transition: opacity .25s ease; will-change: transform; }
+.marca-3d[data-visible="0"] { opacity: 0; pointer-events: none; }
