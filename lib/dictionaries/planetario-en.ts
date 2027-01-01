@@ -34,6 +34,7 @@ export const planetarioEn: typeof planetarioEs = {
     close: "Close",
     center: "Look here",
     full: "Full screen",
+    ground: "You are looking at the ground. Raise your phone to the sky.",
     exitFull: "Exit full screen",
     zoomIn: "Zoom in",
     zoomOut: "Zoom out",

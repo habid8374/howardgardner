@@ -302,6 +302,13 @@ export default function CieloInteractivo({ lang, c }: { lang: Lang; c: C }) {
       ctx.fillStyle = d.length === 1 ? "#e3b23c" : "rgba(243,223,166,0.55)";
       ctx.fillText(label, p[0], p[1] + 22);
     });
+    // Mirando hacia abajo: aviso para subir el celular
+    if (pitch < -28) {
+      ctx.textAlign = "center";
+      ctx.font = "600 15px var(--font-manrope), system-ui, sans-serif";
+      ctx.fillStyle = "rgba(243,223,166,0.85)";
+      ctx.fillText(c.ground, W / 2, H / 2);
+    }
     ctx.textAlign = "start";
   }, [c, lang]);
 
@@ -541,7 +548,7 @@ export default function CieloInteractivo({ lang, c }: { lang: Lang; c: C }) {
       const prev = gyroRef.current;
       // Mirando casi al cénit el rumbo no está definido: se conserva el anterior
       const az = Math.hypot(v[0], v[1]) < 0.06 && prev ? prev.yaw : wrap(Math.atan2(v[0], v[1]) / RAD);
-      gyroRef.current = { yaw: az, pitch: clamp(alt, -10, 89) };
+      gyroRef.current = { yaw: az, pitch: clamp(alt, -88, 89) };
       if (debug) setSensorInfo(`${fuente} · rumbo ${az.toFixed(0)}° · altura ${alt.toFixed(0)}° · descartadas ${raro} · enderezadas ${volteadas} · gravedad ${grav ? "sí" : "no"}`);
     };
 

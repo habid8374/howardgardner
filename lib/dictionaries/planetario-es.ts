@@ -33,6 +33,7 @@ export const planetarioEs = {
     close: "Cerrar",
     center: "Mirar aquí",
     full: "Pantalla completa",
+    ground: "Estás mirando el suelo. Sube el celular hacia el cielo.",
     exitFull: "Salir de pantalla completa",
     zoomIn: "Acercar",
     zoomOut: "Alejar",
