@@ -79,7 +79,7 @@ function DesktopGroup({
         <Link
           href={href(lang, group.page)}
           aria-current={active ? "page" : undefined}
-          className={`link inline-flex min-h-11 items-center whitespace-nowrap px-2 text-[0.93rem] xl:max-[1439px]:px-1 font-medium transition-colors hover:text-white ${active ? "text-white" : "text-white/80"}`}
+          className={`link inline-flex min-h-11 items-center whitespace-nowrap px-2 text-[0.93rem] xl:max-[1535px]:px-1 xl:max-[1535px]:text-[0.86rem] xl:max-[1365px]:text-[0.82rem] font-medium transition-colors hover:text-white ${active ? "text-white" : "text-white/80"}`}
         >
           {group.label}
         </Link>
@@ -97,7 +97,7 @@ function DesktopGroup({
         aria-expanded={open}
         aria-controls={id}
         onClick={onToggle}
-        className={`relative inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full px-2 text-[0.93rem] xl:max-[1439px]:px-1 font-medium transition-colors hover:text-white ${
+        className={`relative inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full px-2 text-[0.93rem] xl:max-[1535px]:px-1 xl:max-[1535px]:text-[0.86rem] xl:max-[1365px]:text-[0.82rem] font-medium transition-colors hover:text-white ${
           open ? "bg-white/10 text-white" : active ? "text-white" : "text-white/80"
         }`}
       >
@@ -225,7 +225,7 @@ export default function Header({ lang, t, mural = [] }: Props) {
         transition: "background-color 250ms ease, box-shadow 250ms ease",
       }}
     >
-      <div className="wrap flex h-[76px] items-center gap-4 xl:max-w-[1560px] xl:px-8 xl:max-[1439px]:gap-3 xl:max-[1439px]:px-4 2xl:gap-6">
+      <div className="wrap flex h-[76px] items-center gap-4 xl:max-w-[1560px] xl:px-8 xl:max-[1535px]:gap-3 xl:max-[1535px]:px-4 2xl:gap-6">
         <Link href={href(lang, "home")} className="flex min-h-11 flex-none items-center gap-3" aria-label={`${t.common.home}: Howard Gardner Bilingual School`}>
           <Image src="/howard_gardner_logo_sin_fondo.png" alt="" width={44} height={42} className="h-11 w-auto" />
           <span className="flex flex-col whitespace-nowrap leading-none">
@@ -253,31 +253,31 @@ export default function Header({ lang, t, mural = [] }: Props) {
           </ul>
         </nav>
 
-        <div className="ml-auto flex flex-none items-center gap-2.5 xl:ml-0 xl:max-[1439px]:gap-2">
+        <div className="ml-auto flex flex-none items-center gap-2.5 xl:ml-0 xl:max-[1535px]:gap-2">
           <button
             type="button"
             onClick={() => setSearchOpen(true)}
             aria-label={t.search.button}
             aria-haspopup="dialog"
             title={`${t.search.button} (Ctrl K)`}
-            className="max-[359px]:hidden inline-flex h-11 items-center gap-2 rounded-full border border-white/25 px-3 text-sm font-semibold text-white/90 transition-colors hover:border-gold hover:text-white min-[1600px]:px-4"
+            className="max-[359px]:hidden inline-flex h-11 items-center gap-2 rounded-full border border-white/25 px-3 text-sm font-semibold text-white/90 transition-colors hover:border-gold hover:text-white min-[1800px]:px-4"
           >
             <Search size={17} aria-hidden />
-            <span className="hidden min-[1600px]:inline">{t.search.button}</span>
+            <span className="hidden min-[1800px]:inline">{t.search.button}</span>
           </button>
           <Link
             href={href(lang, "pqrsf")}
             aria-current={currentPage === "pqrsf" ? "page" : undefined}
-            className={`hidden h-11 items-center gap-1.5 rounded-full border px-3.5 text-xs font-bold uppercase tracking-wider transition-colors md:inline-flex xl:max-[1439px]:px-3 ${
+            className={`hidden h-11 items-center gap-1.5 rounded-full border px-3.5 text-xs font-bold uppercase tracking-wider transition-colors md:inline-flex xl:max-[1535px]:w-11 xl:max-[1535px]:justify-center xl:max-[1535px]:px-0 ${
               currentPage === "pqrsf" ? "border-gold bg-gold text-ink" : "border-gold/60 text-gold hover:bg-gold hover:text-ink"
             }`}
           >
-            <MessageSquareText size={15} aria-hidden /> {t.common.pqrsf}
+            <MessageSquareText size={15} aria-hidden /> <span className="xl:max-[1535px]:sr-only">{t.common.pqrsf}</span>
           </Link>
           <div className="hidden md:block">
             <LangSwitch lang={lang} t={t} variant="bar" />
           </div>
-          <Link href={href(lang, "admissions", "preinscripcion")} className="btn btn-primary hidden !min-h-11 !px-5 !text-sm sm:inline-flex xl:max-[1439px]:!px-4">
+          <Link href={href(lang, "admissions", "preinscripcion")} className="btn btn-primary hidden !min-h-11 !px-5 !text-sm sm:inline-flex xl:max-[1535px]:!px-4">
             {t.common.enroll}
           </Link>
           <button

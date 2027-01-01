@@ -6,7 +6,7 @@
 // abre su ficha bilingüe, con la voz del planetario cuando está disponible.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import * as A from "astronomy-engine";
-import { Compass, Crosshair, Pause, Smartphone, Volume2, X as Cerrar } from "lucide-react";
+import { Compass, Crosshair, Maximize2, Minimize2, Minus, Pause, Plus, Smartphone, Volume2, X as Cerrar } from "lucide-react";
 import type { Lang } from "@/lib/i18n";
 import type { Dict } from "@/lib/dictionaries";
 import { CONSTELACIONES, ESTRELLAS, SABANALARGA } from "@/lib/estrellas";
@@ -70,6 +70,13 @@ export default function CieloInteractivo({ lang, c }: { lang: Lang; c: C }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const view = useRef({ yaw: 180, pitch: 30, fov: 90 });
+  // Acercamiento: el campo de visión base se divide por el zoom (1× a 6×)
+  const baseFov = useRef(90);
+  const zoomRef = useRef(1);
+  const [zoom, setZoomState] = useState(1);
+  const [full, setFull] = useState(false);
+  const pointers = useRef(new Map<number, { x: number; y: number }>());
+  const pinch = useRef<number | null>(null);
   const target = useRef<{ yaw: number; pitch: number } | null>(null);
   const gyroRef = useRef<{ yaw: number; pitch: number } | null>(null);
   const sky = useRef<Cielo | null>(null);
@@ -135,6 +142,7 @@ export default function CieloInteractivo({ lang, c }: { lang: Lang; c: C }) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     const { yaw, pitch, fov } = view.current;
+    const zf = zoomRef.current;
     const f = vec(pitch, yaw);
     const r: V3 = [Math.cos(yaw * RAD), -Math.sin(yaw * RAD), 0];
     const u: V3 = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]];
@@ -179,7 +187,7 @@ export default function CieloInteractivo({ lang, c }: { lang: Lang; c: C }) {
     for (const st of s.stars) {
       const p = proj(st.v);
       if (!p || p[0] < -20 || p[0] > W + 20 || p[1] < -20 || p[1] > H + 20) continue;
-      const rad = clamp(3.4 - st.mag * 0.62, 0.7, 4.6);
+      const rad = clamp(3.4 - st.mag * 0.62, 0.7, 4.6) * zf ** 0.25;
       ctx.globalAlpha = starAlpha;
       if (st.mag < 1.2) {
         const gl = ctx.createRadialGradient(p[0], p[1], 0, p[0], p[1], rad * 4);
@@ -215,7 +223,7 @@ export default function CieloInteractivo({ lang, c }: { lang: Lang; c: C }) {
     for (const pl of s.planets) {
       const p = proj(pl.v);
       if (!p) continue;
-      const rad = clamp(4.2 - pl.mag * 0.5, 3, 6.5);
+      const rad = clamp(4.2 - pl.mag * 0.5, 3, 6.5) * zf ** 0.45;
       const gl = ctx.createRadialGradient(p[0], p[1], 0, p[0], p[1], rad * 5);
       gl.addColorStop(0, pl.color + "aa");
       gl.addColorStop(1, pl.color + "00");
@@ -240,7 +248,7 @@ export default function CieloInteractivo({ lang, c }: { lang: Lang; c: C }) {
     // Luna con su fase
     const pm = proj(s.moon.v);
     if (pm) {
-      const R = 15;
+      const R = 15 * Math.min(5, zf ** 0.85);
       const gl = ctx.createRadialGradient(pm[0], pm[1], R * 0.6, pm[0], pm[1], R * 4);
       gl.addColorStop(0, `rgba(255,246,220,${0.35 * (0.4 + night * 0.6)})`);
       gl.addColorStop(1, "rgba(255,246,220,0)");
@@ -317,7 +325,8 @@ export default function CieloInteractivo({ lang, c }: { lang: Lang; c: C }) {
     };
     raf = requestAnimationFrame(loop);
     const ro = new ResizeObserver(() => {
-      view.current.fov = (wrapRef.current?.clientWidth ?? 800) < 640 ? 80 : 95;
+      baseFov.current = (wrapRef.current?.clientWidth ?? 800) < 640 ? 80 : 95;
+      view.current.fov = baseFov.current / zoomRef.current;
       dirty.current = true;
     });
     if (wrapRef.current) ro.observe(wrapRef.current);
@@ -334,6 +343,58 @@ export default function CieloInteractivo({ lang, c }: { lang: Lang; c: C }) {
     const t = { yaw: p.az, pitch: p.alt > 0 ? clamp(p.alt - low, -10, 80) : 12 - low / 2 };
     if (quiet) { view.current = { ...view.current, ...t }; dirty.current = true; } else target.current = t;
   }, [info]);
+
+  const zoomBy = useCallback((factor: number) => {
+    const z = clamp(zoomRef.current * factor, 1, 6);
+    zoomRef.current = z;
+    view.current.fov = baseFov.current / z;
+    setZoomState(Math.round(z * 10) / 10);
+    dirty.current = true;
+  }, []);
+
+  // Rueda del mouse: acerca en pantalla completa o con el gesto de pellizco del trackpad (ctrl)
+  useEffect(() => {
+    const cv = canvas.current;
+    if (!cv) return;
+    const onWheel = (e: WheelEvent) => {
+      if (!full && !e.ctrlKey) return;
+      e.preventDefault();
+      zoomBy(Math.exp(-e.deltaY * 0.0015));
+    };
+    cv.addEventListener("wheel", onWheel, { passive: false });
+    return () => cv.removeEventListener("wheel", onWheel);
+  }, [full, zoomBy]);
+
+  // Pantalla completa: la del navegador cuando existe; si no (iPhone), el cielo cubre la página
+  useEffect(() => {
+    const onChange = () => { if (!document.fullscreenElement) setFull(false); };
+    document.addEventListener("fullscreenchange", onChange);
+    return () => document.removeEventListener("fullscreenchange", onChange);
+  }, []);
+  useEffect(() => {
+    if (!full) return;
+    const prev = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setFull(false); };
+    window.addEventListener("keydown", onKey);
+    dirty.current = true;
+    return () => {
+      document.documentElement.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      dirty.current = true;
+    };
+  }, [full]);
+  const toggleFull = async () => {
+    const el = wrapRef.current;
+    if (full) {
+      if (document.fullscreenElement) await document.exitFullscreen().catch(() => {});
+      setFull(false);
+      return;
+    }
+    setFull(true);
+    if (el?.requestFullscreen) await el.requestFullscreen().catch(() => {});
+  };
 
   const elegir = (id: ObjId | null) => {
     audio.current?.pause();
@@ -369,13 +430,31 @@ export default function CieloInteractivo({ lang, c }: { lang: Lang; c: C }) {
     elegir(hit ? hit[0] : null);
   };
 
+  const distancia = () => {
+    const [a, b] = [...pointers.current.values()];
+    return Math.hypot(a.x - b.x, a.y - b.y);
+  };
   const onDown = (e: React.PointerEvent) => {
-    if (gyroRef.current) return;
     (e.target as Element).setPointerCapture(e.pointerId);
+    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.current.size === 2) {
+      // Dos dedos: pellizco para acercar o alejar
+      pinch.current = distancia();
+      if (drag.current) drag.current.moved = 99;
+      return;
+    }
+    if (gyroRef.current) return;
     drag.current = { x: e.clientX, y: e.clientY, moved: 0 };
     target.current = null;
   };
   const onMove = (e: React.PointerEvent) => {
+    if (pointers.current.has(e.pointerId)) pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.current.size === 2 && pinch.current) {
+      const dd = distancia();
+      zoomBy(dd / pinch.current);
+      pinch.current = dd;
+      return;
+    }
     const d = drag.current;
     if (!d) return;
     const dx = e.clientX - d.x, dy = e.clientY - d.y;
@@ -387,6 +466,9 @@ export default function CieloInteractivo({ lang, c }: { lang: Lang; c: C }) {
     dirty.current = true;
   };
   const onUp = (e: React.PointerEvent) => {
+    pointers.current.delete(e.pointerId);
+    if (pointers.current.size < 2) pinch.current = null;
+    if (pointers.current.size === 1) { drag.current = null; return; }
     const d = drag.current;
     drag.current = null;
     if (d && d.moved < 8) tocar(e.clientX, e.clientY);
@@ -398,6 +480,8 @@ export default function CieloInteractivo({ lang, c }: { lang: Lang; c: C }) {
     else if (e.key === "ArrowRight") v.yaw = wrap(v.yaw + step);
     else if (e.key === "ArrowUp") v.pitch = clamp(v.pitch + step, -10, 89);
     else if (e.key === "ArrowDown") v.pitch = clamp(v.pitch - step, -10, 89);
+    else if (e.key === "+" || e.key === "=") zoomBy(1.25);
+    else if (e.key === "-") zoomBy(0.8);
     else return;
     e.preventDefault();
     dirty.current = true;
@@ -463,22 +547,39 @@ export default function CieloInteractivo({ lang, c }: { lang: Lang; c: C }) {
           <p className="lead max-w-xl text-white/75">{c.lead}</p>
         </div>
 
-        <div ref={wrapRef} className="relative mt-10 h-[64svh] min-h-[380px] overflow-hidden rounded-[28px] ring-1 ring-white/10 lg:h-[min(76svh,720px)]">
+        <div ref={wrapRef} className={full
+          ? "fixed inset-0 z-[100] h-[100dvh] w-full overflow-hidden bg-ink"
+          : "relative mt-10 h-[64svh] min-h-[380px] overflow-hidden rounded-[28px] ring-1 ring-white/10 lg:h-[min(76svh,720px)]"}>
           <canvas ref={canvas} role="img" aria-label={c.canvas} tabIndex={0} onKeyDown={onKey}
-            onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={() => (drag.current = null)}
+            onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={(e) => { pointers.current.delete(e.pointerId); pinch.current = null; drag.current = null; }}
             className="h-full w-full cursor-grab touch-none outline-none focus-visible:ring-2 focus-visible:ring-gold active:cursor-grabbing" />
 
           {/* Controles */}
           <div className="pointer-events-none absolute inset-x-0 top-0 flex flex-wrap items-start justify-between gap-2 p-3 lg:p-4">
-            <p className="pointer-events-auto flex items-center gap-2 rounded-full bg-ink/70 px-3 py-1.5 text-xs font-semibold text-white/80 ring-1 ring-white/15 backdrop-blur-md">
+            <p className="pointer-events-auto hidden items-center gap-2 rounded-full bg-ink/70 px-3 py-1.5 sm:flex text-xs font-semibold text-white/80 ring-1 ring-white/15 backdrop-blur-md">
               <Compass size={14} aria-hidden className="text-gold" /> {c.hint}
             </p>
+            <div className="pointer-events-auto ml-auto flex items-center gap-2">
             {hasGyro && (
               <button type="button" onClick={toggleGyro} aria-pressed={gyro === "on"}
                 className={`pointer-events-auto flex min-h-10 items-center gap-2 rounded-full px-4 text-xs font-bold ring-1 backdrop-blur-md ${gyro === "on" ? "bg-gold text-ink ring-gold" : "bg-ink/70 text-white ring-white/20"}`}>
                 <Smartphone size={15} aria-hidden /> {gyro === "on" ? c.gyroOff : c.gyro}
               </button>
             )}
+              <button type="button" onClick={toggleFull} aria-pressed={full} aria-label={full ? c.exitFull : c.full} title={full ? c.exitFull : c.full}
+                className="grid h-10 w-10 place-items-center rounded-full bg-ink/70 text-white ring-1 ring-white/20 backdrop-blur-md hover:ring-gold">
+                {full ? <Minimize2 size={17} aria-hidden /> : <Maximize2 size={17} aria-hidden />}
+              </button>
+            </div>
+          </div>
+
+          {/* Acercar y alejar */}
+          <div className="absolute right-3 top-1/2 flex -translate-y-1/2 flex-col items-center gap-1 rounded-full bg-ink/70 p-1 ring-1 ring-white/15 backdrop-blur-md lg:right-4">
+            <button type="button" onClick={() => zoomBy(1.4)} disabled={zoom >= 6} aria-label={c.zoomIn} title={c.zoomIn}
+              className="grid h-10 w-10 place-items-center rounded-full text-white hover:bg-white/10 disabled:opacity-35"><Plus size={18} aria-hidden /></button>
+            <span className="font-[family-name:var(--font-mono-hud)] text-[0.65rem] text-gold" aria-live="polite">{zoom.toFixed(1).replace(".0", "")}×</span>
+            <button type="button" onClick={() => zoomBy(1 / 1.4)} disabled={zoom <= 1} aria-label={c.zoomOut} title={c.zoomOut}
+              className="grid h-10 w-10 place-items-center rounded-full text-white hover:bg-white/10 disabled:opacity-35"><Minus size={18} aria-hidden /></button>
           </div>
           {gyro === "denied" && <p role="status" className="absolute inset-x-3 top-16 rounded-xl bg-ink/85 p-3 text-sm text-white/85 ring-1 ring-white/15">{c.gyroDenied}</p>}
 

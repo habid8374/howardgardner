@@ -128,15 +128,15 @@ export default function PlanetarioPlaza({ lang, t, campuses }: Props) {
         </div>
       </section>
 
-      <section id="solicitar" className="section doodle-bg relative overflow-hidden bg-navy text-white">
+      <section id="solicitar" className="section relative overflow-hidden border-t border-line bg-paper-2 text-ink">
         <div className="wrap relative grid gap-10 lg:grid-cols-[1fr_1.3fr]">
           <div>
-            <p className="eyebrow text-gold">{f.eyebrow}</p>
+            <p className="eyebrow text-navy">{f.eyebrow}</p>
             <h2 className="h-section mt-5">{f.title}</h2>
-            <p className="lead mt-5 text-white/75">{f.lead}</p>
+            <p className="lead mt-5 text-muted">{f.lead}</p>
           </div>
 
-          <div className="rounded-[28px] bg-paper p-6 text-ink shadow-[0_30px_60px_-30px_rgba(0,0,0,0.6)] sm:p-8">
+          <div className="rounded-[28px] bg-white p-6 text-ink shadow-[0_30px_60px_-34px_rgba(12,22,49,0.45)] ring-1 ring-line sm:p-8">
             {sent ? (
               <div id="solicitud-ok" tabIndex={-1} role="status" className="outline-none">
                 <CheckCircle2 size={36} className="text-[#14857a]" aria-hidden />

@@ -69,7 +69,6 @@ export const en: Dict = {
         { label: "High School", page: "learning", hash: "media" },
         { label: "Bilingual program and Oxford Quality", page: "learning", hash: "bilinguismo" },
         { label: "Multiple intelligences", page: "learning", hash: "pedagogia" },
-        { label: "Planetarium", page: "planetarium", hash: "planetario" },
       ],
     },
     {
@@ -87,6 +86,16 @@ export const en: Dict = {
       items: [
         { label: "ICFES results", page: "achievements", hash: "resultados" },
         { label: "News", page: "achievements", hash: "noticias" },
+      ],
+    },
+    {
+      label: "Planetarium",
+      page: "planetarium",
+      items: [
+        { label: "Journey through the solar system", page: "planetarium", hash: "planetario" },
+        { label: "Tonight’s sky", page: "planetarium", hash: "cielo" },
+        { label: "The planetarium in the square", page: "planetarium", hash: "plaza" },
+        { label: "Request the planetarium", page: "planetarium", hash: "solicitar" },
       ],
     },
     { label: "Board", page: "mural", items: [] },
@@ -529,7 +538,7 @@ export const en: Dict = {
     learning: {
       title: ["From Nursery to 11th grade, ", "in two languages."], lead: "One path with the same team, from age one all the way to university.",
       path: ["Age 1", "6", "11", "17"],
-      items: { niveles: "All four stages at a glance", preescolar: "Nursery, Pre-K and Kindergarten · ages 1 to 5", primaria: "1st to 5th grade · strong foundations in two languages", secundaria: "6th to 9th grade · science, English and projects", media: "10th and 11th grade · Saber 11° and university", bilinguismo: "Oxford Quality from preschool", pedagogia: "Every child learns in their own way", planetario: "Tonight’s sky and the solar system" },
+      items: { niveles: "All four stages at a glance", preescolar: "Nursery, Pre-K and Kindergarten · ages 1 to 5", primaria: "1st to 5th grade · strong foundations in two languages", secundaria: "6th to 9th grade · science, English and projects", media: "10th and 11th grade · Saber 11° and university", bilinguismo: "Oxford Quality from preschool", pedagogia: "Every child learns in their own way" },
       feature: { img: "/menu/oxford.webp", tag: "Oxford Quality", title: "English with Oxford University Press resources", text: "See the bilingual program", page: "learning", hash: "bilinguismo" },
     },
     admissions: {
@@ -537,6 +546,12 @@ export const en: Dict = {
       stats: [["1–17", "ages"], ["A+", "ICFES 2026"], ["2027", "open"]],
       items: { proceso: "How to join, step by step", preinscripcion: "Online form in 4 steps", preguntas: "Grades, fees, hours and more" },
       feature: { img: "/menu/proceso.webp", tag: "Admissions", title: "How the 2027 admission process works", text: "Pre-enroll my child", page: "admissions", hash: "preinscripcion" },
+    },
+    planetarium: {
+      title: ["The sky is a classroom ", "too."], lead: "Our planetarium, at school and in Sabanalarga’s town square.",
+      stats: [["8", "narrated objects"], ["2", "languages"], ["2026", "in the square"]],
+      items: { planetario: "From the square to Saturn, as you scroll", cielo: "Real stars and planets, from your phone", plaza: "The December event and our equipment", solicitar: "For neighborhood boards, town halls and schools" },
+      feature: { img: "/menu/planetario.webp", tag: "December 2026", title: "We took the telescopes to the square", text: "Request the planetarium", page: "planetarium", hash: "solicitar" },
     },
     achievements: {
       title: ["Results that ", "speak for them."], lead: "ICFES ranks us as the only A+ school in Sabanalarga.",
@@ -558,7 +573,7 @@ export const en: Dict = {
       all: "See the whole section",
       call: "Call",
       whatsapp: "WhatsApp",
-      tiles: { about: "Our story and principal", learning: "Nursery to 11th grade", admissions: "2027 enrollment is open", achievements: "The only A+ in Sabanalarga", mural: "Photos, events and notices", contact: "Campuses, feedback and status" },
+      tiles: { about: "Our story and principal", learning: "Nursery to 11th grade", admissions: "2027 enrollment is open", achievements: "The only A+ in Sabanalarga", planetarium: "The sky from your phone", mural: "Photos, events and notices", contact: "Campuses, feedback and status" },
     },
   },
 
@@ -613,6 +628,7 @@ export const en: Dict = {
       { label: "Who we are", page: "about" },
       { label: "Learning", page: "learning" },
       { label: "Achievements", page: "achievements" },
+      { label: "Planetarium", page: "planetarium" },
       { label: "Admissions 2027", page: "admissions" },
       { label: "Contact", page: "contact" },
       { label: "Requests & complaints", page: "pqrsf" },

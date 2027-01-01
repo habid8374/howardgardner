@@ -68,7 +68,6 @@ export const es = {
         { label: "Media Académica", page: "learning", hash: "media" },
         { label: "Bilingüismo y Oxford Quality", page: "learning", hash: "bilinguismo" },
         { label: "Inteligencias múltiples", page: "learning", hash: "pedagogia" },
-        { label: "Planetario", page: "planetarium", hash: "planetario" },
       ],
     },
     {
@@ -86,6 +85,16 @@ export const es = {
       items: [
         { label: "Resultados ICFES", page: "achievements", hash: "resultados" },
         { label: "Noticias y logros", page: "achievements", hash: "noticias" },
+      ],
+    },
+    {
+      label: "Planetario",
+      page: "planetarium",
+      items: [
+        { label: "Viaje por el sistema solar", page: "planetarium", hash: "planetario" },
+        { label: "El cielo de esta noche", page: "planetarium", hash: "cielo" },
+        { label: "El planetario en la plaza", page: "planetarium", hash: "plaza" },
+        { label: "Solicitar el planetario", page: "planetarium", hash: "solicitar" },
       ],
     },
     { label: "Mural", page: "mural", items: [] },
@@ -528,7 +537,7 @@ export const es = {
     learning: {
       title: ["De Párvulos a 11°, ", "en dos idiomas."], lead: "Un mismo camino con el mismo equipo, desde el primer año hasta la universidad.",
       path: ["1 año", "6", "11", "17"],
-      items: { niveles: "Los cuatro niveles, de un vistazo", preescolar: "Párvulos, Prejardín, Jardín y Transición · 1 a 5 años", primaria: "1° a 5° · bases sólidas en dos idiomas", secundaria: "6° a 9° · ciencia, inglés y proyectos", media: "10° y 11° · Saber 11° y universidad", bilinguismo: "Oxford Quality desde preescolar", pedagogia: "Cada niño aprende a su manera", planetario: "El cielo de esta noche y el sistema solar" },
+      items: { niveles: "Los cuatro niveles, de un vistazo", preescolar: "Párvulos, Prejardín, Jardín y Transición · 1 a 5 años", primaria: "1° a 5° · bases sólidas en dos idiomas", secundaria: "6° a 9° · ciencia, inglés y proyectos", media: "10° y 11° · Saber 11° y universidad", bilinguismo: "Oxford Quality desde preescolar", pedagogia: "Cada niño aprende a su manera" },
       feature: { img: "/menu/oxford.webp", tag: "Oxford Quality", title: "Inglés con recursos de Oxford University Press", text: "Conoce el programa bilingüe", page: "learning", hash: "bilinguismo" },
     },
     admissions: {
@@ -536,6 +545,12 @@ export const es = {
       stats: [["1–17", "años"], ["A+", "ICFES 2026"], ["2027", "abiertas"]],
       items: { proceso: "Los pasos para ingresar, explicados", preinscripcion: "Formulario en línea en 4 pasos", preguntas: "Grados, costos, horarios y más" },
       feature: { img: "/menu/proceso.webp", tag: "Admisiones", title: "Así es el proceso de admisión 2027", text: "Preinscribir a mi hijo", page: "admissions", hash: "preinscripcion" },
+    },
+    planetarium: {
+      title: ["El cielo también ", "es un aula."], lead: "Nuestro planetario, en el colegio y en la plaza de Sabanalarga.",
+      stats: [["8", "astros con voz"], ["2", "idiomas"], ["2026", "en la plaza"]],
+      items: { planetario: "De la plaza a Saturno, con el scroll", cielo: "Estrellas y planetas reales, desde tu celular", plaza: "El evento de diciembre y nuestros equipos", solicitar: "Para juntas, alcaldías y colegios" },
+      feature: { img: "/menu/planetario.webp", tag: "Diciembre 2026", title: "Llevamos los telescopios a la plaza", text: "Solicita el planetario", page: "planetarium", hash: "solicitar" },
     },
     achievements: {
       title: ["Resultados que ", "hablan por ellos."], lead: "El ICFES nos ubica como el único colegio A+ de Sabanalarga.",
@@ -557,7 +572,7 @@ export const es = {
       all: "Ver toda la sección",
       call: "Llamar",
       whatsapp: "WhatsApp",
-      tiles: { about: "Historia y rector", learning: "De Párvulos a 11°", admissions: "Inscripciones 2027 abiertas", achievements: "Único A+ de Sabanalarga", mural: "Fotos, eventos y avisos", contact: "Sedes, PQRSF y radicado" },
+      tiles: { about: "Historia y rector", learning: "De Párvulos a 11°", admissions: "Inscripciones 2027 abiertas", achievements: "Único A+ de Sabanalarga", planetarium: "El cielo desde tu celular", mural: "Fotos, eventos y avisos", contact: "Sedes, PQRSF y radicado" },
     },
   },
 
@@ -612,6 +627,7 @@ export const es = {
       { label: "Quiénes somos", page: "about" },
       { label: "Aprendizaje", page: "learning" },
       { label: "Reconocimientos", page: "achievements" },
+      { label: "Planetario", page: "planetarium" },
       { label: "Admisiones 2027", page: "admissions" },
       { label: "Contacto", page: "contact" },
       { label: "PQRSF", page: "pqrsf" },

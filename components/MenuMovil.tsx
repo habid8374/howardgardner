@@ -14,11 +14,11 @@ type MegaEntry = { title: string[]; lead: string; items: Record<string, string>;
 // Imagen de cada tarjeta
 const IMG: Record<string, string> = {
   about: "/menu/visita.webp", learning: "/menu/oxford.webp", admissions: "/menu/proceso.webp",
-  achievements: "/menu/aplus.webp", mural: "/mural/tablero-m.webp", contact: "/menu/puertas.webp",
+  achievements: "/menu/aplus.webp", mural: "/mural/tablero-m.webp", planetarium: "/menu/planetario.webp", contact: "/menu/puertas.webp",
 };
 // Orden y tamaño: Admisiones y Reconocimientos ocupan todo el ancho
-const ORDER = ["admissions", "about", "learning", "achievements", "mural", "contact"];
-const WIDE = new Set(["admissions", "achievements"]);
+const ORDER = ["admissions", "about", "learning", "achievements", "mural", "contact", "planetarium"];
+const WIDE = new Set(["admissions", "achievements", "planetarium"]);
 
 export default function MenuMovil({ lang, t, nav, onNavigate, onSearch, langSwitch }: {
   lang: Lang; t: T; nav: NavGroup[]; onNavigate: () => void; onSearch: () => void; langSwitch: ReactNode;
