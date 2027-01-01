@@ -75,6 +75,7 @@ export default function CieloInteractivo({ lang, c }: { lang: Lang; c: C }) {
   const zoomRef = useRef(1);
   const [zoom, setZoomState] = useState(1);
   const [full, setFull] = useState(false);
+  const [sensorInfo, setSensorInfo] = useState("");
   const pointers = useRef(new Map<number, { x: number; y: number }>());
   const pinch = useRef<number | null>(null);
   const target = useRef<{ yaw: number; pitch: number } | null>(null);
@@ -487,13 +488,42 @@ export default function CieloInteractivo({ lang, c }: { lang: Lang; c: C }) {
     dirty.current = true;
   };
 
-  // Movimiento del celular: se calcula hacia dónde apunta la cámara de atrás con la rotación
-  // completa del teléfono (no ángulo por ángulo, que salta cuando el celular está vertical)
-  // y se suaviza para que el cielo no tiemble.
+  // Movimiento del celular. Se calcula hacia dónde apunta la cámara de atrás con la rotación
+  // completa del teléfono (no ángulo por ángulo, que salta al pasar por la vertical).
+  // En Android se usa el sensor de orientación de Chrome (más estable); si no existe, los
+  // eventos del navegador. Las lecturas sueltas que se salen de lo normal se descartan
+  // y el movimiento se suaviza.
   useEffect(() => {
     if (gyro !== "on") { gyroRef.current = null; return; }
     let smooth: V3 | null = null;
+    let raro = 0;
     let offset: number | null = null; // iPhone: corrige el norte con la brújula
+    const debug = new URLSearchParams(location.search).has("sensor");
+
+    const aplicar = (d: V3, fuente: string) => {
+      const n0 = Math.hypot(...d);
+      if (!isFinite(n0) || n0 < 0.5) return;
+      d = [d[0] / n0, d[1] / n0, d[2] / n0];
+      if (smooth) {
+        const ang = Math.acos(clamp(dot(d, smooth), -1, 1)) / RAD;
+        // Un salto grande en una sola lectura es ruido del sensor; si se repite, es real
+        if (ang > 28 && raro < 5) { raro++; return; }
+        raro = 0;
+        const k = clamp(ang / 25, 0.06, 0.5);
+        smooth = [smooth[0] + (d[0] - smooth[0]) * k, smooth[1] + (d[1] - smooth[1]) * k, smooth[2] + (d[2] - smooth[2]) * k];
+        const n = Math.hypot(...smooth) || 1;
+        smooth = [smooth[0] / n, smooth[1] / n, smooth[2] / n];
+      } else smooth = d;
+      const v = smooth;
+      const alt = Math.asin(clamp(v[2], -1, 1)) / RAD;
+      const prev = gyroRef.current;
+      // Mirando casi al cénit el rumbo no está definido: se conserva el anterior
+      const az = Math.hypot(v[0], v[1]) < 0.06 && prev ? prev.yaw : wrap(Math.atan2(v[0], v[1]) / RAD);
+      gyroRef.current = { yaw: az, pitch: clamp(alt, -10, 89) };
+      if (debug) setSensorInfo(`${fuente} · rumbo ${az.toFixed(0)}° · altura ${alt.toFixed(0)}° · descartadas ${raro}`);
+    };
+
+    // Eventos del navegador (iPhone y respaldo)
     const handler = (e: DeviceOrientationEvent & { webkitCompassHeading?: number }) => {
       if (e.alpha == null || e.beta == null || e.gamma == null) return;
       let alpha = e.alpha;
@@ -503,22 +533,46 @@ export default function CieloInteractivo({ lang, c }: { lang: Lang; c: C }) {
         offset = off;
         alpha = e.alpha + offset;
       }
-      const a = alpha * RAD, b = e.beta * RAD, g = e.gamma * RAD;
-      const cA = Math.cos(a), sA = Math.sin(a), cB = Math.cos(b), sB = Math.sin(b), cG = Math.cos(g), sG = Math.sin(g);
-      // Dirección de la cámara de atrás en coordenadas del lugar (x este, y norte, z arriba)
-      const d: V3 = [-(cA * sG + sA * sB * cG), -(sA * sG - cA * sB * cG), -cB * cG];
-      smooth = smooth ? [smooth[0] * 0.8 + d[0] * 0.2, smooth[1] * 0.8 + d[1] * 0.2, smooth[2] * 0.8 + d[2] * 0.2] : d;
-      const n = Math.hypot(...smooth) || 1;
-      const v: V3 = [smooth[0] / n, smooth[1] / n, smooth[2] / n];
-      const alt = Math.asin(clamp(v[2], -1, 1)) / RAD;
-      const prev = gyroRef.current;
-      // Mirando casi al cénit el rumbo no está definido: se conserva el anterior
-      const az = Math.hypot(v[0], v[1]) < 0.05 && prev ? prev.yaw : wrap(Math.atan2(v[0], v[1]) / RAD);
-      gyroRef.current = { yaw: az, pitch: clamp(alt, -10, 89) };
+      const A = alpha * RAD, B = e.beta * RAD, G = e.gamma * RAD;
+      const cA = Math.cos(A), sA = Math.sin(A), cB = Math.cos(B), sB = Math.sin(B), cG = Math.cos(G), sG = Math.sin(G);
+      aplicar([-(cA * sG + sA * sB * cG), -(sA * sG - cA * sB * cG), -cB * cG], "eventos");
     };
     const ev = "ondeviceorientationabsolute" in window ? "deviceorientationabsolute" : "deviceorientation";
-    window.addEventListener(ev, handler as EventListener);
-    return () => { window.removeEventListener(ev, handler as EventListener); gyroRef.current = null; };
+    let usandoEventos = false;
+    const usarEventos = () => {
+      if (usandoEventos) return;
+      usandoEventos = true;
+      window.addEventListener(ev, handler as EventListener);
+    };
+
+    // Sensor de orientación (Chrome en Android): entrega la rotación sin ángulos intermedios
+    type Sensor = EventTarget & { quaternion?: number[]; start: () => void; stop: () => void };
+    const Ctor = (window as unknown as { AbsoluteOrientationSensor?: new (o: object) => Sensor }).AbsoluteOrientationSensor;
+    let sensor: Sensor | null = null;
+    let llego = false;
+    let espera = 0;
+    if (Ctor) {
+      try {
+        sensor = new Ctor({ frequency: 60, referenceFrame: "device" });
+        sensor.addEventListener("reading", () => {
+          const q = sensor?.quaternion;
+          if (!q) return;
+          llego = true;
+          const [x, y, z, w] = q;
+          aplicar([-2 * (x * z + w * y), -2 * (y * z - w * x), -(1 - 2 * (x * x + y * y))], "sensor");
+        });
+        sensor.addEventListener("error", () => { sensor?.stop(); sensor = null; usarEventos(); });
+        sensor.start();
+        espera = window.setTimeout(() => { if (!llego) { sensor?.stop(); sensor = null; usarEventos(); } }, 1200);
+      } catch { sensor = null; usarEventos(); }
+    } else usarEventos();
+
+    return () => {
+      clearTimeout(espera);
+      sensor?.stop();
+      window.removeEventListener(ev, handler as EventListener);
+      gyroRef.current = null;
+    };
   }, [gyro]);
 
   const toggleGyro = async () => {
@@ -602,6 +656,7 @@ export default function CieloInteractivo({ lang, c }: { lang: Lang; c: C }) {
             <button type="button" onClick={() => zoomBy(1 / 1.4)} disabled={zoom <= 1} aria-label={c.zoomOut} title={c.zoomOut}
               className="grid h-10 w-10 place-items-center rounded-full text-white hover:bg-white/10 disabled:opacity-35"><Minus size={18} aria-hidden /></button>
           </div>
+          {sensorInfo && gyro === "on" && <p className="absolute inset-x-3 bottom-3 rounded-lg bg-black/70 p-2 font-mono text-[11px] text-white">{sensorInfo}</p>}
           {gyro === "denied" && <p role="status" className="absolute inset-x-3 top-16 rounded-xl bg-ink/85 p-3 text-sm text-white/85 ring-1 ring-white/15">{c.gyroDenied}</p>}
 
           {/* Ficha del astro elegido */}
