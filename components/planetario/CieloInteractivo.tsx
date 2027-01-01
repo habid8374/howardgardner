@@ -15,8 +15,8 @@ type C = Dict["planetarium"]["cielo"];
 type ObjId = keyof C["objects"];
 
 // Voces grabadas con ElevenLabs: /planetario/voz/{idioma}-{id}.mp3
-// TODO: agregar aquí cada id cuando su audio esté en public/planetario/voz/
-const VOCES = new Set<string>([]);
+// Para agregar una voz nueva: guardar los dos archivos (es y en) y sumar su id aquí
+const VOCES = new Set<string>(["luna", "venus", "marte", "jupiter", "saturno", "orion", "cruz", "escorpion"]);
 
 const PLANETAS: { id: ObjId; body: A.Body; color: string }[] = [
   { id: "venus", body: A.Body.Venus, color: "#fff6d8" },
