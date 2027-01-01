@@ -314,7 +314,7 @@ export default function CieloInteractivo({ lang, c }: { lang: Lang; c: C }) {
         let dy = wrap(t.yaw - v.yaw);
         if (dy > 180) dy -= 360;
         const dp = t.pitch - v.pitch;
-        const k = gyroRef.current ? 0.25 : 0.12;
+        const k = gyroRef.current ? 0.35 : 0.12;
         v.yaw = wrap(v.yaw + dy * k);
         v.pitch += dp * k;
         if (!gyroRef.current && Math.abs(dy) < 0.05 && Math.abs(dp) < 0.05) target.current = null;
@@ -487,13 +487,34 @@ export default function CieloInteractivo({ lang, c }: { lang: Lang; c: C }) {
     dirty.current = true;
   };
 
-  // Movimiento del celular
+  // Movimiento del celular: se calcula hacia dónde apunta la cámara de atrás con la rotación
+  // completa del teléfono (no ángulo por ángulo, que salta cuando el celular está vertical)
+  // y se suaviza para que el cielo no tiemble.
   useEffect(() => {
     if (gyro !== "on") { gyroRef.current = null; return; }
+    let smooth: V3 | null = null;
+    let offset: number | null = null; // iPhone: corrige el norte con la brújula
     const handler = (e: DeviceOrientationEvent & { webkitCompassHeading?: number }) => {
-      if (e.alpha == null || e.beta == null) return;
-      const heading = e.webkitCompassHeading ?? wrap(360 - e.alpha);
-      gyroRef.current = { yaw: heading, pitch: clamp(e.beta - 90, -10, 89) };
+      if (e.alpha == null || e.beta == null || e.gamma == null) return;
+      let alpha = e.alpha;
+      if (typeof e.webkitCompassHeading === "number" && e.webkitCompassHeading >= 0) {
+        let off = wrap(360 - e.webkitCompassHeading - e.alpha);
+        if (offset !== null) { let dd = off - offset; if (dd > 180) dd -= 360; if (dd < -180) dd += 360; off = wrap(offset + dd * 0.05); }
+        offset = off;
+        alpha = e.alpha + offset;
+      }
+      const a = alpha * RAD, b = e.beta * RAD, g = e.gamma * RAD;
+      const cA = Math.cos(a), sA = Math.sin(a), cB = Math.cos(b), sB = Math.sin(b), cG = Math.cos(g), sG = Math.sin(g);
+      // Dirección de la cámara de atrás en coordenadas del lugar (x este, y norte, z arriba)
+      const d: V3 = [-(cA * sG + sA * sB * cG), -(sA * sG - cA * sB * cG), -cB * cG];
+      smooth = smooth ? [smooth[0] * 0.8 + d[0] * 0.2, smooth[1] * 0.8 + d[1] * 0.2, smooth[2] * 0.8 + d[2] * 0.2] : d;
+      const n = Math.hypot(...smooth) || 1;
+      const v: V3 = [smooth[0] / n, smooth[1] / n, smooth[2] / n];
+      const alt = Math.asin(clamp(v[2], -1, 1)) / RAD;
+      const prev = gyroRef.current;
+      // Mirando casi al cénit el rumbo no está definido: se conserva el anterior
+      const az = Math.hypot(v[0], v[1]) < 0.05 && prev ? prev.yaw : wrap(Math.atan2(v[0], v[1]) / RAD);
+      gyroRef.current = { yaw: az, pitch: clamp(alt, -10, 89) };
     };
     const ev = "ondeviceorientationabsolute" in window ? "deviceorientationabsolute" : "deviceorientation";
     window.addEventListener(ev, handler as EventListener);
