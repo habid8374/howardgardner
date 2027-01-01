@@ -255,7 +255,7 @@ export const en: Dict = {
     titleAlt: ["Español e inglés, ", "todos los días."],
     switchLang: "See the title in Spanish",
     phrasesTitle: "What a school day sounds like",
-    phrasesHint: "Tap a phrase to hear it in Spanish.",
+    phrasesHint: "Tap a phrase to hear it in Spanish. On a phone, swipe to see more.",
     listenIn: "Listen in",
     phrases: [
       { id: "a-jugar", es: "¡A jugar y aprender!", en: "Let's play and learn!" },

@@ -254,7 +254,7 @@ export const es = {
     titleAlt: ["Spanish and English, ", "every day."],
     switchLang: "Ver el título en inglés",
     phrasesTitle: "Así suena un día en el colegio",
-    phrasesHint: "Toca una frase para oírla en inglés.",
+    phrasesHint: "Toca una frase para oírla en inglés. En el celular, desliza para ver más.",
     listenIn: "Escuchar en",
     phrases: [
       { id: "a-jugar", es: "¡A jugar y aprender!", en: "Let's play and learn!" },

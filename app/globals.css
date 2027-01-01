@@ -359,3 +359,7 @@ dialog.admin-drawer[open] { animation: drawer-in 280ms var(--ease-drawer); }
 /* Figuras escolares sobre fondo claro: el mismo dibujo, en tinta azul muy tenue */
 .doodle-claro::before { filter: brightness(0) invert(11%) sepia(40%) saturate(2200%) hue-rotate(210deg); opacity: 0.07; }
 @media (max-width: 767px) { .doodle-claro::before { opacity: 0.065; } }
+/* Onda de voz de las frases: en reposo, la silueta; sonando, la mueve la voz (o un pulso si no hay análisis) */
+.onda i { transform: scaleY(var(--h)); transform-origin: 50% 50%; opacity: 0.55; transition: transform 0.12s linear, opacity 0.3s ease; }
+.onda-viva i { opacity: 1; }
+.frase:hover .onda i { opacity: 0.85; }
