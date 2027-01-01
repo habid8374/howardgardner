@@ -75,7 +75,6 @@ export default function CieloInteractivo({ lang, c }: { lang: Lang; c: C }) {
   const zoomRef = useRef(1);
   const [zoom, setZoomState] = useState(1);
   const [full, setFull] = useState(false);
-  const [sensorInfo, setSensorInfo] = useState("");
   const pointers = useRef(new Map<number, { x: number; y: number }>());
   const pinch = useRef<number | null>(null);
   const target = useRef<{ yaw: number; pitch: number } | null>(null);
@@ -505,7 +504,6 @@ export default function CieloInteractivo({ lang, c }: { lang: Lang; c: C }) {
     let smooth: V3 | null = null;
     let raro = 0;
     let offset: number | null = null; // iPhone: corrige el norte con la brújula
-    const debug = new URLSearchParams(location.search).has("sensor");
     // Gravedad: dice sin confusión si la cámara de atrás apunta arriba o abajo
     let grav: V3 | null = null;
     const onMotion = (e: DeviceMotionEvent) => {
@@ -521,11 +519,10 @@ export default function CieloInteractivo({ lang, c }: { lang: Lang; c: C }) {
       grav = grav ? [grav[0] * 0.85 + g[0] * 0.15, grav[1] * 0.85 + g[1] * 0.15, grav[2] * 0.85 + g[2] * 0.15] : g;
     };
     window.addEventListener("devicemotion", onMotion);
-    let volteadas = 0;
     let ejeLargo = 0;
     const ios = typeof (DeviceMotionEvent as unknown as { requestPermission?: unknown }).requestPermission === "function";
 
-    const aplicar = (d: V3, fuente: string) => {
+    const aplicar = (d: V3) => {
       const n0 = Math.hypot(...d);
       if (!isFinite(n0) || n0 < 0.5) return;
       d = [d[0] / n0, d[1] / n0, d[2] / n0];
@@ -535,7 +532,7 @@ export default function CieloInteractivo({ lang, c }: { lang: Lang; c: C }) {
         const signo = ejeLargo !== 0 ? Math.sign(ejeLargo) : ios ? -1 : 1;
         const altG = Math.asin(clamp(-signo * gz, -1, 1));
         // Algunos celulares entregan a ratos la dirección contraria: se endereza
-        if (Math.abs(altG) > 0.1 && Math.sign(d[2]) !== Math.sign(altG)) { d = [-d[0], -d[1], -d[2]]; volteadas++; }
+        if (Math.abs(altG) > 0.1 && Math.sign(d[2]) !== Math.sign(altG)) { d = [-d[0], -d[1], -d[2]]; }
         const h = Math.hypot(d[0], d[1]);
         if (h > 0.05) d = [(d[0] / h) * Math.cos(altG), (d[1] / h) * Math.cos(altG), Math.sin(altG)];
       }
@@ -555,7 +552,6 @@ export default function CieloInteractivo({ lang, c }: { lang: Lang; c: C }) {
       // Mirando casi al cénit el rumbo no está definido: se conserva el anterior
       const az = Math.hypot(v[0], v[1]) < 0.06 && prev ? prev.yaw : wrap(Math.atan2(v[0], v[1]) / RAD);
       gyroRef.current = { yaw: az, pitch: clamp(alt, -88, 89) };
-      if (debug) setSensorInfo(`${fuente} · rumbo ${az.toFixed(0)}° · altura ${alt.toFixed(0)}° · descartadas ${raro} · enderezadas ${volteadas} · gravedad ${grav ? (ejeLargo >= 0 ? "normal" : "invertida") : "no"}`);
     };
 
     // Eventos del navegador (iPhone y respaldo)
@@ -570,7 +566,7 @@ export default function CieloInteractivo({ lang, c }: { lang: Lang; c: C }) {
       }
       const A = alpha * RAD, B = e.beta * RAD, G = e.gamma * RAD;
       const cA = Math.cos(A), sA = Math.sin(A), cB = Math.cos(B), sB = Math.sin(B), cG = Math.cos(G), sG = Math.sin(G);
-      aplicar([-(cA * sG + sA * sB * cG), -(sA * sG - cA * sB * cG), -cB * cG], "eventos");
+      aplicar([-(cA * sG + sA * sB * cG), -(sA * sG - cA * sB * cG), -cB * cG]);
     };
     const ev = "ondeviceorientationabsolute" in window ? "deviceorientationabsolute" : "deviceorientation";
     let usandoEventos = false;
@@ -594,7 +590,7 @@ export default function CieloInteractivo({ lang, c }: { lang: Lang; c: C }) {
           if (!q) return;
           llego = true;
           const [x, y, z, w] = q;
-          aplicar([-2 * (x * z + w * y), -2 * (y * z - w * x), -(1 - 2 * (x * x + y * y))], "sensor");
+          aplicar([-2 * (x * z + w * y), -2 * (y * z - w * x), -(1 - 2 * (x * x + y * y))]);
         });
         sensor.addEventListener("error", () => { sensor?.stop(); sensor = null; usarEventos(); });
         sensor.start();
@@ -694,7 +690,6 @@ export default function CieloInteractivo({ lang, c }: { lang: Lang; c: C }) {
             <button type="button" onClick={() => zoomBy(1 / 1.4)} disabled={zoom <= 1} aria-label={c.zoomOut} title={c.zoomOut}
               className="grid h-10 w-10 place-items-center rounded-full text-white hover:bg-white/10 disabled:opacity-35"><Minus size={18} aria-hidden /></button>
           </div>
-          {sensorInfo && gyro === "on" && <p className="absolute inset-x-3 bottom-3 rounded-lg bg-black/70 p-2 font-mono text-[11px] text-white">{sensorInfo}</p>}
           {gyro === "denied" && <p role="status" className="absolute inset-x-3 top-16 rounded-xl bg-ink/85 p-3 text-sm text-white/85 ring-1 ring-white/15">{c.gyroDenied}</p>}
 
           {/* Ficha del astro elegido */}
