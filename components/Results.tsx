@@ -4,6 +4,7 @@
 import type { Dict } from "@/lib/dictionaries";
 import CifraSube from "./CifraSube";
 import Podio from "./Podio";
+import ColegioLinea from "./ColegioLinea";
 
 function desde(n: string, d: string) {
   return /^\d+(°|st|nd|rd|th)$/.test(n) ? Number(d.match(/\d{3}/)?.[0] ?? 0) : 0;
@@ -14,7 +15,7 @@ export default function Results({ t }: { t: Dict }) {
   const ring = `${r.bigAria} · ${r.bigLabel.join(" ")} · `.toUpperCase();
 
   return (
-    <section id="resultados" className="section relative z-[1] overflow-hidden bg-paper">
+    <section id="resultados" className="doodle-bg doodle-claro section relative z-[1] overflow-hidden bg-paper">
       <div aria-hidden className="pointer-events-none absolute -right-40 top-10 h-[560px] w-[560px] rounded-full bg-[radial-gradient(closest-side,rgba(227,178,60,0.2),transparent)]" />
 
       <div className="wrap relative">
@@ -59,6 +60,8 @@ export default function Results({ t }: { t: Dict }) {
 
         {/* Podio del Saber 11° */}
         <div className="doodle-bg relative mt-14 overflow-hidden rounded-[28px] bg-[linear-gradient(160deg,var(--navy-2),var(--ink))] px-5 pb-0 pt-8 text-white shadow-[0_30px_60px_-30px_rgba(12,22,49,0.7)] sm:px-10 sm:pt-10">
+          {/* El frente del colegio, en línea dorada, como escenario del podio */}
+          <ColegioLinea className="pointer-events-none absolute inset-x-0 bottom-2 mx-auto w-[min(1100px,150%)] max-w-none -translate-x-[0%] text-gold/40 [mask-image:linear-gradient(to_top,#000_35%,transparent_95%)] max-sm:left-1/2 max-sm:w-[190%] max-sm:-translate-x-1/2" />
           <div className="relative grid gap-3 lg:grid-cols-[1fr_1.4fr] lg:items-end lg:gap-12">
             <div className="lg:pb-10">
               <h3 className="font-display text-[1.7rem] leading-tight sm:text-[2.1rem]">{r.areasTitle}</h3>

@@ -13,7 +13,7 @@ export default function Faq({ t }: { t: Dict }) {
   };
 
   return (
-    <section id="preguntas" className="section bg-paper">
+    <section id="preguntas" className="doodle-bg doodle-claro section bg-paper">
       <div className="wrap grid grid-cols-1 gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
         <div>
           <p className="eyebrow text-navy">{f.eyebrow}</p>

@@ -9,7 +9,7 @@ import { FrasesBilingues, TituloDosIdiomas } from "./FrasesBilingues";
 export default function Bilingual({ t, lang, claro = false }: { t: Dict; lang: "es" | "en"; claro?: boolean }) {
   const b = t.bilingual;
   return (
-    <section id="bilinguismo" className={claro ? "section bg-paper text-ink" : "doodle-bg doodle-full section bg-navy text-white"}>
+    <section id="bilinguismo" className={claro ? "doodle-bg doodle-claro section bg-paper text-ink" : "doodle-bg doodle-full section bg-navy text-white"}>
       <div className="wrap">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:items-center lg:gap-16">
           <div>

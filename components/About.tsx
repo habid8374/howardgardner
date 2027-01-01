@@ -4,7 +4,7 @@ import type { Dict } from "@/lib/dictionaries";
 export default function About({ t }: { t: Dict }) {
   const a = t.about;
   return (
-    <section id="historia" className="section bg-paper">
+    <section id="historia" className="doodle-bg doodle-claro section bg-paper">
       <div className="wrap grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-20">
         <div>
           <p className="eyebrow text-navy">{a.eyebrow}</p>

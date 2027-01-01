@@ -37,7 +37,7 @@ export default function Podio({ areas, primero, segundo, caption }: { areas: Are
         <span aria-hidden className="absolute inset-[4px] rounded-full ring-1 ring-ink/25 sm:inset-[5px]" />
         <span className="h-display relative text-[1.3rem] leading-none tracking-tight text-ink/85 sm:text-[1.65rem]">{a.sigla}</span>
       </span>
-      <span className="mt-2.5 max-w-full text-[0.7rem] font-semibold leading-tight text-white [overflow-wrap:anywhere] sm:text-[0.95rem]">{a.area}</span>
+      <span className="mt-2.5 max-w-full text-[0.66rem] font-semibold leading-tight text-white sm:text-[0.95rem]">{a.area}</span>
     </li>
   );
 

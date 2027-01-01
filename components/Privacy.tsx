@@ -10,7 +10,7 @@ const fill = (s: string) =>
 export default function Privacy({ t }: { lang: Lang; t: Dict }) {
   const p = t.privacy;
   return (
-    <div className="bg-paper pt-[76px]">
+    <div className="doodle-bg doodle-claro bg-paper pt-[76px]">
       <article className="wrap max-w-3xl py-16 text-[1.02rem] leading-relaxed text-ink">
         <p className="eyebrow text-navy">{p.eyebrow}</p>
         <h1 className="h-section mt-5">{p.title}</h1>

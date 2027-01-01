@@ -34,7 +34,7 @@ export default function Gallery({
   const { open, dialog } = useLightbox(photos, t.viewer);
 
   return (
-    <section id="noticias" className="section bg-paper">
+    <section id="noticias" className="doodle-bg doodle-claro section bg-paper">
       <div className="wrap">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-xl">

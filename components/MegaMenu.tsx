@@ -8,7 +8,7 @@ import { ArrowRight, CalendarDays } from "@/components/iconos";
 import {
   BabyIcon, BinocularsIcon, BrainIcon, BuildingsIcon, ChatTextIcon, ClipboardTextIcon, GraduationCapIcon, MagnifyingGlassIcon,
   MapPinIcon, MicroscopeIcon, MoonStarsIcon, NewspaperIcon, NotePencilIcon, PaperPlaneTiltIcon, PencilSimpleLineIcon, QuestionIcon,
-  QuotesIcon, RocketIcon, SparkleIcon, StackSimpleIcon, TranslateIcon, TrophyIcon, type Icon as PhIcon,
+  PushPinIcon, QuotesIcon, RocketIcon, SparkleIcon, StackSimpleIcon, TranslateIcon, TrophyIcon, type Icon as PhIcon,
 } from "@phosphor-icons/react";
 import { href, type Lang, type PageKey } from "@/lib/i18n";
 import type { Dict, NavGroup } from "@/lib/dictionaries";
@@ -37,7 +37,7 @@ export const ICONS: Record<string, PhIcon> = {
   secundaria: MicroscopeIcon, media: GraduationCapIcon, bilinguismo: TranslateIcon,
   pedagogia: BrainIcon, planetario: RocketIcon, cielo: MoonStarsIcon, plaza: BinocularsIcon, solicitar: PaperPlaneTiltIcon,
   proceso: ClipboardTextIcon, preinscripcion: NotePencilIcon, preguntas: QuestionIcon,
-  resultados: TrophyIcon, noticias: NewspaperIcon,
+  resultados: TrophyIcon, noticias: NewspaperIcon, mural: PushPinIcon,
   visitanos: MapPinIcon, radicar: ChatTextIcon, consultar: MagnifyingGlassIcon,
 };
 export const ICONO_BASE = SparkleIcon;

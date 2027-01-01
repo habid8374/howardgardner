@@ -546,10 +546,11 @@ export const en: Dict = {
 
   // Mega menu: one "showcase" per menu section (keys are the group's page)
   mega: {
+    school: "Our school",
     about: {
       title: ["A school that believes in ", "every student."], lead: "16 years teaching children and teenagers in Sabanalarga, in Spanish and English.",
       stats: [["16", "years"], ["A+", "ICFES 2026"], ["#1", "Sabanalarga"]],
-      items: { historia: "Our story and what drives us", rector: "A message from our principal to families" },
+      items: { historia: "Our story and what drives us", rector: "A message from our principal to families", resultados: "2026 ICFES index and Saber 11°", noticias: "What we celebrate with our community", mural: "Notices, events and photos for families" },
       feature: { img: "/menu/visita.webp", tag: "Visit us", title: "See the school in person", text: "Book a campus tour", page: "contact", hash: "visitanos" },
     },
     learning: {

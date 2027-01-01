@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -148,6 +148,18 @@ export default function Header({ lang, t, mural = [] }: Props) {
   }, []);
   const currentPage = pageFromPath(pathname);
   const nav = t.nav as NavGroup[];
+  // Computador: cinco opciones. «El colegio» reúne Nosotros, Reconocimientos y el Mural;
+  // PQRSF queda dentro de Contacto. El menú del celular sigue con la lista completa.
+  const navPc = useMemo(() => {
+    const g = (p: string) => nav.find((x) => x.page === p);
+    const about = g("about"), logros = g("achievements"), mural = g("mural");
+    const colegio: NavGroup | undefined = about && {
+      ...about, label: t.mega.school,
+      items: [...about.items, ...(logros?.items ?? []), ...(mural ? [{ label: t.common.muralLong, page: mural.page, hash: "mural" }] : [])],
+    };
+    return [colegio, g("learning"), g("planetarium"), g("admissions"), g("contact")].filter(Boolean) as NavGroup[];
+  }, [nav, t.mega.school, t.common.muralLong]);
+  const enColegio = ["about", "achievements", "mural"];
 
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -236,13 +248,13 @@ export default function Header({ lang, t, mural = [] }: Props) {
 
         <nav aria-label={lang === "es" ? "Principal" : "Main"} className="hidden flex-1 justify-center xl:flex">
           <ul ref={navRef} className="flex items-center gap-0.5">
-            {nav.map((group, i) => (
+            {navPc.map((group, i) => (
               <DesktopGroup
                 key={group.page}
                 group={group}
                 lang={lang}
                 open={openIndex === i}
-                active={currentPage === group.page}
+                active={currentPage === group.page || (group.page === "about" && enColegio.includes(currentPage ?? ""))}
                 onOpen={() => openGroup(i)}
                 onClose={closeSoon}
                 onToggle={() => setOpenIndex(openIndex === i ? null : i)}
@@ -268,7 +280,7 @@ export default function Header({ lang, t, mural = [] }: Props) {
           <Link
             href={href(lang, "pqrsf")}
             aria-current={currentPage === "pqrsf" ? "page" : undefined}
-            className={`hidden h-11 items-center gap-1.5 rounded-full border px-3.5 text-xs font-bold uppercase tracking-wider transition-colors md:inline-flex xl:max-[1535px]:w-11 xl:max-[1535px]:justify-center xl:max-[1535px]:px-0 ${
+            className={`hidden h-11 items-center gap-1.5 rounded-full border px-3.5 text-xs font-bold uppercase tracking-wider transition-colors md:inline-flex xl:hidden ${
               currentPage === "pqrsf" ? "border-gold bg-gold text-ink" : "border-gold/60 text-gold hover:bg-gold hover:text-ink"
             }`}
           >

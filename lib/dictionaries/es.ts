@@ -545,10 +545,11 @@ export const es = {
 
   // Megamenú: una "vitrina" por sección del menú (las claves son la página del grupo)
   mega: {
+    school: "El colegio",
     about: {
       title: ["Un colegio que cree en ", "cada estudiante."], lead: "16 años formando niños y jóvenes en Sabanalarga, en español e inglés.",
       stats: [["16", "años"], ["A+", "ICFES 2026"], ["#1", "Sabanalarga"]],
-      items: { historia: "Nuestra historia y lo que nos mueve", rector: "El mensaje de nuestro rector a las familias" },
+      items: { historia: "Nuestra historia y lo que nos mueve", rector: "El mensaje de nuestro rector a las familias", resultados: "Índice ICFES 2026 y Saber 11°", noticias: "Lo que celebramos con nuestra comunidad", mural: "Avisos, eventos y fotos para las familias" },
       feature: { img: "/menu/visita.webp", tag: "Visítanos", title: "Conoce el colegio en persona", text: "Agenda un recorrido por las instalaciones", page: "contact", hash: "visitanos" },
     },
     learning: {

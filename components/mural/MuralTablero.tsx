@@ -272,7 +272,7 @@ export default function MuralTablero({ posts, lang, t, todayServer, campuses, sh
 
   if (!posts.length) {
     return (
-      <section className="section bg-paper">
+      <section className="doodle-bg doodle-claro section bg-paper">
         <div className="wrap max-w-2xl text-center">
           <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gold-soft text-ink"><Pin size={28} aria-hidden /></span>
           <h2 className="h-section mt-6 text-ink">{t.emptyTitle}</h2>
@@ -291,7 +291,7 @@ export default function MuralTablero({ posts, lang, t, todayServer, campuses, sh
         .mural-resaltada { outline: 3px solid var(--gold); outline-offset: 6px; }
       `}</style>
 
-      <section className="section bg-paper">
+      <section className="doodle-bg doodle-claro section bg-paper">
         <div className="wrap">
           {groups.length > 0 && (
             <div className="mb-12">

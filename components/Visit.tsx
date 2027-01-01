@@ -18,7 +18,7 @@ export default function Visit({ t, lang, campuses }: { t: Dict; lang: Lang; camp
   const mainMaps = main ? campusMaps(main) : { url: null, embed: null };
 
   return (
-    <section id="visitanos" className="section bg-paper-2">
+    <section id="visitanos" className="doodle-bg doodle-claro section bg-paper-2">
       <div className="wrap grid grid-cols-1 gap-12 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
         <div>
           <p className="eyebrow text-navy">{v.eyebrow}</p>

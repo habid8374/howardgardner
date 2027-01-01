@@ -13,7 +13,7 @@ export default function ErrorPage({ error, retry }: { error: unknown; retry: () 
   }, [error]);
 
   return (
-    <section className="flex min-h-[70svh] items-center bg-paper pt-[76px]">
+    <section className="doodle-bg doodle-claro flex min-h-[70svh] items-center bg-paper pt-[76px]">
       <div className="wrap py-20">
         <p className="eyebrow text-navy">Error</p>
         <h1 className="h-section mt-5 text-ink">Algo salió mal. Inténtalo de nuevo.</h1>

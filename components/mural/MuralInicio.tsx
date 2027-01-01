@@ -43,7 +43,7 @@ export default function MuralInicio({ posts, lang, t, muralHref, shareBase, toda
   };
 
   return (
-    <section aria-labelledby="mural-inicio" className="bg-paper pb-[clamp(72px,10vw,128px)]">
+    <section aria-labelledby="mural-inicio" className="doodle-bg doodle-claro bg-paper pb-[clamp(72px,10vw,128px)]">
       <div className="wrap">
         <div className="rounded-[28px] bg-white p-5 ring-1 ring-line sm:p-10">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">

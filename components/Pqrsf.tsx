@@ -107,7 +107,7 @@ export default function Pqrsf({ lang, t, campuses }: Props) {
 
   return (
     <>
-      <section id="radicar" className="section bg-paper">
+      <section id="radicar" className="doodle-bg doodle-claro section bg-paper">
         <div className="wrap grid grid-cols-1 gap-12 lg:grid-cols-[1fr_1.35fr] lg:gap-20">
           <div>
             <p className="eyebrow text-navy">{p.formEyebrow}</p>

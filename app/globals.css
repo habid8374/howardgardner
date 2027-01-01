@@ -355,3 +355,7 @@ dialog.admin-drawer[open] { animation: drawer-in 280ms var(--ease-drawer); }
 .frase-lado { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .frase-atras { transform: rotateY(180deg); }
 @media (prefers-reduced-motion: reduce) { .frase-giro { transition: none; } }
+
+/* Figuras escolares sobre fondo claro: el mismo dibujo, en tinta azul muy tenue */
+.doodle-claro::before { filter: brightness(0) invert(11%) sepia(40%) saturate(2200%) hue-rotate(210deg); opacity: 0.07; }
+@media (max-width: 767px) { .doodle-claro::before { opacity: 0.065; } }

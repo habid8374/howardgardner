@@ -75,19 +75,19 @@ export function FrasesBilingues({ frases, lang, titulo, pista, escucharEn }: { f
         <p className="text-sm text-white/65">{pista}</p>
       </div>
       <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
-        {frases.map((f) => {
+        {frases.map((f, i) => {
           const girada = !!vuelta[f.id];
           const lado = (idioma: "es" | "en", atras: boolean) => (
-            <span className={`frase-lado absolute inset-0 flex flex-col justify-between rounded-[20px] p-4 sm:p-5 ${atras ? "frase-atras bg-gold text-ink" : "bg-white/[0.07] text-white ring-1 ring-white/12"}`}>
+            <span className={`frase-lado absolute inset-0 flex flex-col justify-between rounded-[20px] p-4 sm:p-5 ${atras ? "frase-atras bg-gold text-ink" : "bg-[#fbf7ec] text-ink shadow-[0_14px_28px_-16px_rgba(0,0,0,0.55)]"}`}>
               <span className="flex items-center justify-between">
-                <span className={`rounded-full px-2 py-0.5 text-[0.7rem] font-bold tracking-wide ${atras ? "bg-ink/10" : "bg-white/10 text-gold-soft"}`}>{NOMBRE[idioma]}</span>
+                <span className={`rounded-full px-2 py-0.5 text-[0.7rem] font-bold tracking-wide ${atras ? "bg-ink/10" : "bg-navy text-white"}`}>{NOMBRE[idioma]}</span>
                 <SpeakerHighIcon size={18} weight={sonando === f.id && girada === atras ? "fill" : "duotone"} aria-hidden />
               </span>
               <span className="font-display text-[1.05rem] leading-snug sm:text-[1.3rem]">{f[idioma]}</span>
             </span>
           );
           return (
-            <li key={f.id}>
+            <li key={f.id} className={i % 3 === 0 ? "-rotate-[1.2deg]" : i % 3 === 1 ? "rotate-[0.8deg]" : "-rotate-[0.4deg]"}>
               <button type="button" onClick={() => tocar(f)} aria-label={`${f[lang]} · ${escucharEn} ${otra === "en" ? "inglés" : "Spanish"}: ${f[otra]}`}
                 className={`frase relative block aspect-[4/3] w-full sm:aspect-auto sm:h-36 lg:h-40 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${girada ? "frase-girada" : ""}`}>
                 <span className="frase-giro absolute inset-0">

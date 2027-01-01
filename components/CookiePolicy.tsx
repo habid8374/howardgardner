@@ -6,7 +6,7 @@ import CookiePrefsButton from "./CookiePrefsButton";
 export default function CookiePolicy({ lang, t }: { lang: Lang; t: Dict }) {
   const c = t.cookies.page;
   return (
-    <div className="bg-paper pt-[76px]">
+    <div className="doodle-bg doodle-claro bg-paper pt-[76px]">
       <article className="wrap max-w-4xl py-16 text-[1.02rem] leading-relaxed text-ink">
         <p className="eyebrow text-navy">{c.eyebrow}</p>
         <h1 className="h-section mt-5">{c.title}</h1>
